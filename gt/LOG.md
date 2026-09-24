@@ -8,6 +8,7 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 | Date (Toronto) | Time | Phase | Systems | Zip | Git tag | Slot # | Public score |
 |---|---|---|---|---|---|---|---|
 | 2026-09-23 | ~22:15 | Public | all 10 | uploads/v1_fm_all10.zip | v1 | 1 | mean 0.597 (see below) |
+| 2026-09-23 | ~23:55 | Public | reservoir | uploads/v1.1_reservoir.zip | v1.1 | 2 | reservoir 0.7907 (local 0.82) |
 
 ## Simulator steps spent (of 2,000 per system)
 
@@ -41,16 +42,16 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 
 ## Public scores by version
 
-| System | v1 |
-|---|---|
+| System | v1 | v1.1 |
+|---|---|---|
 | ad_auction | 0.5780 |
 | epidemic | 0.4722 |
 | hospital_queue | 0.6135 |
 | market | 0.5641 |
 | power_grid | 0.6479 |
-| reservoir | 0.6182 |
+| reservoir | 0.6182 | **0.7907** |
 | social_contagion | 0.4908 |
 | supply_chain | 0.6972 |
 | traffic | 0.6755 |
 | wildlife | 0.6131 |
-| **mean** | **0.5971** |
+| **mean** | **0.5971** | **0.6143** |
