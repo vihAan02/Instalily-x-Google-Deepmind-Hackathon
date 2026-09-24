@@ -1,0 +1,302 @@
+[
+ {
+  "time": 1790214917.5822442,
+  "run_id": "6cGz7PZG5-wrDYm5gKa1yGlc6srW6FR4",
+  "observation": {
+   "prey_north": 72.4691615193787,
+   "predator_north": 12.695181134703594,
+   "prey_south": 71.0455728069949,
+   "predator_south": 13.194758858352708
+  }
+ },
+ {
+  "time": 1790214917.6332202,
+  "run_id": "s0NS5h4MimVY3WOIJxogI4kg7MoJ4Nxd",
+  "observation": {
+   "prey_north": 86.31469255119363,
+   "predator_north": 10.016386381055183,
+   "prey_south": 88.79278107206956,
+   "predator_south": 14.770082124341144
+  }
+ },
+ {
+  "time": 1790214917.6847491,
+  "run_id": "aAB0eB6oB__dcNfhYUK0Fc627wHI_cKZ",
+  "observation": {
+   "prey_north": 98.39509756157861,
+   "predator_north": 11.452057149507532,
+   "prey_south": 83.3953060400977,
+   "predator_south": 12.603794703945514
+  }
+ },
+ {
+  "time": 1790214917.735672,
+  "run_id": "hTbn88vjEw-dlxZjkyiw3ZgYRjobuw84",
+  "observation": {
+   "prey_north": 90.34029410135699,
+   "predator_north": 12.270330620331043,
+   "prey_south": 81.75908304024576,
+   "predator_south": 8.817716789199084
+  }
+ },
+ {
+  "time": 1790214917.790947,
+  "run_id": "eYEviwh4sB6RI2jIxcmBkZ4ONHTpJWvi",
+  "observation": {
+   "prey_north": 84.60304289415507,
+   "predator_north": 11.02843180260089,
+   "prey_south": 91.14450038114924,
+   "predator_south": 11.135600839134188
+  }
+ },
+ {
+  "time": 1790214917.86708,
+  "run_id": "91laoVLHQkJk0UbFZ6iPT00GicmSw9PZ",
+  "observation": {
+   "prey_north": 98.01436651923487,
+   "predator_north": 9.021751536901363,
+   "prey_south": 80.41919285037548,
+   "predator_south": 14.065410713243356
+  }
+ },
+ {
+  "time": 1790214917.997973,
+  "run_id": "w-YCA47ULCZIapzICUwMpWvUqLOhzb_l",
+  "observation": {
+   "prey_north": 86.11867050684123,
+   "predator_north": 11.076515468513188,
+   "prey_south": 93.0244944155841,
+   "predator_south": 14.449591365472262
+  }
+ },
+ {
+  "time": 1790214918.112066,
+  "run_id": "kocIKAUQG1sYQgWGrnxcqEgUp4UEo7c9",
+  "observation": {
+   "prey_north": 85.14105157824076,
+   "predator_north": 13.649850630635296,
+   "prey_south": 74.06338058864722,
+   "predator_south": 14.21085070308219
+  }
+ },
+ {
+  "time": 1790214918.19479,
+  "run_id": "wlDaZy5LF43Y-JRCigboXjn8Y_yI3AKT",
+  "observation": {
+   "prey_north": 88.77659364867255,
+   "predator_north": 13.617495525049524,
+   "prey_south": 86.29458091493817,
+   "predator_south": 10.182402452219229
+  }
+ },
+ {
+  "time": 1790214918.2780008,
+  "run_id": "ThkQSPNdOcG7mS9ltUAKMMtW5-xnJpQw",
+  "observation": {
+   "prey_north": 82.1043336132961,
+   "predator_north": 10.43263717397232,
+   "prey_south": 86.18826314589278,
+   "predator_south": 9.429490949208105
+  }
+ },
+ {
+  "time": 1790214918.3556118,
+  "run_id": "RA8U0wZlpQIodq6X3ZIqn6WaCfDsT4M4",
+  "observation": {
+   "prey_north": 93.31321452865727,
+   "predator_north": 14.384192743692441,
+   "prey_south": 75.76831396734116,
+   "predator_south": 14.627984554654084
+  }
+ },
+ {
+  "time": 1790214918.513255,
+  "run_id": "Ko-D8tnonBPT3Q_d92lY0ezmvsbbkT_t",
+  "observation": {
+   "prey_north": 98.42869957630249,
+   "predator_north": 14.685881331863085,
+   "prey_south": 95.43445571569313,
+   "predator_south": 9.354352703555762
+  }
+ },
+ {
+  "time": 1790214918.5697658,
+  "run_id": "e5OUcWFdafN5vSLszFhsDnezH0u8chJj",
+  "observation": {
+   "prey_north": 70.24740317412673,
+   "predator_north": 10.10868442547914,
+   "prey_south": 92.28328746780373,
+   "predator_south": 13.166118061449904
+  }
+ },
+ {
+  "time": 1790214918.625139,
+  "run_id": "R5ZQdUlY5UJeawB08FhxbylJt-wc9NHb",
+  "observation": {
+   "prey_north": 77.62221004686646,
+   "predator_north": 12.929195401031793,
+   "prey_south": 74.98097328053619,
+   "predator_south": 10.672723592315974
+  }
+ },
+ {
+  "time": 1790214918.6789849,
+  "run_id": "dZB1FJyrsdHnbwYIib1zQGljqJRM7HOb",
+  "observation": {
+   "prey_north": 96.86486371584697,
+   "predator_north": 8.239149786048003,
+   "prey_south": 80.49459342791717,
+   "predator_south": 14.172813201875414
+  }
+ },
+ {
+  "time": 1790214918.734466,
+  "run_id": "aeK5mKN4f40Yz7WpVoUpqYOsD2Ee8Wuk",
+  "observation": {
+   "prey_north": 70.03382732704266,
+   "predator_north": 10.535378333681752,
+   "prey_south": 82.78892546330862,
+   "predator_south": 11.078464719049231
+  }
+ },
+ {
+  "time": 1790214918.787958,
+  "run_id": "OXpP5Sqe52JkL7mIl7mgGNDKrX3cKYpr",
+  "observation": {
+   "prey_north": 70.56033793738546,
+   "predator_north": 9.167442120907584,
+   "prey_south": 87.12738274012567,
+   "predator_south": 13.342915971246606
+  }
+ },
+ {
+  "time": 1790214918.842782,
+  "run_id": "XhYwy5RbSS2Jaxs4wNtu6uqrigxA8IlV",
+  "observation": {
+   "prey_north": 95.05450890401283,
+   "predator_north": 9.347917648834672,
+   "prey_south": 79.01515865292728,
+   "predator_south": 9.12336079343284
+  }
+ },
+ {
+  "time": 1790214918.900652,
+  "run_id": "rRFOncnWcK0O-_OSLF1thCXKocr1whSI",
+  "observation": {
+   "prey_north": 88.74857259565526,
+   "predator_north": 13.774686789710525,
+   "prey_south": 77.60202581625067,
+   "predator_south": 9.438895863543776
+  }
+ },
+ {
+  "time": 1790214919.03806,
+  "run_id": "T1nkSPuD3kuEC02MksCcg6QjzSfBFh2t",
+  "observation": {
+   "prey_north": 84.36432221444629,
+   "predator_north": 9.43906711010848,
+   "prey_south": 73.99268353335262,
+   "predator_south": 12.269468619146492
+  }
+ },
+ {
+  "time": 1790214919.0923672,
+  "run_id": "-Xcx0MfhYpLztzJ8gAQqrVlzylthPzRQ",
+  "observation": {
+   "prey_north": 92.49724604048424,
+   "predator_north": 12.816006352952716,
+   "prey_south": 77.44446988333657,
+   "predator_south": 13.048187211034632
+  }
+ },
+ {
+  "time": 1790214919.150096,
+  "run_id": "0IAcfuK2OHmfJs27TxKSbMgjvK5Q-nuQ",
+  "observation": {
+   "prey_north": 85.38690084749695,
+   "predator_north": 13.085535418773063,
+   "prey_south": 90.89621214708049,
+   "predator_south": 9.243487626030836
+  }
+ },
+ {
+  "time": 1790214919.2160902,
+  "run_id": "46HTTt7Nl4Zb0Nf5c59WvozPv8m5Wazg",
+  "observation": {
+   "prey_north": 79.95436561284299,
+   "predator_north": 13.97666628473742,
+   "prey_south": 74.62911147908396,
+   "predator_south": 9.085830023510608
+  }
+ },
+ {
+  "time": 1790214919.365364,
+  "run_id": "eXRj5DvZY2ClSZ3jjSsJlvdEHJEvtGDl",
+  "observation": {
+   "prey_north": 85.43211339041184,
+   "predator_north": 10.085708707917885,
+   "prey_south": 80.38859052773289,
+   "predator_south": 12.042675505407702
+  }
+ },
+ {
+  "time": 1790214919.4207768,
+  "run_id": "oUI-IU3sR-ASy-YDrhY8el2AXj2kR8gd",
+  "observation": {
+   "prey_north": 83.97982967700716,
+   "predator_north": 11.219836285158891,
+   "prey_south": 87.59903305407295,
+   "predator_south": 15.018104036638482
+  }
+ },
+ {
+  "time": 1790214919.473574,
+  "run_id": "pBdAGf1n7nnBBayQfUOYMTHsNkPluyB_",
+  "observation": {
+   "prey_north": 78.80279145425283,
+   "predator_north": 11.671072693574262,
+   "prey_south": 95.72397351458385,
+   "predator_south": 12.272267598062653
+  }
+ },
+ {
+  "time": 1790214919.651285,
+  "run_id": "nhe_kogYOMYnfXzEQt7Au2Qst7nrpRbr",
+  "observation": {
+   "prey_north": 82.34187777272034,
+   "predator_north": 11.459832266300538,
+   "prey_south": 100.1573693078539,
+   "predator_south": 14.84229564440072
+  }
+ },
+ {
+  "time": 1790214919.703735,
+  "run_id": "c7LKgpYAaxARZnzKDXbIL7776v0cDpVH",
+  "observation": {
+   "prey_north": 88.46723770387854,
+   "predator_north": 11.243551187518056,
+   "prey_south": 95.21008185522693,
+   "predator_south": 11.74309999770972
+  }
+ },
+ {
+  "time": 1790214919.758909,
+  "run_id": "7lXzOBxhf_Z6R4onRSeA7kJCYNt6hQyQ",
+  "observation": {
+   "prey_north": 90.22773092768574,
+   "predator_north": 12.846292024405182,
+   "prey_south": 99.16053102935216,
+   "predator_south": 10.755281528324714
+  }
+ },
+ {
+  "time": 1790214919.827007,
+  "run_id": "ByPk3d6hH0m1EUdsLLekeYKb-aWL4-IL",
+  "observation": {
+   "prey_north": 86.40251137316726,
+   "predator_north": 9.964559583248743,
+   "prey_south": 79.05776986544498,
+   "predator_south": 11.900856368405044
+  }
+ }
+]

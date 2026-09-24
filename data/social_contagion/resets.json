@@ -1,0 +1,242 @@
+[
+ {
+  "time": 1790214925.013205,
+  "run_id": "ynDyGY_0ENx8w9CkuozGR7SaMjWIGD7R",
+  "observation": {
+   "adopters_a": 47.40669119445784,
+   "adopters_b": 32.10026590608347
+  }
+ },
+ {
+  "time": 1790214925.079347,
+  "run_id": "_rLQ48gsIUUl-UUt4spThsZ3OZloIFfN",
+  "observation": {
+   "adopters_a": 43.8816812058389,
+   "adopters_b": 52.337503296705236
+  }
+ },
+ {
+  "time": 1790214925.1304572,
+  "run_id": "GUggzKAGZv0JTTTlNZNbYTj8fsARJA8z",
+  "observation": {
+   "adopters_a": 59.47498495362897,
+   "adopters_b": 37.253474551437705
+  }
+ },
+ {
+  "time": 1790214925.2037492,
+  "run_id": "S0Td_J7umgLRExO6OZtFLt2MbPnrA825",
+  "observation": {
+   "adopters_a": 59.3328481315481,
+   "adopters_b": 43.37728293613073
+  }
+ },
+ {
+  "time": 1790214925.329202,
+  "run_id": "k8Uk69_f-c4Ii714EQob2HETx8LT3YoH",
+  "observation": {
+   "adopters_a": 34.06950956424247,
+   "adopters_b": 44.124165329546166
+  }
+ },
+ {
+  "time": 1790214925.4335139,
+  "run_id": "xe2-kDHaWkjr04O9M5n_E1J_aBFuwnFf",
+  "observation": {
+   "adopters_a": 38.25703623180422,
+   "adopters_b": 54.94613658236305
+  }
+ },
+ {
+  "time": 1790214925.503181,
+  "run_id": "rJIsxuCFMEFcmrf3Ux2mIsB9H-IhR8pY",
+  "observation": {
+   "adopters_a": 51.16648030538475,
+   "adopters_b": 20.147745033270727
+  }
+ },
+ {
+  "time": 1790214925.559157,
+  "run_id": "s8oTh3aGH7ujcyj1JqCICoO2R9dVybXZ",
+  "observation": {
+   "adopters_a": 68.04910782058144,
+   "adopters_b": 40.88056195356354
+  }
+ },
+ {
+  "time": 1790214925.6176908,
+  "run_id": "cllDK6mDRLiPpJxTRuEmZURgUoOXOtnE",
+  "observation": {
+   "adopters_a": 53.950284878131406,
+   "adopters_b": 45.58268714608283
+  }
+ },
+ {
+  "time": 1790214925.6731899,
+  "run_id": "uzczELFHcgX8QMGmryMTRzi0DAAKCG_b",
+  "observation": {
+   "adopters_a": 67.92603797796265,
+   "adopters_b": 49.93118952741373
+  }
+ },
+ {
+  "time": 1790214925.723535,
+  "run_id": "I_TY0POt5O8oaNefiiVvArqnCzD5_4j5",
+  "observation": {
+   "adopters_a": 39.053261993978644,
+   "adopters_b": 44.63008253022972
+  }
+ },
+ {
+  "time": 1790214925.854111,
+  "run_id": "NsRN-6k-zXsouKy-yO0X985ryKtg4koW",
+  "observation": {
+   "adopters_a": 60.542601228064065,
+   "adopters_b": 39.731666903300315
+  }
+ },
+ {
+  "time": 1790214925.917451,
+  "run_id": "sceUSoiMUCX1UEEgns8v5GyOb7Y190QX",
+  "observation": {
+   "adopters_a": 46.30962913430577,
+   "adopters_b": 44.60778011390459
+  }
+ },
+ {
+  "time": 1790214925.9715478,
+  "run_id": "tuTJo1PZ7360VzzNa4mCTVbPQuUFXBHZ",
+  "observation": {
+   "adopters_a": 58.312158684292484,
+   "adopters_b": 50.09705969189163
+  }
+ },
+ {
+  "time": 1790214926.0397718,
+  "run_id": "cEQAa52oBTwmq8PU5q0gSWHGq6xVCtWa",
+  "observation": {
+   "adopters_a": 65.9588045968003,
+   "adopters_b": 24.510415512217012
+  }
+ },
+ {
+  "time": 1790214926.09761,
+  "run_id": "iHs90TJY-pdz_ARetop3M7WHeqoRVX4v",
+  "observation": {
+   "adopters_a": 42.56835270621883,
+   "adopters_b": 21.773818011724092
+  }
+ },
+ {
+  "time": 1790214926.151776,
+  "run_id": "xNhNqz4lLH38IjVmG-qTv9Di_u5OiSa8",
+  "observation": {
+   "adopters_a": 68.94684126255214,
+   "adopters_b": 24.540569409778264
+  }
+ },
+ {
+  "time": 1790214926.224998,
+  "run_id": "XqH_Il2RgP-5UGuNnDY4oUMjOtoyIinL",
+  "observation": {
+   "adopters_a": 57.99841752834155,
+   "adopters_b": 43.40265094726689
+  }
+ },
+ {
+  "time": 1790214926.3779042,
+  "run_id": "DSbkQkRszS4Vj_la6gnaLGWeHdcd8k19",
+  "observation": {
+   "adopters_a": 51.690707431534435,
+   "adopters_b": 45.271793573871946
+  }
+ },
+ {
+  "time": 1790214926.433002,
+  "run_id": "q0P5sqHJIw010qYi7CcyP79A9W93xbz1",
+  "observation": {
+   "adopters_a": 51.689623707492046,
+   "adopters_b": 24.644294719893608
+  }
+ },
+ {
+  "time": 1790214926.494445,
+  "run_id": "fFU3IyoCWQm3v2lfnJE7UnMVH3Rm9d9z",
+  "observation": {
+   "adopters_a": 38.163819161813116,
+   "adopters_b": 52.536628764047805
+  }
+ },
+ {
+  "time": 1790214926.54744,
+  "run_id": "kG18VUiJXo0IMurEQuarWapHGBjbFF45",
+  "observation": {
+   "adopters_a": 34.98140931159011,
+   "adopters_b": 52.40223600171128
+  }
+ },
+ {
+  "time": 1790214926.624779,
+  "run_id": "0IcvwSeFBjkf5nT55BF142ERX7_4VbW2",
+  "observation": {
+   "adopters_a": 63.790052620350494,
+   "adopters_b": 48.27080563009766
+  }
+ },
+ {
+  "time": 1790214926.678569,
+  "run_id": "_KqZpKSQw_aonAu2Ig4Qut4iUq59Z7d6",
+  "observation": {
+   "adopters_a": 41.44973729706457,
+   "adopters_b": 49.43959162886037
+  }
+ },
+ {
+  "time": 1790214926.732044,
+  "run_id": "0uEIJV4orYPR9xUFPzoITp-ycyweSqHt",
+  "observation": {
+   "adopters_a": 63.20018222093603,
+   "adopters_b": 42.58244539731881
+  }
+ },
+ {
+  "time": 1790214926.7831948,
+  "run_id": "cvd4LT4Pk296OZS4hy-5WucSEIlpRAVm",
+  "observation": {
+   "adopters_a": 53.15261120301864,
+   "adopters_b": 44.851904169609675
+  }
+ },
+ {
+  "time": 1790214926.9013708,
+  "run_id": "wd20CWAateTKYxk70ju4MonACmqmBpz7",
+  "observation": {
+   "adopters_a": 36.7514103742598,
+   "adopters_b": 27.571260867323012
+  }
+ },
+ {
+  "time": 1790214926.954273,
+  "run_id": "cEd8Iqf9xZ2bd25-LrV4FvxMXVrAxg8f",
+  "observation": {
+   "adopters_a": 65.87989572234477,
+   "adopters_b": 28.372266528077628
+  }
+ },
+ {
+  "time": 1790214927.0116851,
+  "run_id": "6m126O3mPhz2Cz-_-UtHG6hxYl4LUyYu",
+  "observation": {
+   "adopters_a": 61.823553121832575,
+   "adopters_b": 31.43977232611518
+  }
+ },
+ {
+  "time": 1790214927.067453,
+  "run_id": "yBPCA2MyIbDye44ohmmhJHa4WyjjNNZN",
+  "observation": {
+   "adopters_a": 32.22018725911712,
+   "adopters_b": 25.65014400543091
+  }
+ }
+]

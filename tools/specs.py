@@ -51,7 +51,10 @@ def load_specs():
 
 
 def make_context(spec):
-    """Mimic the runner's context mapping as closely as we can locally."""
+    """The runner's context mapping: the gateway's forecast_context when downloaded."""
+    ctx_path = ROOT / 'docs' / spec['family'] / 'context.json'
+    if ctx_path.exists():
+        return json.loads(ctx_path.read_text())
     docs = spec.get('documents', [])
     if isinstance(docs, dict):
         docs = docs.get('documents', docs)

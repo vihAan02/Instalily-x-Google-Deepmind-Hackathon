@@ -1,0 +1,272 @@
+[
+ {
+  "time": 1790214927.426858,
+  "run_id": "eVmgxTNeG8DXk3z2wzml72QmBrHb5cz-",
+  "observation": {
+   "wait_time": 2.6999726091889356,
+   "queue": 66.78359522061888,
+   "discharges": 13.092520385413625
+  }
+ },
+ {
+  "time": 1790214927.482423,
+  "run_id": "gzWAvRw_WTqeSajlBBxaFkqjGAqW8F6I",
+  "observation": {
+   "wait_time": 2.8681000788271382,
+   "queue": 36.66661943005085,
+   "discharges": 8.574576919490484
+  }
+ },
+ {
+  "time": 1790214927.560991,
+  "run_id": "IDRYkKvDpeWb36p0a5CGNY2w0PMF_gye",
+  "observation": {
+   "wait_time": 4.231421085396349,
+   "queue": 39.613886968259315,
+   "discharges": 13.402310923514694
+  }
+ },
+ {
+  "time": 1790214927.627881,
+  "run_id": "JCF-66e-0ojPJE6IY6u7gjYyPqr4lEHr",
+  "observation": {
+   "wait_time": 4.355808717399988,
+   "queue": 63.064818928230366,
+   "discharges": 8.642562083517893
+  }
+ },
+ {
+  "time": 1790214927.691555,
+  "run_id": "W62vuMaQF9wK3Hao7E4MctnWYiClOBIQ",
+  "observation": {
+   "wait_time": 2.5643356105610726,
+   "queue": 34.30427487939095,
+   "discharges": 12.67204115546809
+  }
+ },
+ {
+  "time": 1790214927.760746,
+  "run_id": "g5RAJQW5BjiyfJ4Aq5KhehuNVEKox5Qg",
+  "observation": {
+   "wait_time": 4.680859116161828,
+   "queue": 50.57654206302724,
+   "discharges": 14.797328566036054
+  }
+ },
+ {
+  "time": 1790214927.84176,
+  "run_id": "lclw0F6KwMPYBH4TWRYZyMZD7lPxMtz0",
+  "observation": {
+   "wait_time": 3.8017294956321113,
+   "queue": 40.80927217860332,
+   "discharges": 12.537232195795447
+  }
+ },
+ {
+  "time": 1790214927.951354,
+  "run_id": "HSh9miz2-nhcCcoudkfPs2BgGLEq7YMz",
+  "observation": {
+   "wait_time": 3.6859037641619956,
+   "queue": 66.54616294671885,
+   "discharges": 9.896276504523982
+  }
+ },
+ {
+  "time": 1790214928.016035,
+  "run_id": "j3rnCCXikfHTIuOKs9cGIPoWBBqhytpb",
+  "observation": {
+   "wait_time": 3.158703325391418,
+   "queue": 32.38164004642601,
+   "discharges": 11.701976561275222
+  }
+ },
+ {
+  "time": 1790214928.086761,
+  "run_id": "-Z-TFGIOIz7bSs6RDt_z1PouOxtLH3vo",
+  "observation": {
+   "wait_time": 2.2427092476982535,
+   "queue": 49.866771671418476,
+   "discharges": 8.423801852315759
+  }
+ },
+ {
+  "time": 1790214928.16363,
+  "run_id": "4mZxhDrVmawZ3ujczgD3hCZlkcZU0EFL",
+  "observation": {
+   "wait_time": 3.279022595293114,
+   "queue": 56.947984420450055,
+   "discharges": 12.110486696947326
+  }
+ },
+ {
+  "time": 1790214928.267095,
+  "run_id": "Dw1-SJHLT65107ydqbl5PvpKSwz_Z08q",
+  "observation": {
+   "wait_time": 3.7600334125555017,
+   "queue": 32.43422518632044,
+   "discharges": 8.015140023050531
+  }
+ },
+ {
+  "time": 1790214928.340479,
+  "run_id": "0aTby6ZMh3TnrgFUOTCLjS92oEpj5gJr",
+  "observation": {
+   "wait_time": 4.0414805797033155,
+   "queue": 61.610189128099606,
+   "discharges": 12.338893793238885
+  }
+ },
+ {
+  "time": 1790214928.473803,
+  "run_id": "kalwH4Z7ID92sINqTUx0PoGGOiIAQuOr",
+  "observation": {
+   "wait_time": 4.807171023661582,
+   "queue": 64.54865032038606,
+   "discharges": 9.440851687524034
+  }
+ },
+ {
+  "time": 1790214928.529613,
+  "run_id": "wtrLqYWaCgB3bByV6OH_JJcRWLzVnZse",
+  "observation": {
+   "wait_time": 4.6569261495946215,
+   "queue": 33.3237993677055,
+   "discharges": 14.483201125793405
+  }
+ },
+ {
+  "time": 1790214928.598352,
+  "run_id": "XiJ_05weRHQTv7zxOVG6uR4oHmI3apms",
+  "observation": {
+   "wait_time": 2.192598520197335,
+   "queue": 41.84175577986913,
+   "discharges": 11.441831809164913
+  }
+ },
+ {
+  "time": 1790214928.661417,
+  "run_id": "rp95rSnnKbdV37SdjUHv9AECT6OWpe04",
+  "observation": {
+   "wait_time": 3.228993383912298,
+   "queue": 39.44268395130019,
+   "discharges": 14.447708378806219
+  }
+ },
+ {
+  "time": 1790214928.738368,
+  "run_id": "GNUmwUN5LAE9zqr4A0satjyNIPR_44Zd",
+  "observation": {
+   "wait_time": 4.677899103964779,
+   "queue": 44.979264762686704,
+   "discharges": 13.204206937578826
+  }
+ },
+ {
+  "time": 1790214928.7938151,
+  "run_id": "U90_SKYTWn1XBpty74aYLBsQBbrc9VwF",
+  "observation": {
+   "wait_time": 2.1377767091835467,
+   "queue": 48.64369016359966,
+   "discharges": 8.639513179517627
+  }
+ },
+ {
+  "time": 1790214928.848923,
+  "run_id": "7QG0Zx6QJaVJNQhOYW5FCt5zSu5wSI_Y",
+  "observation": {
+   "wait_time": 4.500144478995172,
+   "queue": 44.396431088569244,
+   "discharges": 9.273575452127554
+  }
+ },
+ {
+  "time": 1790214928.909329,
+  "run_id": "j9ZGYNqVn0OzhZBS6eDPyxBVqqaGE7c2",
+  "observation": {
+   "wait_time": 4.7824311316580435,
+   "queue": 36.243040201677076,
+   "discharges": 14.239669735463112
+  }
+ },
+ {
+  "time": 1790214929.053319,
+  "run_id": "fsH-oiUxCGQoM7DzH7m1zTKv3eKNEg-c",
+  "observation": {
+   "wait_time": 2.4220644315045297,
+   "queue": 35.022039481233094,
+   "discharges": 12.292905785731666
+  }
+ },
+ {
+  "time": 1790214929.143479,
+  "run_id": "-jxDPt_kZVkz_Ql3T5GINA4IV_vRe3td",
+  "observation": {
+   "wait_time": 4.268136637498559,
+   "queue": 34.628111063115796,
+   "discharges": 13.225003277566724
+  }
+ },
+ {
+  "time": 1790214929.2079518,
+  "run_id": "7tvgYeMe9rkijVbXtdwOPGcDxlB29BfD",
+  "observation": {
+   "wait_time": 2.048867974257346,
+   "queue": 63.078973750960756,
+   "discharges": 12.065424478080466
+  }
+ },
+ {
+  "time": 1790214929.332876,
+  "run_id": "lOdTOEejsCs0eoIvIamS0NAnd0bzadAT",
+  "observation": {
+   "wait_time": 2.3583205467757713,
+   "queue": 38.653876267190206,
+   "discharges": 10.531485539707079
+  }
+ },
+ {
+  "time": 1790214929.403706,
+  "run_id": "DHsmLazXUyk5OSbO6UuDeY468EPdszWp",
+  "observation": {
+   "wait_time": 4.2740367411042435,
+   "queue": 59.07271904457288,
+   "discharges": 8.444062037179782
+  }
+ },
+ {
+  "time": 1790214929.5313642,
+  "run_id": "P5u4AR5yAyEP_-58hP4Le6deaC19Eank",
+  "observation": {
+   "wait_time": 3.6092210611411617,
+   "queue": 62.474588067949355,
+   "discharges": 10.711875418979606
+  }
+ },
+ {
+  "time": 1790214929.610492,
+  "run_id": "g60Yr018-gzzY6mUQY0vXrPa_cSC-nUY",
+  "observation": {
+   "wait_time": 4.92519891731664,
+   "queue": 44.60678312120619,
+   "discharges": 12.447257506491445
+  }
+ },
+ {
+  "time": 1790214929.742187,
+  "run_id": "G8wMuT2LCQ4TY26B5vwJp1EmCAzb6Iwf",
+  "observation": {
+   "wait_time": 3.0758856025016303,
+   "queue": 47.88799761347213,
+   "discharges": 14.652785619912597
+  }
+ },
+ {
+  "time": 1790214929.841391,
+  "run_id": "uY1qu4kxFa-UfB6Sz3l06do2XedQKMWJ",
+  "observation": {
+   "wait_time": 3.694979112164082,
+   "queue": 37.73613188622903,
+   "discharges": 12.143116449331162
+  }
+ }
+]

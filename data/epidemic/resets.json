@@ -1,0 +1,242 @@
+[
+ {
+  "time": 1790214905.0907688,
+  "run_id": "QtrJEQmtnAZZ6WXVXpRPBE1oqIot0nLO",
+  "observation": {
+   "daily_cases": 170.63490934705158,
+   "hospital_load": 44.81186660158583
+  }
+ },
+ {
+  "time": 1790214905.145799,
+  "run_id": "2ChCQwKNcE7jkuictttv43oiq3L4aSLx",
+  "observation": {
+   "daily_cases": 233.5780405919911,
+   "hospital_load": 46.747015257284936
+  }
+ },
+ {
+  "time": 1790214905.216629,
+  "run_id": "2FfOmve--maMQi1I2gtLm0YvPA8UK0fV",
+  "observation": {
+   "daily_cases": 209.24082567859477,
+   "hospital_load": 26.93266854896251
+  }
+ },
+ {
+  "time": 1790214905.278796,
+  "run_id": "VoC7TkjxZgo68VUyU-BheFkShiBQpyxD",
+  "observation": {
+   "daily_cases": 210.38890102310964,
+   "hospital_load": 54.11095510448391
+  }
+ },
+ {
+  "time": 1790214905.405354,
+  "run_id": "w22YhlD5PtAj14Aryt6UPCNxY8pOm1Xe",
+  "observation": {
+   "daily_cases": 114.82727619184121,
+   "hospital_load": 47.33104805019621
+  }
+ },
+ {
+  "time": 1790214905.467225,
+  "run_id": "bji9nSLJaCBMcqcrL85Gr8C-gjCWxLlA",
+  "observation": {
+   "daily_cases": 211.1082890412174,
+   "hospital_load": 55.82109170486032
+  }
+ },
+ {
+  "time": 1790214905.527643,
+  "run_id": "lKY8K8gE7rX9PCBQjqw_ZUlm_qxib3YQ",
+  "observation": {
+   "daily_cases": 152.4684988371971,
+   "hospital_load": 26.4388408722555
+  }
+ },
+ {
+  "time": 1790214905.5817542,
+  "run_id": "zhp6aPc_xxPzR71maHVFt4fOCmMad-ld",
+  "observation": {
+   "daily_cases": 113.04905436586822,
+   "hospital_load": 39.42432996495527
+  }
+ },
+ {
+  "time": 1790214905.641195,
+  "run_id": "EaQoNOcY66lUE0b6iMDp9KHKfn_miDwd",
+  "observation": {
+   "daily_cases": 121.46439939599303,
+   "hospital_load": 56.737775317388206
+  }
+ },
+ {
+  "time": 1790214905.717088,
+  "run_id": "X5gGJC6AU9jYMwb8g7_horMixB1K46EX",
+  "observation": {
+   "daily_cases": 101.57071432468024,
+   "hospital_load": 25.890555075933687
+  }
+ },
+ {
+  "time": 1790214905.772602,
+  "run_id": "ox8MHllytfO70-DY7lI56nwN9ub2eSBj",
+  "observation": {
+   "daily_cases": 103.83232653215642,
+   "hospital_load": 57.55060009569545
+  }
+ },
+ {
+  "time": 1790214905.98418,
+  "run_id": "XvhThcTt5EWCl1EbBOUdpnE1xMdOQY1y",
+  "observation": {
+   "daily_cases": 127.78142793499818,
+   "hospital_load": 43.53883666261217
+  }
+ },
+ {
+  "time": 1790214906.040364,
+  "run_id": "-XQEdtX8RaB5tePue_sCrFkRB9NioKJa",
+  "observation": {
+   "daily_cases": 163.839224180563,
+   "hospital_load": 44.62766377535213
+  }
+ },
+ {
+  "time": 1790214906.115063,
+  "run_id": "nWe6gVmh944bIp0HgV9FJYQGi48ZGsto",
+  "observation": {
+   "daily_cases": 162.76980780427667,
+   "hospital_load": 42.55018843137732
+  }
+ },
+ {
+  "time": 1790214906.1694431,
+  "run_id": "zCd5aYmB8bkO24N2Z4mSi1ED2o2d6QJx",
+  "observation": {
+   "daily_cases": 138.4617132058877,
+   "hospital_load": 40.394881266277174
+  }
+ },
+ {
+  "time": 1790214906.247423,
+  "run_id": "dX0PDlqXnlbczm8vsimwxT-pfaOIKIVl",
+  "observation": {
+   "daily_cases": 145.5084292714463,
+   "hospital_load": 60.92419236728461
+  }
+ },
+ {
+  "time": 1790214906.312669,
+  "run_id": "E3Ww6-Gajc8F_B9yn2Klv7K19umXyEqP",
+  "observation": {
+   "daily_cases": 115.57960209643501,
+   "hospital_load": 62.29407552099629
+  }
+ },
+ {
+  "time": 1790214906.454253,
+  "run_id": "b9jmFKUqzf3z_yV6lyLJUNu8O_hx1KxC",
+  "observation": {
+   "daily_cases": 138.67038409839193,
+   "hospital_load": 61.26087931625031
+  }
+ },
+ {
+  "time": 1790214906.540396,
+  "run_id": "zTiiyzkmWwVwhO9tT-4IVQvVvDMVbTTa",
+  "observation": {
+   "daily_cases": 173.27452472310495,
+   "hospital_load": 39.36861427222649
+  }
+ },
+ {
+  "time": 1790214906.6482391,
+  "run_id": "wkEfBGuEzGw8n5JPwioeUqJvjm66Vzkm",
+  "observation": {
+   "daily_cases": 111.7909524876385,
+   "hospital_load": 31.592431466684033
+  }
+ },
+ {
+  "time": 1790214906.707785,
+  "run_id": "XGDf6BGe7KUYmzN5_tACL7T461-vR8Ot",
+  "observation": {
+   "daily_cases": 226.35986723843556,
+   "hospital_load": 33.50802162299028
+  }
+ },
+ {
+  "time": 1790214906.8253288,
+  "run_id": "R_uivnEVKko-_8ULSOup5TmoZkmIpKiL",
+  "observation": {
+   "daily_cases": 150.55494015753987,
+   "hospital_load": 44.91468244078801
+  }
+ },
+ {
+  "time": 1790214906.885798,
+  "run_id": "7fC5MKaqruBG9-n1tefd_6LouaHacuiD",
+  "observation": {
+   "daily_cases": 214.07074546383717,
+   "hospital_load": 51.66334960824219
+  }
+ },
+ {
+  "time": 1790214906.989123,
+  "run_id": "oekm4ba8d-UeT6cxTYo7gcZ_PsP4fDnB",
+  "observation": {
+   "daily_cases": 173.90552372920888,
+   "hospital_load": 50.71709047274622
+  }
+ },
+ {
+  "time": 1790214907.079112,
+  "run_id": "HIFDxOpBIYu1yulVy85F9AEQWzvv3n9w",
+  "observation": {
+   "daily_cases": 120.96993253799941,
+   "hospital_load": 33.08482706425677
+  }
+ },
+ {
+  "time": 1790214907.1313658,
+  "run_id": "Y3y44UO1aOX8BGm31n2XT70t_trVpcQq",
+  "observation": {
+   "daily_cases": 162.68457538444687,
+   "hospital_load": 27.77726481487526
+  }
+ },
+ {
+  "time": 1790214907.181889,
+  "run_id": "I3fytRNOrmbaVOiYBQLz2DbGpO0YjtOq",
+  "observation": {
+   "daily_cases": 218.41847519257803,
+   "hospital_load": 29.245961225758883
+  }
+ },
+ {
+  "time": 1790214907.25166,
+  "run_id": "9yTHFr-3dprCfik7VOC3zrKz2ZzZJHod",
+  "observation": {
+   "daily_cases": 227.80765998992075,
+   "hospital_load": 36.73945637078684
+  }
+ },
+ {
+  "time": 1790214907.38505,
+  "run_id": "9nAtl2reP-zBhXtviNTfIgF5wzxxwGVb",
+  "observation": {
+   "daily_cases": 218.11400801750895,
+   "hospital_load": 65.14088111505707
+  }
+ },
+ {
+  "time": 1790214907.50354,
+  "run_id": "z2VZLTqgwbx6dTOMX1vnMdw0siHJDpwm",
+  "observation": {
+   "daily_cases": 197.90859332773806,
+   "hospital_load": 49.05642334863552
+  }
+ }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "time": 1790214909.938475,
+  "run_id": "EClpYcX7M-velIiuPRNO0yORWRcLuboy",
+  "observation": {
+   "flow_a": 41.863409701284,
+   "flow_b": 33.88690156977012,
+   "speed_a": 34.537597288125895,
+   "speed_b": 36.06345310920396
+  }
+ },
+ {
+  "time": 1790214910.013268,
+  "run_id": "xPkg8keE3duRO2JP1Q41MnRRO8g78tKF",
+  "observation": {
+   "flow_a": 31.297289558880895,
+   "flow_b": 33.31425074822432,
+   "speed_a": 43.42426489339662,
+   "speed_b": 42.742784084632824
+  }
+ },
+ {
+  "time": 1790214910.12464,
+  "run_id": "IK6phrcIEjEZFU3mYjPfiRGj1A5YvMqE",
+  "observation": {
+   "flow_a": 39.304017246217605,
+   "flow_b": 36.22764627261655,
+   "speed_a": 42.449481380671855,
+   "speed_b": 39.90237310553121
+  }
+ },
+ {
+  "time": 1790214910.178257,
+  "run_id": "xJxMGahA47blV7_y4nOm0WpriHxcWojG",
+  "observation": {
+   "flow_a": 37.860730455367985,
+   "flow_b": 38.354298625052195,
+   "speed_a": 31.290062863325264,
+   "speed_b": 30.993158584599765
+  }
+ },
+ {
+  "time": 1790214910.230164,
+  "run_id": "l4kNngKWU4I94sIV3AH5kHJsdVaeJ0oe",
+  "observation": {
+   "flow_a": 31.276619958280477,
+   "flow_b": 42.09586491626032,
+   "speed_a": 32.15558406558971,
+   "speed_b": 34.352010187410855
+  }
+ },
+ {
+  "time": 1790214910.281049,
+  "run_id": "504ohZl8lADz4Bazhz00Y50i1AyCSpJu",
+  "observation": {
+   "flow_a": 39.95645148048356,
+   "flow_b": 32.965678322858096,
+   "speed_a": 39.45641383543458,
+   "speed_b": 43.039661248176564
+  }
+ },
+ {
+  "time": 1790214910.338036,
+  "run_id": "mzwhQl8sVnPCbgHbIKp4VczWCI1xghK5",
+  "observation": {
+   "flow_a": 39.360727808265075,
+   "flow_b": 40.798781087670925,
+   "speed_a": 39.71688026911512,
+   "speed_b": 38.41833960274932
+  }
+ },
+ {
+  "time": 1790214910.391707,
+  "run_id": "YjAnT9vt1fY-IU350wwzkvveDh8QH7XJ",
+  "observation": {
+   "flow_a": 35.52259929659148,
+   "flow_b": 39.631831126052305,
+   "speed_a": 39.73680582191517,
+   "speed_b": 33.64281204838379
+  }
+ },
+ {
+  "time": 1790214910.4443462,
+  "run_id": "E3ow7aIlcBqR9HJcn0GwjKfmbd1xLq5i",
+  "observation": {
+   "flow_a": 34.04073196742998,
+   "flow_b": 44.780664683314114,
+   "speed_a": 42.08373206055536,
+   "speed_b": 40.070228711120365
+  }
+ },
+ {
+  "time": 1790214910.495339,
+  "run_id": "svuxAE-ew8yA_9P2zgdufYgZJOXcEmXw",
+  "observation": {
+   "flow_a": 35.319975140024425,
+   "flow_b": 34.36735356820626,
+   "speed_a": 43.70743609785159,
+   "speed_b": 32.5949835236053
+  }
+ },
+ {
+  "time": 1790214910.6482801,
+  "run_id": "RZD1zFcEnWQJlqrCUhPvcm1gU8fGjcBG",
+  "observation": {
+   "flow_a": 35.6763609411616,
+   "flow_b": 33.796963956944865,
+   "speed_a": 37.13296133716176,
+   "speed_b": 42.525681168115625
+  }
+ },
+ {
+  "time": 1790214910.705389,
+  "run_id": "JyRL02Y3XgRf0vyatRgpwyyNFStJC9_5",
+  "observation": {
+   "flow_a": 38.94408028818523,
+   "flow_b": 31.250069694758896,
+   "speed_a": 38.55365891025894,
+   "speed_b": 44.68434735738852
+  }
+ },
+ {
+  "time": 1790214910.7734559,
+  "run_id": "IdCR0fkWGAG0f6160p_4vjP5AXLsOL4G",
+  "observation": {
+   "flow_a": 40.89178009877269,
+   "flow_b": 30.23492356407789,
+   "speed_a": 35.13425121327616,
+   "speed_b": 35.248848320688644
+  }
+ },
+ {
+  "time": 1790214910.833798,
+  "run_id": "ZO_BAPEBxzJRbwBHi5TkIt0iLNTqjqI6",
+  "observation": {
+   "flow_a": 34.44130306547707,
+   "flow_b": 33.83385987800996,
+   "speed_a": 30.95299014594492,
+   "speed_b": 35.039591889646076
+  }
+ },
+ {
+  "time": 1790214910.9098282,
+  "run_id": "KPY5rlYiqyx_YtRAXzVIYGPT059b1JCU",
+  "observation": {
+   "flow_a": 43.861932760935204,
+   "flow_b": 33.44928985385457,
+   "speed_a": 34.061845779982825,
+   "speed_b": 43.96334545574979
+  }
+ },
+ {
+  "time": 1790214910.974657,
+  "run_id": "XCFvQHwLhlW9-LbUrxDTBBhe9QuJFxgE",
+  "observation": {
+   "flow_a": 41.530804369774266,
+   "flow_b": 37.82748021716033,
+   "speed_a": 41.3233743746393,
+   "speed_b": 44.03922123553348
+  }
+ },
+ {
+  "time": 1790214911.026319,
+  "run_id": "DbbvTxyoxweNprEHPiKDifNDM8hiIzFX",
+  "observation": {
+   "flow_a": 43.87828349563764,
+   "flow_b": 35.25095744369252,
+   "speed_a": 32.24655108981049,
+   "speed_b": 37.923449807596185
+  }
+ },
+ {
+  "time": 1790214911.1749802,
+  "run_id": "Bsaql02BmtTuidiexyBrvViOs1d9j-h0",
+  "observation": {
+   "flow_a": 37.79681457672057,
+   "flow_b": 33.34780993544046,
+   "speed_a": 34.187482544188015,
+   "speed_b": 42.19326314565402
+  }
+ },
+ {
+  "time": 1790214911.227929,
+  "run_id": "FzpfADvnEpXYlKcwS2hphLwWiGe0acD6",
+  "observation": {
+   "flow_a": 33.566285610694614,
+   "flow_b": 40.43219853382291,
+   "speed_a": 40.49254705630867,
+   "speed_b": 39.9776287047977
+  }
+ },
+ {
+  "time": 1790214911.28592,
+  "run_id": "5-ppQ2w0D3JrhxC9gie_5PRgsOa4oAdD",
+  "observation": {
+   "flow_a": 30.81826145056394,
+   "flow_b": 30.86120964040235,
+   "speed_a": 44.202478358882104,
+   "speed_b": 37.69338203083668
+  }
+ },
+ {
+  "time": 1790214911.340524,
+  "run_id": "t3WYHNgZbiGtm7V2YJ-bumOdeoND2629",
+  "observation": {
+   "flow_a": 38.050744344605704,
+   "flow_b": 30.29169930029548,
+   "speed_a": 38.022579568579715,
+   "speed_b": 42.42718415737456
+  }
+ },
+ {
+  "time": 1790214911.3939898,
+  "run_id": "vphzcgHJ4wTiRpsTQ2lpl0AdGiuHPYPj",
+  "observation": {
+   "flow_a": 43.12854210644259,
+   "flow_b": 42.52993571069888,
+   "speed_a": 36.51783522896402,
+   "speed_b": 34.086314739894945
+  }
+ },
+ {
+  "time": 1790214911.448357,
+  "run_id": "20PUEPNoT0pwa5FOSQYsim4T8KJ9xaFs",
+  "observation": {
+   "flow_a": 44.12785838525428,
+   "flow_b": 39.889076307107956,
+   "speed_a": 40.23325295716379,
+   "speed_b": 42.47372055940769
+  }
+ },
+ {
+  "time": 1790214911.501054,
+  "run_id": "PaiyFbD4-ukbXHmI-5P4DR2z_BG_QbQ3",
+  "observation": {
+   "flow_a": 43.78723332336192,
+   "flow_b": 36.47744325033325,
+   "speed_a": 40.64840370025344,
+   "speed_b": 38.41628694012562
+  }
+ },
+ {
+  "time": 1790214911.5582862,
+  "run_id": "mWprReBmDxQlupCIqhlHyQiO-4UvMQ-a",
+  "observation": {
+   "flow_a": 44.48344812398061,
+   "flow_b": 37.878133118804264,
+   "speed_a": 30.98222923933342,
+   "speed_b": 37.68758429720763
+  }
+ },
+ {
+  "time": 1790214911.697983,
+  "run_id": "Kf5Rcstp-GAb5kQjt2hfmal7cdmwIuwi",
+  "observation": {
+   "flow_a": 30.659483378770343,
+   "flow_b": 43.69757106370214,
+   "speed_a": 37.158399752903144,
+   "speed_b": 37.73622454470018
+  }
+ },
+ {
+  "time": 1790214911.7531068,
+  "run_id": "lqb_xWDAwgNTQRXrn_Jh6NK6SBhPq5BB",
+  "observation": {
+   "flow_a": 40.12887000707495,
+   "flow_b": 31.898086423048674,
+   "speed_a": 40.51824899307809,
+   "speed_b": 40.120646989261864
+  }
+ },
+ {
+  "time": 1790214911.811764,
+  "run_id": "T01oDIDLNwlOkubkr3Lb6Ky-iEZTP8X7",
+  "observation": {
+   "flow_a": 39.56311315249526,
+   "flow_b": 31.760685605390524,
+   "speed_a": 42.29470517310046,
+   "speed_b": 35.94153151560048
+  }
+ },
+ {
+  "time": 1790214911.865294,
+  "run_id": "zDkBIq3Cav1X9wvHhJniFMcK3FHvO8ed",
+  "observation": {
+   "flow_a": 38.90798399656041,
+   "flow_b": 37.106272200134164,
+   "speed_a": 31.81272776558075,
+   "speed_b": 30.52883150502734
+  }
+ },
+ {
+  "time": 1790214911.919005,
+  "run_id": "48RJYALSQzNPlso1mVGcDwklGv1tTRCE",
+  "observation": {
+   "flow_a": 38.10204671832404,
+   "flow_b": 31.664999592082175,
+   "speed_a": 29.940755588068303,
+   "speed_b": 33.71464749814547
+  }
+ }
+]
