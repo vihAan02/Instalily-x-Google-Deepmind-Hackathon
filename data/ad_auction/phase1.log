@@ -1,0 +1,4 @@
+ad_auction: recovery_spacing {'seed': 8} -> 360 steps
+saved data/ad_auction/runs/002_recovery_spacing.json; remaining 1400
+ad_auction: random_holds {'n_steps': 800, 'seed': 108, 'max_hold': 300} -> 800 steps
+saved data/ad_auction/runs/003_random800.json; remaining 600

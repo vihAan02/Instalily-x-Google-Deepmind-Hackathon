@@ -7,19 +7,35 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 
 | Date (Toronto) | Time | Phase | Systems | Zip | Git tag | Slot # | Public score |
 |---|---|---|---|---|---|---|---|
-| 2026-09-23 | pending | Public | all 10 | uploads/v0_persistence_all10.zip | v0 | 1 | |
+| 2026-09-23 | pending | Public | all 10 | uploads/v0_persistence_all10.zip | v0 | 1 (if uploaded) | |
+| 2026-09-23 | pending | Public | all 10 | uploads/v1_fm_all10.zip | v1 | 2 | |
 
 ## Simulator steps spent (of 2,000 per system)
 
 | System | Spent | Remaining | Notes |
 |---|---|---|---|
-| epidemic | 0 | 2000 | |
-| market | 0 | 2000 | |
-| traffic | 0 | 2000 | |
-| power_grid | 0 | 2000 | |
-| supply_chain | 0 | 2000 | |
-| wildlife | 0 | 2000 | |
-| reservoir | 0 | 2000 | |
-| ad_auction | 0 | 2000 | |
-| social_contagion | 0 | 2000 | |
-| hospital_queue | 0 | 2000 | |
+| epidemic | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| market | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| traffic | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| power_grid | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| supply_chain | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| wildlife | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| reservoir | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| ad_auction | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| social_contagion | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| hospital_queue | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+
+## v1 local CV (leave-one-run-out, proxy sigma = std of observable)
+
+| System | persistence | v1 (M1) | kinds |
+|---|---|---|---|
+| epidemic | 0.525 | 0.731 | hgb+et |
+| market | 0.293 | 0.739 | et |
+| traffic | 0.402 | 0.796 | et |
+| power_grid | 0.540 | 0.759 | ridge+hgb |
+| supply_chain | 0.578 | 0.732 | hgb |
+| wildlife | 0.335 | 0.871 | ridge+hgb+et |
+| reservoir | 0.392 | 0.705 | hgb |
+| ad_auction | 0.538 | 0.808 | ridge+hgb+et |
+| social_contagion | 0.591 | 0.777 | ridge+hgb |
+| hospital_queue | 0.554 | 0.849 | hgb |

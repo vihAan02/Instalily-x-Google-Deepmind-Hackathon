@@ -1,0 +1,4 @@
+reservoir: recovery_spacing {'seed': 7} -> 360 steps
+saved data/reservoir/runs/002_recovery_spacing.json; remaining 1400
+reservoir: random_holds {'n_steps': 800, 'seed': 107, 'max_hold': 300} -> 800 steps
+saved data/reservoir/runs/003_random800.json; remaining 600

@@ -1,0 +1,4 @@
+power_grid: recovery_spacing {'seed': 4} -> 360 steps
+saved data/power_grid/runs/002_recovery_spacing.json; remaining 1400
+power_grid: random_holds {'n_steps': 800, 'seed': 104, 'max_hold': 300} -> 800 steps
+saved data/power_grid/runs/003_random800.json; remaining 600

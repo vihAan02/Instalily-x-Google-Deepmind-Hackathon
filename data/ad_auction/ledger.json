@@ -4,5 +4,17 @@
   "file": "001_probe.json",
   "steps": 240,
   "remaining": 1760
+ },
+ {
+  "time": "2026-09-23 21:59:19",
+  "file": "002_recovery_spacing.json",
+  "steps": 360,
+  "remaining": 1400
+ },
+ {
+  "time": "2026-09-23 22:00:16",
+  "file": "003_random800.json",
+  "steps": 800,
+  "remaining": 600
  }
 ]
