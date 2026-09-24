@@ -1,0 +1,5 @@
+market fold 001_probe.json: 0.836 (390s)
+market fold 002_recovery_spacing.json: 0.825 (327s)
+market fold 003_random800.json: 0.740 (200s)
+market fold 004_sustain300.json: 0.794 (165s)
+market GRU CV mean 0.798 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

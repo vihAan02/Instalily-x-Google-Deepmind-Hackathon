@@ -1,0 +1,12 @@
+[
+ {
+  "school_closure": 0.6,
+  "mask_mandate": 0.6,
+  "vaccination_rate": 0.002
+ },
+ {
+  "school_closure": 0.3,
+  "mask_mandate": 0.3,
+  "vaccination_rate": 0.001
+ }
+]

@@ -1,0 +1,5 @@
+supply_chain fold 001_probe.json: 0.712 (382s)
+supply_chain fold 002_recovery_spacing.json: 0.821 (318s)
+supply_chain fold 003_random800.json: 0.589 (206s)
+supply_chain fold 004_sustain300.json: 0.570 (167s)
+supply_chain GRU CV mean 0.673 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

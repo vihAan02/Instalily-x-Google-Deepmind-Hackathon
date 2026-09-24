@@ -1,0 +1,41 @@
+{
+ "random_best": {
+  "A": {
+   "staffing": 5.562477748700726,
+   "elective_scheduling": 19.062586796555976,
+   "diagnostic_allocation": 0.34655789306085527,
+   "urgent_priority": 0.2878779148564,
+   "overtime": 0.35920119725374633,
+   "followup_capacity": 0.9469058356578911
+  },
+  "B": {
+   "staffing": 7.655585380534114,
+   "elective_scheduling": 3.606358030593757,
+   "diagnostic_allocation": 0.45254555364692106,
+   "urgent_priority": 0.03937870708469238,
+   "overtime": 0.10092124118896661,
+   "followup_capacity": 0.9882351487225011
+  },
+  "d": 0.6969959580290934
+ },
+ "random_median_d": 0.21864019136597287,
+ "gemma": {
+  "A": {
+   "staffing": 10.0,
+   "elective_scheduling": 15.0,
+   "diagnostic_allocation": 0.4,
+   "urgent_priority": 0.6,
+   "overtime": 0.7,
+   "followup_capacity": 0.1
+  },
+  "B": {
+   "staffing": 15.0,
+   "elective_scheduling": 0.0,
+   "diagnostic_allocation": 0.4,
+   "urgent_priority": 0.6,
+   "overtime": 0.0,
+   "followup_capacity": 1.0
+  },
+  "d": 0.21885991881410105
+ }
+}

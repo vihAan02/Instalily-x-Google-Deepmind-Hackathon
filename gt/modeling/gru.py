@@ -90,8 +90,11 @@ def cv(system, **kw):
         t0 = time.time()
         net = train(spec, [r for j, r in enumerate(runs) if j != i], center, scale, **kw)
         Y = np.array([[o[k] for k in obs] for o in test['observations']])
-        s = score(forecast(net, spec, test, center, scale), Y, sigma)[0]
+        P = forecast(net, spec, test, center, scale)
+        s = score(P, Y, sigma)[0]
         res.append(s)
+        oof = ROOT / 'data' / system / 'oof'; oof.mkdir(exist_ok=True)
+        np.save(oof / f'gru_{test["file"].replace(".json", "")}.npy', P)
         print(f'{system} fold {test["file"]}: {s:.3f} ({time.time()-t0:.0f}s)', flush=True)
     print(f'{system} GRU CV mean {np.mean(res):.3f} {kw}', flush=True)
     return float(np.mean(res))

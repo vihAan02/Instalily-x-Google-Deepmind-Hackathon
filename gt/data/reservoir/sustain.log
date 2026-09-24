@@ -1,0 +1,2 @@
+reservoir: custom {'segments': [['sustainA_maxdisagree', {'release_rate': 4.973015859326967, 'irrigation_allocation': 5.20666289810676, 'withdrawal_depth': 0.001524221856720187, 'aeration': 0.1923095412446758}, 200], ['sustainB_gemma', {'release_rate': 3.0, 'irrigation_allocation': 0.0, 'withdrawal_depth': 0.2, 'aeration': 1.0}, 100]]} -> 300 steps
+saved data/reservoir/runs/004_sustain300.json; remaining 300

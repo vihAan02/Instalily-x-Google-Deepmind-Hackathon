@@ -1,0 +1,18 @@
+[
+ {
+  "signal_timing": 0.8,
+  "lane_closure": 0.4,
+  "toll": 0.5,
+  "ramp_metering": 0.1,
+  "freight_priority": 0.6,
+  "clearance_effort": 0.3
+ },
+ {
+  "signal_timing": 0.5,
+  "lane_closure": 0.0,
+  "toll": 4.5,
+  "ramp_metering": 0.8,
+  "freight_priority": 0.5,
+  "clearance_effort": 1.0
+ }
+]

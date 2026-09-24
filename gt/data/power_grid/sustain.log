@@ -1,0 +1,2 @@
+power_grid: custom {'segments': [['sustainA_maxdisagree', {'price_signal': 1.8340933455196302, 'reserve_dispatch': 48.36904723219592, 'charging_allowance': 0.4984408914907503, 'interconnector': 0.4986465918650089}, 200], ['sustainB_gemma', {'price_signal': 0.3, 'reserve_dispatch': 0.0, 'charging_allowance': 1.0, 'interconnector': 0.5}, 100]]} -> 300 steps
+saved data/power_grid/runs/004_sustain300.json; remaining 300

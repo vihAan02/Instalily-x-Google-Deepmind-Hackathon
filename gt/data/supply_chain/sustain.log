@@ -1,0 +1,2 @@
+supply_chain: custom {'segments': [['sustainA_maxdisagree', {'order_quantity': 64.81737887972716, 'lead_time_buy': 0.9021659504395827, 'product_mix': 0.3101475693193326, 'production_effort': 1.094747622390193, 'receiving_effort': 1.3482574319519902, 'maintenance': 0.6839839319154413}, 200], ['sustainB_gemma', {'order_quantity': 20.0, 'lead_time_buy': 0.7, 'product_mix': 0.6, 'production_effort': 0.7, 'receiving_effort': 1.3, 'maintenance': 0.8}, 100]]} -> 300 steps
+saved data/supply_chain/runs/004_sustain300.json; remaining 300

@@ -1,0 +1,2 @@
+epidemic: custom {'segments': [['sustainA_maxdisagree', {'school_closure': 0.946502554169996, 'mask_mandate': 0.9384387997349186, 'vaccination_rate': 0.0027295535322153074}, 200], ['sustainB_gemma', {'school_closure': 0.3, 'mask_mandate': 0.3, 'vaccination_rate': 0.001}, 100]]} -> 300 steps
+saved data/epidemic/runs/004_sustain300.json; remaining 300

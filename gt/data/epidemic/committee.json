@@ -1,0 +1,29 @@
+{
+ "random_best": {
+  "A": {
+   "school_closure": 0.946502554169996,
+   "mask_mandate": 0.9384387997349186,
+   "vaccination_rate": 0.0027295535322153074
+  },
+  "B": {
+   "school_closure": 0.9805166506472687,
+   "mask_mandate": 0.036392037611485795,
+   "vaccination_rate": 6.490952956507224e-05
+  },
+  "d": 0.3181646189186135
+ },
+ "random_median_d": 0.20664208926252015,
+ "gemma": {
+  "A": {
+   "school_closure": 0.6,
+   "mask_mandate": 0.6,
+   "vaccination_rate": 0.002
+  },
+  "B": {
+   "school_closure": 0.3,
+   "mask_mandate": 0.3,
+   "vaccination_rate": 0.001
+  },
+  "d": 0.1837848686548899
+ }
+}

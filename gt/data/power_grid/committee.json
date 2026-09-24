@@ -1,0 +1,33 @@
+{
+ "random_best": {
+  "A": {
+   "price_signal": 1.8340933455196302,
+   "reserve_dispatch": 48.36904723219592,
+   "charging_allowance": 0.4984408914907503,
+   "interconnector": 0.4986465918650089
+  },
+  "B": {
+   "price_signal": 1.1752341283508727,
+   "reserve_dispatch": 66.74835394132742,
+   "charging_allowance": 0.5962868615831063,
+   "interconnector": 0.38490114597266045
+  },
+  "d": 0.4758313243954235
+ },
+ "random_median_d": 0.24937259790509764,
+ "gemma": {
+  "A": {
+   "price_signal": 1.5,
+   "reserve_dispatch": 120.0,
+   "charging_allowance": 0.0,
+   "interconnector": 0.5
+  },
+  "B": {
+   "price_signal": 0.3,
+   "reserve_dispatch": 0.0,
+   "charging_allowance": 1.0,
+   "interconnector": 0.5
+  },
+  "d": 0.19822510005675437
+ }
+}

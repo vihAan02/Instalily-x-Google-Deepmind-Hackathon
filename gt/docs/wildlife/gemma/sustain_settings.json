@@ -1,0 +1,12 @@
+[
+ {
+  "hunting_quota": 0.0,
+  "habitat_protection": 0.7,
+  "corridor_access": 0.5
+ },
+ {
+  "hunting_quota": 4.0,
+  "habitat_protection": 0.3,
+  "corridor_access": 0.2
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "release_rate": 9.0,
+  "irrigation_allocation": 6.0,
+  "withdrawal_depth": 0.5,
+  "aeration": 0.2
+ },
+ {
+  "release_rate": 3.0,
+  "irrigation_allocation": 0.0,
+  "withdrawal_depth": 0.2,
+  "aeration": 1.0
+ }
+]

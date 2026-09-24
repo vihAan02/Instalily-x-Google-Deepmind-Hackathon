@@ -1,0 +1,2 @@
+traffic: custom {'segments': [['sustainA_maxdisagree', {'signal_timing': 0.3749212749262142, 'lane_closure': 0.3593148893639896, 'toll': 3.4979764557530926, 'ramp_metering': 0.42653532354402823, 'freight_priority': 0.30190311621935595, 'clearance_effort': 0.7347509912186152}, 200], ['sustainB_gemma', {'signal_timing': 0.5, 'lane_closure': 0.0, 'toll': 4.5, 'ramp_metering': 0.8, 'freight_priority': 0.5, 'clearance_effort': 1.0}, 100]]} -> 300 steps
+saved data/traffic/runs/004_sustain300.json; remaining 300

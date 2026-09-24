@@ -1,0 +1,2 @@
+hospital_queue: custom {'segments': [['sustainA_maxdisagree', {'staffing': 5.562477748700726, 'elective_scheduling': 19.062586796555976, 'diagnostic_allocation': 0.34655789306085527, 'urgent_priority': 0.2878779148564, 'overtime': 0.35920119725374633, 'followup_capacity': 0.9469058356578911}, 200], ['sustainB_gemma', {'staffing': 15.0, 'elective_scheduling': 0.0, 'diagnostic_allocation': 0.4, 'urgent_priority': 0.6, 'overtime': 0.0, 'followup_capacity': 1.0}, 100]]} -> 300 steps
+saved data/hospital_queue/runs/004_sustain300.json; remaining 300

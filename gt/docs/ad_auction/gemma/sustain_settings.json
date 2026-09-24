@@ -1,0 +1,12 @@
+[
+ {
+  "bid": 4.0,
+  "budget_cap": 80.0,
+  "targeting_breadth": 0.8
+ },
+ {
+  "bid": 1.5,
+  "budget_cap": 20.0,
+  "targeting_breadth": 0.55
+ }
+]

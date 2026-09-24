@@ -1,0 +1,29 @@
+{
+ "random_best": {
+  "A": {
+   "bid": 0.011787823596769442,
+   "budget_cap": 82.27314105314157,
+   "targeting_breadth": 0.5755113791738136
+  },
+  "B": {
+   "bid": 0.44912180597796836,
+   "budget_cap": 75.76039219664368,
+   "targeting_breadth": 0.8890933337404973
+  },
+  "d": 0.6179471042347191
+ },
+ "random_median_d": 0.22723736807272568,
+ "gemma": {
+  "A": {
+   "bid": 4.0,
+   "budget_cap": 80.0,
+   "targeting_breadth": 0.8
+  },
+  "B": {
+   "bid": 1.5,
+   "budget_cap": 20.0,
+   "targeting_breadth": 0.55
+  },
+  "d": 0.25450215577700597
+ }
+}

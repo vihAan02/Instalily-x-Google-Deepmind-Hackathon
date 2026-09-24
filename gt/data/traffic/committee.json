@@ -1,0 +1,41 @@
+{
+ "random_best": {
+  "A": {
+   "signal_timing": 0.3749212749262142,
+   "lane_closure": 0.3593148893639896,
+   "toll": 3.4979764557530926,
+   "ramp_metering": 0.42653532354402823,
+   "freight_priority": 0.30190311621935595,
+   "clearance_effort": 0.7347509912186152
+  },
+  "B": {
+   "signal_timing": 0.3749212749262142,
+   "lane_closure": 0.3593148893639896,
+   "toll": 3.4979764557530926,
+   "ramp_metering": 0.42653532354402823,
+   "freight_priority": 0.30190311621935595,
+   "clearance_effort": 0.7347509912186152
+  },
+  "d": 0.5301105983582839
+ },
+ "random_median_d": 0.2353360538664488,
+ "gemma": {
+  "A": {
+   "signal_timing": 0.8,
+   "lane_closure": 0.4,
+   "toll": 0.5,
+   "ramp_metering": 0.1,
+   "freight_priority": 0.6,
+   "clearance_effort": 0.3
+  },
+  "B": {
+   "signal_timing": 0.5,
+   "lane_closure": 0.0,
+   "toll": 4.5,
+   "ramp_metering": 0.8,
+   "freight_priority": 0.5,
+   "clearance_effort": 1.0
+  },
+  "d": 0.3209873157019518
+ }
+}

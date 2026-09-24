@@ -1,0 +1,2 @@
+wildlife: custom {'segments': [['sustainA_maxdisagree', {'hunting_quota': 0.315029656677539, 'habitat_protection': 0.10092124118896661, 'corridor_access': 0.9882351487225011}, 200], ['sustainB_gemma', {'hunting_quota': 4.0, 'habitat_protection': 0.3, 'corridor_access': 0.2}, 100]]} -> 300 steps
+saved data/wildlife/runs/004_sustain300.json; remaining 300

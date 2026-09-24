@@ -1,0 +1,14 @@
+[
+ {
+  "price_signal": 1.5,
+  "reserve_dispatch": 120.0,
+  "charging_allowance": 0.0,
+  "interconnector": 0.5
+ },
+ {
+  "price_signal": 0.3,
+  "reserve_dispatch": 0.0,
+  "charging_allowance": 1.0,
+  "interconnector": 0.5
+ }
+]

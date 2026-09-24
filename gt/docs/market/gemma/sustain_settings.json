@@ -1,0 +1,10 @@
+[
+ {
+  "interest_rate": 0.08,
+  "transaction_tax": 0.04
+ },
+ {
+  "interest_rate": 0.0,
+  "transaction_tax": 0.0
+ }
+]

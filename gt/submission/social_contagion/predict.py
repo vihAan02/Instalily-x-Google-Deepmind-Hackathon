@@ -1,8 +1,9 @@
-"""Grey-box forecaster: fitted physical-style state model rolled forward from the initial observation."""
+"""Weighted mixture forecaster: M1 fading-memory trees, GRU state model and/or a grey-box physical model.
+Pure numerical (numpy/scipy/sklearn/joblib); no network, simulator or model calls."""
 import importlib.util
-import json
 from pathlib import Path
 import numpy as np
+import joblib
 
 _HERE = Path(__file__).resolve().parent
 _STATE = {}
@@ -17,24 +18,58 @@ def _mod(name):
 
 def _load():
     if not _STATE:
-        cfg = json.loads((_HERE / 'greybox.json').read_text())
-        _STATE['cfg'] = cfg
-        _STATE['xp'] = _mod('xp').NP
-        _STATE['core'] = _mod(cfg['core'])
-    return _STATE['cfg'], _STATE['xp'], _STATE['core']
+        m = joblib.load(_HERE / 'model.joblib')
+        _STATE['m'] = m
+        _STATE['fm'] = _mod('fmcore')
+        if any(mem['type'] == 'gru' for mem in m['members']):
+            _STATE['gru'] = _mod('grucore')
+        if any(mem['type'] == 'gb' for mem in m['members']):
+            _STATE['xp'] = _mod('xp').NP
+            _STATE['core'] = _mod(m['gb_core'])
+    return _STATE
+
+
+def _gb(st, P, y0, interventions, controls, n_obs):
+    core, xp = st['core'], st['xp']
+    x = core.init_state(y0, P, xp)
+    out = np.empty((len(interventions), n_obs))
+    for t, a in enumerate(interventions):
+        x, y = core.step(x, np.array([float(a[c]) for c in controls]), P, xp)
+        out[t] = y
+    return out
 
 
 def predict(initial, interventions, context):
-    cfg, xp, core = _load()
-    obs, controls, P = cfg['observables'], cfg['controls'], cfg['params']
-    lo, hi, fallback = np.asarray(cfg['lo']), np.asarray(cfg['hi']), np.asarray(cfg['center'])
-    y0 = np.array([float(initial.get(k, c)) for k, c in zip(obs, fallback)])
-    x = core.init_state(y0, P, xp)
-    out = np.empty((len(interventions), len(obs)))
-    for t, a in enumerate(interventions):
-        u = np.array([float(a[c]) for c in controls])
-        x, y = core.step(x, u, P, xp)
-        out[t] = y
-    out = np.where(np.isfinite(out), out, fallback)
-    out = np.clip(out, lo, hi)
-    return [dict(zip(obs, row)) for row in out.tolist()]
+    st = _load(); m = st['m']; fm = st['fm']
+    if len(interventions) == 0:
+        return []
+    obs, controls = m['observables'], m['controls']
+    center, scale = np.asarray(m['center']), np.asarray(m['scale'])
+    y0 = np.array([float(initial.get(k, c)) for k, c in zip(obs, center)])
+    y0n = (y0 - center) / scale
+    u = fm.normalize_actions(interventions, controls, m['bounds'])
+    X = None
+    total = np.zeros((len(interventions), len(obs)))
+    wsum = 0.0
+    for mem in m['members']:
+        w = mem['weight']
+        if w <= 0:
+            continue
+        if mem['type'] == 'fm':
+            if X is None:
+                X = fm.features(u, y0n, np.asarray(m['u_ref']))
+            models = mem['models']
+            if len(models) == 1 and len(obs) > 1:
+                Yn = np.asarray(models[0].predict(X)).reshape(len(X), -1)
+            else:
+                Yn = np.column_stack([mm.predict(X) for mm in models])
+            Y = center + scale * Yn
+        elif mem['type'] == 'gru':
+            Y = center + scale * np.mean([st['gru'].run(sd, y0n, u) for sd in mem['sds']], axis=0)
+        else:
+            Y = _gb(st, mem['params'], y0, interventions, controls, len(obs))
+        Y = np.where(np.isfinite(Y), Y, center)
+        total += w * Y; wsum += w
+    Y = total / wsum
+    Y = np.clip(Y, np.asarray(m['lo']), np.asarray(m['hi']))
+    return [dict(zip(obs, row)) for row in Y.tolist()]

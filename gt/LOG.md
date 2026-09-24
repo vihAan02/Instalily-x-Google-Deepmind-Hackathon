@@ -16,16 +16,16 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 
 | System | Spent | Remaining | Notes |
 |---|---|---|---|
-| epidemic | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| market | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| traffic | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| power_grid | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| supply_chain | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| wildlife | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| reservoir | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| ad_auction | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| epidemic | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| market | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| traffic | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| power_grid | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| supply_chain | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| wildlife | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| reservoir | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| ad_auction | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
 | social_contagion | 1700 | 300 | + sustain300 (Thu 00:36): A saturates ~240, models said ~195 |
-| hospital_queue | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| hospital_queue | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
 
 ## v1 local CV (leave-one-run-out, proxy sigma = std of observable)
 
@@ -64,3 +64,27 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
   below v2 (0.5218), even though it fits all 4 runs 0.86-0.89 in-sample. Local fit/CV is not tracking the public score
   for social; something structural is still missing. Better social model = v2 (tag v2). 1 social slot left today.
 - Slots used today (Sep 24): social_contagion 2/3, supply_chain 2/3, other 7 non-reservoir systems 1/3, reservoir 0/3.
+
+- 2026-09-24 ~09:00 — Sustained 300-step runs on 9 systems (A = random setting with max M1-vs-GRU disagreement for 200
+  steps, B = Gemma's suggested setting for 100). All systems now at 300 steps (reserve). **User: no further simulator
+  calls until explicitly approved.**
+- Out-of-sample score of the live models on these new sustained runs (proxy sigma): ad_auction 0.469 (bid~0 regime
+  never seen), supply_chain 0.642, wildlife 0.667, hospital_queue 0.700, power_grid 0.715, market 0.723,
+  traffic 0.751, epidemic 0.820, reservoir 0.864. Mirrors the public ranking: grey-box systems hold up best.
+- Gemma (gemma-4-31b-it) mechanism notes per system saved in gt/docs/<system>/gemma/.
+
+## v3 (built 2026-09-24 ~09:45) — all members retrained on 4 runs (incl. sustain300); weights from OOF selection
+(4 folds, sustained fold weighted 2x; modeling/selection.json)
+
+| System | v3 mixture | OOF score | live model's OOF-equivalent |
+|---|---|---|---|
+| ad_auction | grey-box (budget pacing + audience depletion + fulfillment pipeline) | 0.907 | M1+GRU 0.47 on sustain |
+| epidemic | 0.75 grey-box + 0.25 M1-ET | 0.869 | grey-box 0.859 |
+| wildlife | 0.75 GRU + 0.25 M1-HGB | 0.822 | |
+| social_contagion | 0.75 grey-box + 0.25 GRU | 0.809 | grey-box 0.774 |
+| hospital_queue | 0.75 GRU + 0.25 M1-ET | 0.802 | |
+| market | GRU only | 0.798 | M1 0.72 |
+| traffic | 0.5 M1-ET + 0.5 GRU | 0.787 | |
+| power_grid | 0.25 ET + 0.25 HGB + 0.5 GRU | 0.748 | |
+| supply_chain | M1-HGB (v1 family, now 4 runs) | 0.688 | |
+| reservoir | unchanged (v1.1 hybrid) | — | 0.864 on unseen sustain300 |

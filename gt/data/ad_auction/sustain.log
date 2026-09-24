@@ -1,0 +1,2 @@
+ad_auction: custom {'segments': [['sustainA_maxdisagree', {'bid': 0.011787823596769442, 'budget_cap': 82.27314105314157, 'targeting_breadth': 0.5755113791738136}, 200], ['sustainB_gemma', {'bid': 1.5, 'budget_cap': 20.0, 'targeting_breadth': 0.55}, 100]]} -> 300 steps
+saved data/ad_auction/runs/004_sustain300.json; remaining 300

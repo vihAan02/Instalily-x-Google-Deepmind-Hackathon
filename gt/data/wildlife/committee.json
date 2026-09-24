@@ -1,0 +1,29 @@
+{
+ "random_best": {
+  "A": {
+   "hunting_quota": 0.315029656677539,
+   "habitat_protection": 0.10092124118896661,
+   "corridor_access": 0.9882351487225011
+  },
+  "B": {
+   "hunting_quota": 0.315029656677539,
+   "habitat_protection": 0.10092124118896661,
+   "corridor_access": 0.9882351487225011
+  },
+  "d": 0.2115254149354266
+ },
+ "random_median_d": 0.07554583788618817,
+ "gemma": {
+  "A": {
+   "hunting_quota": 0.0,
+   "habitat_protection": 0.7,
+   "corridor_access": 0.5
+  },
+  "B": {
+   "hunting_quota": 4.0,
+   "habitat_protection": 0.3,
+   "corridor_access": 0.2
+  },
+  "d": 0.09383512937969565
+ }
+}

@@ -1,0 +1,5 @@
+social_contagion fold 001_probe.json: 0.872 {'adopters_a': 0.897, 'adopters_b': 0.846} (28s)
+social_contagion fold 002_recovery_spacing.json: 0.830 {'adopters_a': 0.887, 'adopters_b': 0.772} (25s)
+social_contagion fold 003_random800.json: 0.777 {'adopters_a': 0.784, 'adopters_b': 0.769} (22s)
+social_contagion fold 004_sustain300.json: 0.697 {'adopters_a': 0.636, 'adopters_b': 0.758} (17s)
+social_contagion greybox CV mean 0.794

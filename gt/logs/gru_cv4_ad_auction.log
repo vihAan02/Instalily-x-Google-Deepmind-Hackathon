@@ -1,0 +1,5 @@
+ad_auction fold 001_probe.json: 0.863 (386s)
+ad_auction fold 002_recovery_spacing.json: 0.908 (322s)
+ad_auction fold 003_random800.json: 0.717 (203s)
+ad_auction fold 004_sustain300.json: 0.533 (167s)
+ad_auction GRU CV mean 0.755 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

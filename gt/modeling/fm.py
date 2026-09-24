@@ -34,7 +34,7 @@ def make_model(kind):
         return lambda: HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, max_leaf_nodes=15,
                                                      min_samples_leaf=20, l2_regularization=1.0, loss='absolute_error')
     if kind == 'et':
-        return lambda: ExtraTreesRegressor(n_estimators=200, min_samples_leaf=5, max_features=0.5, n_jobs=-1, random_state=0)
+        return lambda: ExtraTreesRegressor(n_estimators=200, min_samples_leaf=5, max_features=0.5, n_jobs=2, random_state=0)
     raise ValueError(kind)
 
 
@@ -73,9 +73,12 @@ def cv(system, kinds=('ridge', 'hgb', 'et')):
         res['persist'].append(score(persist, truth, sigma)[0])
         tr = np.array([[o[k] for k in obs] for r in train for o in r['observations']])
         res['mean'].append(score(np.repeat(np.median(tr, axis=0)[None], len(truth), axis=0), truth, sigma)[0])
+        oof = ROOT / 'data' / system / 'oof'; oof.mkdir(exist_ok=True)
         for kind in kinds:
             models = fit(spec, train, kind, center, scale)
-            res[kind].append(score(predict_run(models, spec, test, center, scale), truth, sigma)[0])
+            P = predict_run(models, spec, test, center, scale)
+            np.save(oof / f'fm_{kind}_{test["file"].replace(".json", "")}.npy', P)
+            res[kind].append(score(P, truth, sigma)[0])
     return {k: (float(np.mean(v)), [round(x, 3) for x in v]) for k, v in res.items()}
 
 

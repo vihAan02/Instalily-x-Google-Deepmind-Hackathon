@@ -1,0 +1,5 @@
+wildlife fold 001_probe.json: 0.906 (390s)
+wildlife fold 002_recovery_spacing.json: 0.899 (327s)
+wildlife fold 003_random800.json: 0.840 (200s)
+wildlife fold 004_sustain300.json: 0.723 (165s)
+wildlife GRU CV mean 0.842 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

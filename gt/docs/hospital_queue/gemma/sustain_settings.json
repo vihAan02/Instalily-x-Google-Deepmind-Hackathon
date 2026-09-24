@@ -1,0 +1,18 @@
+[
+ {
+  "staffing": 10.0,
+  "elective_scheduling": 15.0,
+  "diagnostic_allocation": 0.4,
+  "urgent_priority": 0.6,
+  "overtime": 0.7,
+  "followup_capacity": 0.1
+ },
+ {
+  "staffing": 15.0,
+  "elective_scheduling": 0.0,
+  "diagnostic_allocation": 0.4,
+  "urgent_priority": 0.6,
+  "overtime": 0.0,
+  "followup_capacity": 1.0
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "random_best": {
+  "A": {
+   "interest_rate": 0.09097462559682401,
+   "transaction_tax": 0.049139273801882655
+  },
+  "B": {
+   "interest_rate": 0.09097462559682401,
+   "transaction_tax": 0.049139273801882655
+  },
+  "d": 0.43510962480261706
+ },
+ "random_median_d": 0.16925118741716644,
+ "gemma": {
+  "A": {
+   "interest_rate": 0.08,
+   "transaction_tax": 0.04
+  },
+  "B": {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  "d": 0.2866060490643075
+ }
+}
