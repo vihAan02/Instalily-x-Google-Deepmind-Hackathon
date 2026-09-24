@@ -1,0 +1,4 @@
+epidemic fold 001_probe.json: 0.844 (148s)
+epidemic fold 002_recovery_spacing.json: 0.883 (144s)
+epidemic fold 003_random800.json: 0.739 (81s)
+epidemic GRU CV mean 0.822 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

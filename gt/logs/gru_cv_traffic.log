@@ -1,0 +1,4 @@
+traffic fold 001_probe.json: 0.892 (151s)
+traffic fold 002_recovery_spacing.json: 0.842 (146s)
+traffic fold 003_random800.json: 0.605 (80s)
+traffic GRU CV mean 0.780 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

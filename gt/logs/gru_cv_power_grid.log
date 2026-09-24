@@ -1,0 +1,4 @@
+power_grid fold 001_probe.json: 0.836 (150s)
+power_grid fold 002_recovery_spacing.json: 0.799 (145s)
+power_grid fold 003_random800.json: 0.667 (80s)
+power_grid GRU CV mean 0.767 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}
