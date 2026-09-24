@@ -9,6 +9,7 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 |---|---|---|---|---|---|---|---|
 | 2026-09-23 | ~22:15 | Public | all 10 | uploads/v1_fm_all10.zip | v1 | 1 | mean 0.597 (see below) |
 | 2026-09-23 | ~23:55 | Public | reservoir | uploads/v1.1_reservoir.zip | v1.1 | 2 | reservoir 0.7907 (local 0.82) |
+| 2026-09-24 | ~00:25 | Public | 9 (all but reservoir) | uploads/v2_9sys.zip | v2 | 1 | mean 0.6655; supply_chain regressed |
 
 ## Simulator steps spent (of 2,000 per system)
 
@@ -42,16 +43,16 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 
 ## Public scores by version
 
-| System | v1 | v1.1 |
-|---|---|---|
-| ad_auction | 0.5780 |
-| epidemic | 0.4722 |
-| hospital_queue | 0.6135 |
-| market | 0.5641 |
-| power_grid | 0.6479 |
-| reservoir | 0.6182 | **0.7907** |
-| social_contagion | 0.4908 |
-| supply_chain | 0.6972 |
-| traffic | 0.6755 |
-| wildlife | 0.6131 |
-| **mean** | **0.5971** | **0.6143** |
+| System | v1 | v1.1 | v2 | model in v2 |
+|---|---|---|---|---|
+| ad_auction | 0.5780 | | **0.6585** | M1+GRU |
+| epidemic | 0.4722 | | **0.6957** | grey-box SEIRS+beds |
+| hospital_queue | 0.6135 | | **0.6494** | M1+GRU |
+| market | 0.5641 | | **0.6144** | M1+GRU |
+| power_grid | 0.6479 | | **0.6851** | M1+GRU |
+| reservoir | 0.6182 | **0.7907** | (v1.1) | hybrid mass balance |
+| social_contagion | 0.4908 | | **0.5218** | grey-box 2-community |
+| supply_chain | **0.6972** | | 0.6329 | M1+GRU (worse -> revert/replace) |
+| traffic | 0.6755 | | **0.7121** | M1+GRU |
+| wildlife | 0.6131 | | **0.6947** | M1+GRU |
+| **mean** | 0.5971 | 0.6143 | **0.6655** | |
