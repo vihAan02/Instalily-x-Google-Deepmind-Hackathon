@@ -16,5 +16,11 @@
   "file": "003_random800.json",
   "steps": 800,
   "remaining": 600
+ },
+ {
+  "time": "2026-09-24 00:35:45",
+  "file": "004_sustain300.json",
+  "steps": 300,
+  "remaining": 300
  }
 ]

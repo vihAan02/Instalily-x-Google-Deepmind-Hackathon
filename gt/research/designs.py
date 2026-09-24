@@ -95,7 +95,13 @@ def random_holds(spec, n_steps, seed, min_hold=5, max_hold=200, p_single=0.5, p_
     return segs
 
 
-DESIGNS = {'probe': probe, 'one_factor': one_factor, 'recovery_spacing': recovery_spacing,
+def custom(spec, segments):
+    """segments: list of [label, {control: value (missing -> recovery)}, n]."""
+    rec = level(spec, 0.0)
+    return [(lab, clip(spec, {**rec, **act}), n) for lab, act, n in segments]
+
+
+DESIGNS = {'custom': custom, 'probe': probe, 'one_factor': one_factor, 'recovery_spacing': recovery_spacing,
            'order_swap': order_swap, 'random_holds': random_holds}
 
 

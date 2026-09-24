@@ -23,7 +23,7 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 | wildlife | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
 | reservoir | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
 | ad_auction | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
-| social_contagion | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
+| social_contagion | 1700 | 300 | + sustain300 (Thu 00:36): A saturates ~240, models said ~195 |
 | hospital_queue | 1400 | 600 | probe 240, recovery_spacing 360, random800 800 |
 
 ## v1 local CV (leave-one-run-out, proxy sigma = std of observable)
