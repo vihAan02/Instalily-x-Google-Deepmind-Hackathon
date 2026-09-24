@@ -88,3 +88,23 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 | power_grid | 0.25 ET + 0.25 HGB + 0.5 GRU | 0.748 | |
 | supply_chain | M1-HGB (v1 family, now 4 runs) | 0.688 | |
 | reservoir | unchanged (v1.1 hybrid) | — | 0.864 on unseen sustain300 |
+
+### v3 public results (uploaded 2026-09-24 ~10:15; slot 2 for 7 systems, slot 3 for social + supply)
+
+| System | best before v3 | v3 | delta | verdict |
+|---|---|---|---|---|
+| ad_auction | 0.6585 | **0.8471** | +0.189 | keep (grey-box) |
+| power_grid | 0.6851 | **0.7517** | +0.067 | keep |
+| hospital_queue | 0.6494 | **0.6879** | +0.039 | keep |
+| wildlife | 0.6947 | **0.7301** | +0.035 | keep |
+| traffic | 0.7121 | **0.7405** | +0.028 | keep |
+| social_contagion | 0.5218 (v2) | **0.5485** | +0.027 | keep (best so far) |
+| epidemic | **0.6957** (v2) | 0.6441 | -0.052 | WORSE: grey-box refit on 4 runs moved params a lot (beta 1.28->2.10, gamma 0.41->0.99) |
+| supply_chain | **0.6972** (v1) | 0.6761 | -0.021 | WORSE: same M1-HGB, just + sustain300 run; 0 slots left today -> revert tomorrow |
+| market | **0.6144** (v2) | 0.6101 | -0.004 | ~equal (GRU-only vs v2 M1+GRU) |
+| reservoir | 0.7907 | (v1.1) | | unchanged |
+
+Live mean 0.7027; best-of-each-system mean 0.7104.
+Lesson: sustain300 runs used max-disagreement (unusual) settings; refitting existing model families on them hurt
+epidemic and supply_chain publicly, while they helped where they added coverage for new/mixed models.
+Consider down-weighting run 004 in fits, or fitting with/without it and letting the public score decide.
