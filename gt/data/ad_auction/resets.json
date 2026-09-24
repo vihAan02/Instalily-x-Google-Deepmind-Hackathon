@@ -1,0 +1,272 @@
+[
+ {
+  "time": 1790214922.39335,
+  "run_id": "vP13RYxpgp94TF_ejkiFWCXO_fIcyArS",
+  "observation": {
+   "win_rate": 0.38391182541342667,
+   "spend": 21.099591128824358,
+   "conversions": 0.5951843230430881
+  }
+ },
+ {
+  "time": 1790214922.44886,
+  "run_id": "WacbDUPIPhqFle7M6OVyG1hFri0fd9H9",
+  "observation": {
+   "win_rate": 0.31488341559678623,
+   "spend": 20.670359257583534,
+   "conversions": 0.8819867745326585
+  }
+ },
+ {
+  "time": 1790214922.502974,
+  "run_id": "Q62NtRF1uHrnEKmYZ_clMON3Bg5QdHiA",
+  "observation": {
+   "win_rate": 0.2901280075980324,
+   "spend": 13.50902883770058,
+   "conversions": 1.086761818835686
+  }
+ },
+ {
+  "time": 1790214922.616383,
+  "run_id": "46VVb347U4Ew5Gj_jxwJxE29RZOtUjPE",
+  "observation": {
+   "win_rate": 0.3054748451246386,
+   "spend": 15.240887026247911,
+   "conversions": 1.4469643081543768
+  }
+ },
+ {
+  "time": 1790214922.7573671,
+  "run_id": "nEbeJTi4yDjaMSvcdCBiX_xdt21NdwjC",
+  "observation": {
+   "win_rate": 0.26599812458103983,
+   "spend": 11.432612671723042,
+   "conversions": 1.0578195650984732
+  }
+ },
+ {
+  "time": 1790214922.8125398,
+  "run_id": "u-bb4f2zu__MLxTCwtYAifPzQsx2MEd1",
+  "observation": {
+   "win_rate": 0.39376553649003865,
+   "spend": 11.332671097080166,
+   "conversions": 0.764860464707165
+  }
+ },
+ {
+  "time": 1790214922.9192991,
+  "run_id": "Xa67bctVCMxgI8Ejq5ec92cIkWi48OvA",
+  "observation": {
+   "win_rate": 0.4148148248119266,
+   "spend": 26.109000100135976,
+   "conversions": 1.156417849116418
+  }
+ },
+ {
+  "time": 1790214922.975471,
+  "run_id": "mZKmQy36AK3JrY2lAQdx4OqI4g2QDx8B",
+  "observation": {
+   "win_rate": 0.45090687201943536,
+   "spend": 28.127868728589775,
+   "conversions": 0.6298067708406612
+  }
+ },
+ {
+  "time": 1790214923.046051,
+  "run_id": "b0C44c-lSwnQGnQ2bl9hepNBtBLVzSuY",
+  "observation": {
+   "win_rate": 0.26573136040801015,
+   "spend": 21.48715093076912,
+   "conversions": 0.9051723749197532
+  }
+ },
+ {
+  "time": 1790214923.1065679,
+  "run_id": "zS386c-gJcet7FUyfUQhFT1C06bv4B59",
+  "observation": {
+   "win_rate": 0.30573474465275946,
+   "spend": 17.720483550505953,
+   "conversions": 1.293735025026387
+  }
+ },
+ {
+  "time": 1790214923.23153,
+  "run_id": "Az61Sc4sApzXi_RX-yd7YRMbcUmJdFPq",
+  "observation": {
+   "win_rate": 0.390135979908423,
+   "spend": 19.237197321660677,
+   "conversions": 1.0039294174452198
+  }
+ },
+ {
+  "time": 1790214923.283995,
+  "run_id": "5xM_G6UYI-ebbhre1SeUTCpTK3oPkx5f",
+  "observation": {
+   "win_rate": 0.4383423166351061,
+   "spend": 16.405771126484094,
+   "conversions": 0.5818708401354994
+  }
+ },
+ {
+  "time": 1790214923.3516622,
+  "run_id": "26h5V64SGINo79CVpAQtknUSR84YZVna",
+  "observation": {
+   "win_rate": 0.3770596148006397,
+   "spend": 13.286755990928935,
+   "conversions": 1.2859278374974754
+  }
+ },
+ {
+  "time": 1790214923.447634,
+  "run_id": "t63AJ7y2eBUifZ_KLqL5YGVqr75zIttg",
+  "observation": {
+   "win_rate": 0.3236337805667697,
+   "spend": 11.947687663370207,
+   "conversions": 0.9319977223605026
+  }
+ },
+ {
+  "time": 1790214923.4999838,
+  "run_id": "tZLLUefzH-_EWcYgY1UVxkiHf-78-Iyj",
+  "observation": {
+   "win_rate": 0.32687239435473725,
+   "spend": 28.978249968170253,
+   "conversions": 1.2429225733652087
+  }
+ },
+ {
+  "time": 1790214923.561936,
+  "run_id": "Aj6Qk0ZIbGafAFgrfhUqMq4YTeV85kiS",
+  "observation": {
+   "win_rate": 0.48283995687742437,
+   "spend": 17.09713862094985,
+   "conversions": 1.3584969909405507
+  }
+ },
+ {
+  "time": 1790214923.75591,
+  "run_id": "3tJzRch246go2uEf3oOWR-UF5cbwVMHV",
+  "observation": {
+   "win_rate": 0.3659988519605683,
+   "spend": 21.69211423943762,
+   "conversions": 0.9466489898788607
+  }
+ },
+ {
+  "time": 1790214923.851954,
+  "run_id": "OzD3GNUapbFIKVjlpQZMRAiIub9bfmSR",
+  "observation": {
+   "win_rate": 0.35085869983012874,
+   "spend": 28.05757861794743,
+   "conversions": 1.1529393173184628
+  }
+ },
+ {
+  "time": 1790214923.9559119,
+  "run_id": "iNoQkotwJezqFhpmo6xkOJnOOryEnG7G",
+  "observation": {
+   "win_rate": 0.3477562227606082,
+   "spend": 25.924308045869637,
+   "conversions": 1.1364007443981377
+  }
+ },
+ {
+  "time": 1790214924.0192761,
+  "run_id": "ByjJf1wtrYUG5GTOVC1_ucAJxNrYgl46",
+  "observation": {
+   "win_rate": 0.4195025516751084,
+   "spend": 26.629629843705114,
+   "conversions": 0.9668590328589418
+  }
+ },
+ {
+  "time": 1790214924.112315,
+  "run_id": "lTQRNcJLbetD95KXuN6wJzzYOCzisBA_",
+  "observation": {
+   "win_rate": 0.3986559859832115,
+   "spend": 11.149414387000638,
+   "conversions": 0.6903302341301262
+  }
+ },
+ {
+  "time": 1790214924.187188,
+  "run_id": "AiStx92cqJBIIDsr2TQDCOIT6CE6VmeT",
+  "observation": {
+   "win_rate": 0.31678680055811975,
+   "spend": 21.03349870603397,
+   "conversions": 1.0980417883071099
+  }
+ },
+ {
+  "time": 1790214924.281599,
+  "run_id": "nmVLXzSQytIJ1xKg_XDArW7FwpsKdqcV",
+  "observation": {
+   "win_rate": 0.2800530019597793,
+   "spend": 11.659807111561705,
+   "conversions": 0.8038968307799828
+  }
+ },
+ {
+  "time": 1790214924.35345,
+  "run_id": "QRH26oh0P05h6JcRwPMUTTb2Ekb3TCcx",
+  "observation": {
+   "win_rate": 0.4798545099421595,
+   "spend": 15.240965523568333,
+   "conversions": 1.2124449284409797
+  }
+ },
+ {
+  "time": 1790214924.41193,
+  "run_id": "AG52wwU5XgQguqnDmiSK4y09tjsRTArM",
+  "observation": {
+   "win_rate": 0.26722027520489855,
+   "spend": 12.67556530349098,
+   "conversions": 1.012211668682502
+  }
+ },
+ {
+  "time": 1790214924.481575,
+  "run_id": "TnX5eSD-mwYqZB9BJwZFyfJr8Lt1EfxJ",
+  "observation": {
+   "win_rate": 0.41116514854012864,
+   "spend": 29.684586545359508,
+   "conversions": 0.5886961708279435
+  }
+ },
+ {
+  "time": 1790214924.548268,
+  "run_id": "zj3uvhjXOzruKog3kKMzuo6YQbSPeCNC",
+  "observation": {
+   "win_rate": 0.42815178902597584,
+   "spend": 22.528055463125003,
+   "conversions": 1.1186192699681337
+  }
+ },
+ {
+  "time": 1790214924.600645,
+  "run_id": "iLPM0xrOLrozCoxVikU40PiWI58UBQwt",
+  "observation": {
+   "win_rate": 0.2789810831480908,
+   "spend": 15.600342641109116,
+   "conversions": 0.7417817010682599
+  }
+ },
+ {
+  "time": 1790214924.655099,
+  "run_id": "mtEswg87r6YqEmsI3lx_ZmHnNLABReec",
+  "observation": {
+   "win_rate": 0.3772025171190735,
+   "spend": 13.014386448394559,
+   "conversions": 0.5537579750060185
+  }
+ },
+ {
+  "time": 1790214924.706957,
+  "run_id": "CTlVFrlJSjeu-z5QYPUaj_vRTZKFs5F6",
+  "observation": {
+   "win_rate": 0.2636574334932695,
+   "spend": 11.11315913544927,
+   "conversions": 0.8183755998141844
+  }
+ }
+]

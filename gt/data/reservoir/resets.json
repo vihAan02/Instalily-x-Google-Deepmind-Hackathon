@@ -1,0 +1,302 @@
+[
+ {
+  "time": 1790214920.137578,
+  "run_id": "gmw3anyfe1EVL0w5T47xtRUXxROeRTrr",
+  "observation": {
+   "level": 569.1674366774033,
+   "inflow": 9.05055064398179,
+   "outflow": 5.635575473392444,
+   "quality": 0.9006639686066711
+  }
+ },
+ {
+  "time": 1790214920.200589,
+  "run_id": "m0OlmNTxaXgg6htVoku_RTtyQ4moBonh",
+  "observation": {
+   "level": 529.3760788550117,
+   "inflow": 8.93565965137854,
+   "outflow": 4.265856599770306,
+   "quality": 0.7808792575888543
+  }
+ },
+ {
+  "time": 1790214920.252799,
+  "run_id": "L034YBfjBsp52CtddoW7_CZDO1MnwRq7",
+  "observation": {
+   "level": 444.6495611025443,
+   "inflow": 8.148379409712255,
+   "outflow": 6.101213237705857,
+   "quality": 0.9130403227122391
+  }
+ },
+ {
+  "time": 1790214920.308938,
+  "run_id": "VRLp5VvybmbMOBOhX6yEolYEYdRQhA-E",
+  "observation": {
+   "level": 413.3677234033988,
+   "inflow": 11.30467195716489,
+   "outflow": 7.044663128151808,
+   "quality": 0.8783265634612637
+  }
+ },
+ {
+  "time": 1790214920.3621309,
+  "run_id": "yE-dYD-7lr0i7WivJfab992WCtTbABni",
+  "observation": {
+   "level": 596.9802145677211,
+   "inflow": 8.959353427834442,
+   "outflow": 6.2529167267808425,
+   "quality": 0.9021117145428544
+  }
+ },
+ {
+  "time": 1790214920.415623,
+  "run_id": "kB4_wBoD-kZ8p0o4K2RsWwL8T7Qdlh-Z",
+  "observation": {
+   "level": 457.2809879537295,
+   "inflow": 9.321259779818321,
+   "outflow": 4.97011424659562,
+   "quality": 0.8243152683437851
+  }
+ },
+ {
+  "time": 1790214920.472536,
+  "run_id": "YNd1RUo3-UKwB5GiInEBTTrTQmHpiuoB",
+  "observation": {
+   "level": 548.7571518919217,
+   "inflow": 10.63580935800877,
+   "outflow": 7.531857230779369,
+   "quality": 0.9243114064414467
+  }
+ },
+ {
+  "time": 1790214920.6104472,
+  "run_id": "n-645UdFg1squ9Ot4QF_NU9f-BlceyG1",
+  "observation": {
+   "level": 575.9405562941784,
+   "inflow": 11.960185367478092,
+   "outflow": 5.684117476810607,
+   "quality": 0.8967700359337459
+  }
+ },
+ {
+  "time": 1790214920.661133,
+  "run_id": "PearXPwx6MbA96S4UiyDD_68qrBO4lwb",
+  "observation": {
+   "level": 587.1403672075285,
+   "inflow": 11.86330521260867,
+   "outflow": 6.927289593169837,
+   "quality": 0.7949470707919911
+  }
+ },
+ {
+  "time": 1790214920.727648,
+  "run_id": "hyL2qiDlpwLH1BbriUaW7Sd5Ny2IlJXO",
+  "observation": {
+   "level": 518.1799639639903,
+   "inflow": 11.304960060132043,
+   "outflow": 7.601851349624013,
+   "quality": 0.8720163793190701
+  }
+ },
+ {
+  "time": 1790214920.7834702,
+  "run_id": "EfpN_8Nkb13gjXsjtf1GSl87pWiWu_XI",
+  "observation": {
+   "level": 556.3411253766917,
+   "inflow": 8.166155332550547,
+   "outflow": 5.376721551106997,
+   "quality": 0.8328156262528732
+  }
+ },
+ {
+  "time": 1790214920.854375,
+  "run_id": "HtiOePuTAoWfzc2TRJpd8lgQCbDdoX9s",
+  "observation": {
+   "level": 423.51056221705045,
+   "inflow": 9.468572818745736,
+   "outflow": 5.912665031760901,
+   "quality": 0.8916290363417043
+  }
+ },
+ {
+  "time": 1790214920.9270551,
+  "run_id": "6Vc6H1bsZU95LsTeQpXNRD3LJ_GF8rRa",
+  "observation": {
+   "level": 409.10325442105176,
+   "inflow": 9.877152740955534,
+   "outflow": 6.3695452047103585,
+   "quality": 0.8510746394674035
+  }
+ },
+ {
+  "time": 1790214920.979397,
+  "run_id": "bpq_mRPLYDNFOgq5c5gzU1l22TwRxz2x",
+  "observation": {
+   "level": 514.9934464441687,
+   "inflow": 9.338935468103628,
+   "outflow": 6.846997225960658,
+   "quality": 0.8452200853492767
+  }
+ },
+ {
+  "time": 1790214921.029972,
+  "run_id": "nAdUGFbZsAPBaus8gWOej6_lKhjN4J9I",
+  "observation": {
+   "level": 421.29212026971953,
+   "inflow": 11.526523008235564,
+   "outflow": 6.2620774721078325,
+   "quality": 0.8289387336962217
+  }
+ },
+ {
+  "time": 1790214921.134994,
+  "run_id": "Tm6G27YVVIuAgOBLFJKFZo659WGJorQ9",
+  "observation": {
+   "level": 521.4900739454914,
+   "inflow": 11.989503150420214,
+   "outflow": 4.279792542750532,
+   "quality": 0.8256803502543015
+  }
+ },
+ {
+  "time": 1790214921.2045681,
+  "run_id": "Y7OA-BpHRr7AmyyFNB5LTOqQxRWixkfH",
+  "observation": {
+   "level": 416.9054495215655,
+   "inflow": 10.667712818979007,
+   "outflow": 7.483546093449484,
+   "quality": 0.7807917460433997
+  }
+ },
+ {
+  "time": 1790214921.262723,
+  "run_id": "KclBm3D673Y3Hjwjs8C5moV8aB_y5Sic",
+  "observation": {
+   "level": 405.93720638081356,
+   "inflow": 8.560499003448319,
+   "outflow": 4.048861458977865,
+   "quality": 0.9123454156690568
+  }
+ },
+ {
+  "time": 1790214921.312099,
+  "run_id": "ruLTF70WGw2LIwikfYz4ELIQxaQss_eG",
+  "observation": {
+   "level": 497.27580226056256,
+   "inflow": 10.556698725830715,
+   "outflow": 4.370261195028269,
+   "quality": 0.7972667150561895
+  }
+ },
+ {
+  "time": 1790214921.365868,
+  "run_id": "fsTrZYM_l4ut6OYIVSrXJU0_p9kIHE1G",
+  "observation": {
+   "level": 419.10666693126154,
+   "inflow": 8.624956102157544,
+   "outflow": 7.42468137667962,
+   "quality": 0.9370207934681792
+  }
+ },
+ {
+  "time": 1790214921.41571,
+  "run_id": "G7XrDh0QLjGgOjY4vlMknrKi-J5QjDVe",
+  "observation": {
+   "level": 438.7000565441936,
+   "inflow": 10.71166364722853,
+   "outflow": 6.797582546111496,
+   "quality": 0.8671078613159845
+  }
+ },
+ {
+  "time": 1790214921.486387,
+  "run_id": "bsvf9Eh2TqGvvUWjrmAt1uiaU8auL-xl",
+  "observation": {
+   "level": 596.407997820528,
+   "inflow": 11.71303280223051,
+   "outflow": 7.083591015808779,
+   "quality": 0.9032155086126876
+  }
+ },
+ {
+  "time": 1790214921.5414221,
+  "run_id": "VwS0W4m6mJO7YpYHjRmcVjWt4VrpUJfZ",
+  "observation": {
+   "level": 588.2526560288904,
+   "inflow": 10.676165474403986,
+   "outflow": 5.519926008903134,
+   "quality": 0.8659548358544227
+  }
+ },
+ {
+  "time": 1790214921.660107,
+  "run_id": "hzV-r-b7jENAinOPL66Z0eVKw-1VjIN_",
+  "observation": {
+   "level": 458.3480593876591,
+   "inflow": 9.311013279834835,
+   "outflow": 4.8206940695879705,
+   "quality": 0.9100640302838267
+  }
+ },
+ {
+  "time": 1790214921.7320309,
+  "run_id": "0277fg2-Qy91qfyFuHge6l0qUDI7PryB",
+  "observation": {
+   "level": 593.7759686112757,
+   "inflow": 11.510366719595838,
+   "outflow": 4.174674622951239,
+   "quality": 0.8501678244456796
+  }
+ },
+ {
+  "time": 1790214921.783168,
+  "run_id": "Wd38TXgiXFEFH7VE9mnIbK_09sdflJ0H",
+  "observation": {
+   "level": 532.7438149697855,
+   "inflow": 11.818358935003944,
+   "outflow": 6.737104587887384,
+   "quality": 0.8268314163272925
+  }
+ },
+ {
+  "time": 1790214921.837009,
+  "run_id": "Xjm6FPZVT8BHDkuu15op9_3_q-7LQGo1",
+  "observation": {
+   "level": 476.04526504533396,
+   "inflow": 8.727952263048474,
+   "outflow": 4.139305541441301,
+   "quality": 0.9035770860930695
+  }
+ },
+ {
+  "time": 1790214921.9082081,
+  "run_id": "jCF52_LwdxyojE31qFD_BlDLdDY0JvBN",
+  "observation": {
+   "level": 591.3034042338261,
+   "inflow": 10.9124614266948,
+   "outflow": 4.650969302071577,
+   "quality": 0.8109217837312129
+  }
+ },
+ {
+  "time": 1790214921.9624991,
+  "run_id": "39m4OGGpoPFMDyXudNS7LfhH93Rp7XNu",
+  "observation": {
+   "level": 426.9207691550011,
+   "inflow": 11.877549132022175,
+   "outflow": 7.907376953529777,
+   "quality": 0.9114384983353564
+  }
+ },
+ {
+  "time": 1790214922.030154,
+  "run_id": "TWc0cJYdE-Kca2kdObvpkIb7xCAzHiHe",
+  "observation": {
+   "level": 455.47602562891757,
+   "inflow": 11.916947366404388,
+   "outflow": 4.737524534631991,
+   "quality": 0.8654849511846784
+  }
+ }
+]

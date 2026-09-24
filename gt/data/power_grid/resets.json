@@ -1,0 +1,272 @@
+[
+ {
+  "time": 1790214912.224148,
+  "run_id": "8qUyowz6zGayMWTEohyQQ7i9R0JCM6kg",
+  "observation": {
+   "load": 97.53038186903575,
+   "frequency": 49.957282532565706,
+   "renewable_share": 0.2927611765188902
+  }
+ },
+ {
+  "time": 1790214912.3404741,
+  "run_id": "b3w3DE9FbkcCJVGnViyx025oKbuIudHl",
+  "observation": {
+   "load": 108.26727658285799,
+   "frequency": 50.116352771156066,
+   "renewable_share": 0.3960985010166369
+  }
+ },
+ {
+  "time": 1790214912.41243,
+  "run_id": "DfBOQYc0GvLQKtPbZdzvOI2v1Xp-wpt7",
+  "observation": {
+   "load": 91.96794763026851,
+   "frequency": 49.882743411224475,
+   "renewable_share": 0.23673996452762075
+  }
+ },
+ {
+  "time": 1790214912.511189,
+  "run_id": "6xIvMeqP8zNLxlRF2nMQVKhgKGYH8K5k",
+  "observation": {
+   "load": 108.14970397517722,
+   "frequency": 49.82934602007826,
+   "renewable_share": 0.39774571999478986
+  }
+ },
+ {
+  "time": 1790214912.746937,
+  "run_id": "qJyMdhR-ZjgvTq-vmX8IOyzfWnmvemts",
+  "observation": {
+   "load": 113.15135817705011,
+   "frequency": 50.00765135113874,
+   "renewable_share": 0.2095469810568828
+  }
+ },
+ {
+  "time": 1790214912.824565,
+  "run_id": "YcN4lLmhDUQg3MzApOfqLHb6rvAYKAt4",
+  "observation": {
+   "load": 102.59956671234846,
+   "frequency": 49.88365637104661,
+   "renewable_share": 0.3451515047398753
+  }
+ },
+ {
+  "time": 1790214912.898423,
+  "run_id": "v11UoOIaMuWVSLpE2PUooZ9coy3sV100",
+  "observation": {
+   "load": 102.60739421925518,
+   "frequency": 49.97776377645932,
+   "renewable_share": 0.20305367144828682
+  }
+ },
+ {
+  "time": 1790214912.992057,
+  "run_id": "zpjzsOrWn4GO2LDIsgXe6QUa-U0EoZ0r",
+  "observation": {
+   "load": 118.2086579498968,
+   "frequency": 50.169521707220945,
+   "renewable_share": 0.2315931895840347
+  }
+ },
+ {
+  "time": 1790214913.0600011,
+  "run_id": "mM6N5cDlraOGyD6gpl1RKVC0m5fWnROj",
+  "observation": {
+   "load": 113.52281366071429,
+   "frequency": 49.83733137335525,
+   "renewable_share": 0.27233329404724793
+  }
+ },
+ {
+  "time": 1790214913.1462982,
+  "run_id": "ZZqqhd8_xC15AKZG7C3GKEuG6hWU412i",
+  "observation": {
+   "load": 114.44914230510358,
+   "frequency": 50.045226468982165,
+   "renewable_share": 0.27988577583041774
+  }
+ },
+ {
+  "time": 1790214913.319242,
+  "run_id": "kPBhm_M6RFSqQfKbUsbiQxnHrkQLZrds",
+  "observation": {
+   "load": 101.64047266640043,
+   "frequency": 50.02899710154263,
+   "renewable_share": 0.2285778747352135
+  }
+ },
+ {
+  "time": 1790214913.419293,
+  "run_id": "LagwAz1EdOHdahzJeIPpjmCIhVy9JqQ_",
+  "observation": {
+   "load": 106.38141191444862,
+   "frequency": 50.01510228778126,
+   "renewable_share": 0.20441495726735529
+  }
+ },
+ {
+  "time": 1790214913.518053,
+  "run_id": "f2JKwaXoM3MACIjJ7t48jqPNCJFuaVEo",
+  "observation": {
+   "load": 112.57667675398496,
+   "frequency": 49.930950809088046,
+   "renewable_share": 0.33602103554312457
+  }
+ },
+ {
+  "time": 1790214913.6028109,
+  "run_id": "5lSODJKks682z1b4e_KPBpKKmvqaZ5jt",
+  "observation": {
+   "load": 92.19157573620613,
+   "frequency": 49.86104796128284,
+   "renewable_share": 0.31650489465017095
+  }
+ },
+ {
+  "time": 1790214913.671617,
+  "run_id": "sHlD0u9YkUZMbZ4Uvlkf8_mwLwQmgYpm",
+  "observation": {
+   "load": 111.58735718487328,
+   "frequency": 49.825802318900635,
+   "renewable_share": 0.3540527615215841
+  }
+ },
+ {
+  "time": 1790214913.7942028,
+  "run_id": "brRxCaw2tqFIOYBWZWFQA5B5c08YkyYr",
+  "observation": {
+   "load": 104.33858822395904,
+   "frequency": 50.132889978244144,
+   "renewable_share": 0.33397455961680855
+  }
+ },
+ {
+  "time": 1790214913.869164,
+  "run_id": "7oLMffHhbnuovk-fNK6kK8CoLP1dG1mg",
+  "observation": {
+   "load": 108.25341713378877,
+   "frequency": 49.81858246329212,
+   "renewable_share": 0.3837752522854904
+  }
+ },
+ {
+  "time": 1790214913.949634,
+  "run_id": "pVq-Dc3b8JM7hgtX9djNDmY8UUwz-MBK",
+  "observation": {
+   "load": 104.35066564565075,
+   "frequency": 50.12515891591519,
+   "renewable_share": 0.32242661193518557
+  }
+ },
+ {
+  "time": 1790214914.044209,
+  "run_id": "vl19MdO-lSvlmhYMQkgtaY6v234W05fM",
+  "observation": {
+   "load": 119.78731234213241,
+   "frequency": 49.87080915969541,
+   "renewable_share": 0.21823833498237435
+  }
+ },
+ {
+  "time": 1790214914.117134,
+  "run_id": "AvuH54RunSWYqCnqZcS4iNm2pdsGrF8d",
+  "observation": {
+   "load": 119.33093161832849,
+   "frequency": 49.86658718524351,
+   "renewable_share": 0.2542796673835103
+  }
+ },
+ {
+  "time": 1790214914.214487,
+  "run_id": "TB5dBwIglfwR4dtKaCo3_dlNAmJtnZbb",
+  "observation": {
+   "load": 107.84578760135093,
+   "frequency": 49.88436507527838,
+   "renewable_share": 0.35140944956596115
+  }
+ },
+ {
+  "time": 1790214914.323013,
+  "run_id": "EEZrczuR6x3ltx_jmfFp0S4QXMToITVy",
+  "observation": {
+   "load": 109.34848136641737,
+   "frequency": 49.86679185584217,
+   "renewable_share": 0.3572095810921412
+  }
+ },
+ {
+  "time": 1790214914.417096,
+  "run_id": "KVAPnKS3ztA4EZCJKcaSEruCpHYMxv-J",
+  "observation": {
+   "load": 93.81217787243679,
+   "frequency": 49.93831835450665,
+   "renewable_share": 0.23190666970732787
+  }
+ },
+ {
+  "time": 1790214914.505943,
+  "run_id": "N9n3wzeTkIBM0Wf-HBnDx-gsxp0j3Poq",
+  "observation": {
+   "load": 95.86064368756401,
+   "frequency": 49.91175377567601,
+   "renewable_share": 0.3009676302950207
+  }
+ },
+ {
+  "time": 1790214914.576685,
+  "run_id": "ZpfYhAqnZLgA3mgPbzyvz5bZte2VnbCi",
+  "observation": {
+   "load": 95.94625542946315,
+   "frequency": 49.93253404106896,
+   "renewable_share": 0.3527766049651439
+  }
+ },
+ {
+  "time": 1790214914.64672,
+  "run_id": "xxnw2vWnFRxZkEKQ_5kQ8qfvsfU8Vlg4",
+  "observation": {
+   "load": 112.35315417058845,
+   "frequency": 50.14159039581303,
+   "renewable_share": 0.28331895361686676
+  }
+ },
+ {
+  "time": 1790214914.747626,
+  "run_id": "44KFwd37lyU_KwKfWxF87SVz4_rAGgme",
+  "observation": {
+   "load": 104.62604754688816,
+   "frequency": 49.90213240911185,
+   "renewable_share": 0.27812122815401874
+  }
+ },
+ {
+  "time": 1790214914.842531,
+  "run_id": "EXXffZZAXl4TuQsYFS3zQlX4DcmeBYTi",
+  "observation": {
+   "load": 107.04758176712275,
+   "frequency": 49.921156529102774,
+   "renewable_share": 0.2902298139085062
+  }
+ },
+ {
+  "time": 1790214914.9102411,
+  "run_id": "xWQSTuvMk35EHpzfTy-O-fQysJflBLSV",
+  "observation": {
+   "load": 95.62353800044399,
+   "frequency": 49.846405482181126,
+   "renewable_share": 0.31921128359424505
+  }
+ },
+ {
+  "time": 1790214914.980896,
+  "run_id": "BuzrYZE5UOBQHoBRyk7y3Lfyu7v7Msri",
+  "observation": {
+   "load": 91.79461495291503,
+   "frequency": 49.85956989831965,
+   "renewable_share": 0.38853628455902806
+  }
+ }
+]

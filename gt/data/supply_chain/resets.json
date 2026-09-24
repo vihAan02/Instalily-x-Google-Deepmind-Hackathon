@@ -1,0 +1,272 @@
+[
+ {
+  "time": 1790214915.209887,
+  "run_id": "F8NukwoGKSfP3PDRb-dFtK3mRuly1sjV",
+  "observation": {
+   "shipments": 20.270526034122422,
+   "inventory_supplier": 106.27379271022413,
+   "inventory_retail": 100.78054839288959
+  }
+ },
+ {
+  "time": 1790214915.2766678,
+  "run_id": "bZmUEuH5DKtv_csBCagF5xAU5N1w0Tb2",
+  "observation": {
+   "shipments": 30.935993236928287,
+   "inventory_supplier": 98.46578061922845,
+   "inventory_retail": 88.89509179377275
+  }
+ },
+ {
+  "time": 1790214915.4170449,
+  "run_id": "8ZG1U9rqpCombilrVU5Ob-WoeXZ4bf58",
+  "observation": {
+   "shipments": 22.738988770824392,
+   "inventory_supplier": 91.09401834778059,
+   "inventory_retail": 84.89721698017223
+  }
+ },
+ {
+  "time": 1790214915.473631,
+  "run_id": "MiNLXSZt3BTVzjybJ085DnL0a4b20qbS",
+  "observation": {
+   "shipments": 22.722277208291334,
+   "inventory_supplier": 87.71841370622802,
+   "inventory_retail": 104.56771272537954
+  }
+ },
+ {
+  "time": 1790214915.528532,
+  "run_id": "kVF9OWDKptT5S8EXNc3LBR97khu7bbVO",
+  "observation": {
+   "shipments": 25.53560734913919,
+   "inventory_supplier": 100.7671114794449,
+   "inventory_retail": 113.43557608257733
+  }
+ },
+ {
+  "time": 1790214915.600855,
+  "run_id": "cVwgI8XYIWnRnE_xI20E8BeOJCVRWeid",
+  "observation": {
+   "shipments": 33.108455054684924,
+   "inventory_supplier": 97.67447462655798,
+   "inventory_retail": 89.75818984388697
+  }
+ },
+ {
+  "time": 1790214915.673162,
+  "run_id": "hXeL81iHqwgiMB4n93lktlomU-232caY",
+  "observation": {
+   "shipments": 29.54285220921026,
+   "inventory_supplier": 115.34306901265919,
+   "inventory_retail": 103.15094311128095
+  }
+ },
+ {
+  "time": 1790214915.754246,
+  "run_id": "pD4m4mdQjNGpFlfJlq1xWVLLs3l9fIAu",
+  "observation": {
+   "shipments": 26.76594733157158,
+   "inventory_supplier": 83.1709527177453,
+   "inventory_retail": 84.20362310386095
+  }
+ },
+ {
+  "time": 1790214915.8930612,
+  "run_id": "p2hECQHm_Z-W8HM7yXQk3kV51APa4rOI",
+  "observation": {
+   "shipments": 21.357929823936185,
+   "inventory_supplier": 94.47942655442255,
+   "inventory_retail": 113.76815403305433
+  }
+ },
+ {
+  "time": 1790214915.973542,
+  "run_id": "VxeNv-P6y8eHmKB6zQacgmXGe4iBmzC4",
+  "observation": {
+   "shipments": 28.47156170188291,
+   "inventory_supplier": 113.90931404009744,
+   "inventory_retail": 95.45358481974066
+  }
+ },
+ {
+  "time": 1790214916.026718,
+  "run_id": "Byv-jwaIlgqVs7y-_9xnCg13Ut5YewdF",
+  "observation": {
+   "shipments": 34.424485582457194,
+   "inventory_supplier": 113.62118126563902,
+   "inventory_retail": 98.9385851829078
+  }
+ },
+ {
+  "time": 1790214916.083694,
+  "run_id": "O838D0YoKMTegbNwDUf5ci_lH_gya7TX",
+  "observation": {
+   "shipments": 21.02061745216363,
+   "inventory_supplier": 97.88658854345603,
+   "inventory_retail": 106.0565978925759
+  }
+ },
+ {
+  "time": 1790214916.135651,
+  "run_id": "VnFC15sERPqC0OG5U1-YVTm1AJTiJTlq",
+  "observation": {
+   "shipments": 29.83244603322145,
+   "inventory_supplier": 108.49952998136413,
+   "inventory_retail": 104.27147851045108
+  }
+ },
+ {
+  "time": 1790214916.201293,
+  "run_id": "xYi2LTxlCv2hbKAFA8BeSqkBaI7QzEjL",
+  "observation": {
+   "shipments": 33.086352371504205,
+   "inventory_supplier": 87.61096062354707,
+   "inventory_retail": 102.96831259609995
+  }
+ },
+ {
+  "time": 1790214916.3191092,
+  "run_id": "Q0edqmxIOeFyOEQwYdYaV7ek4dfq1q33",
+  "observation": {
+   "shipments": 23.00030808769453,
+   "inventory_supplier": 88.84697434452038,
+   "inventory_retail": 107.67564933930326
+  }
+ },
+ {
+  "time": 1790214916.417058,
+  "run_id": "eFrH8h-TmNcLTk0dyg2aB11CknuPjbTC",
+  "observation": {
+   "shipments": 30.628640293414122,
+   "inventory_supplier": 107.27301718456953,
+   "inventory_retail": 86.73785168345026
+  }
+ },
+ {
+  "time": 1790214916.470561,
+  "run_id": "3ENV0YypJV96RUVOeOl-DFoMRrkoFmSd",
+  "observation": {
+   "shipments": 30.208544946845784,
+   "inventory_supplier": 115.17825670904446,
+   "inventory_retail": 86.80602412556158
+  }
+ },
+ {
+  "time": 1790214916.524801,
+  "run_id": "brMHXtJnxEeVy0nZFK0c0JXIUzuQ1OKv",
+  "observation": {
+   "shipments": 32.735316025913235,
+   "inventory_supplier": 93.16380314098461,
+   "inventory_retail": 92.17067668156994
+  }
+ },
+ {
+  "time": 1790214916.600141,
+  "run_id": "Dn-6YoY6wT-CbZUDgZnj7S0GKppukeoG",
+  "observation": {
+   "shipments": 21.821215902879935,
+   "inventory_supplier": 104.16175690235164,
+   "inventory_retail": 89.44881128710479
+  }
+ },
+ {
+  "time": 1790214916.652697,
+  "run_id": "D3DKs4zPSBLA_980aG2QyDtyiLkurS5M",
+  "observation": {
+   "shipments": 23.496290952989447,
+   "inventory_supplier": 81.94373947643606,
+   "inventory_retail": 109.5560327872975
+  }
+ },
+ {
+  "time": 1790214916.704443,
+  "run_id": "FJITIgQUfmtS77cp4dL6hAwPYeBxUQs4",
+  "observation": {
+   "shipments": 29.90820660953045,
+   "inventory_supplier": 106.59295501020316,
+   "inventory_retail": 87.5074983811406
+  }
+ },
+ {
+  "time": 1790214916.754977,
+  "run_id": "eyFkvdzHWphElhDkGsk4rbFBzxx8rcJl",
+  "observation": {
+   "shipments": 20.91663498598433,
+   "inventory_supplier": 95.06933367878429,
+   "inventory_retail": 90.6707240614937
+  }
+ },
+ {
+  "time": 1790214916.8125892,
+  "run_id": "_rFoc-YfZed-8G4NALg_uFF7jdI4MxTl",
+  "observation": {
+   "shipments": 30.783953161606995,
+   "inventory_supplier": 99.43212724629535,
+   "inventory_retail": 107.4194419728923
+  }
+ },
+ {
+  "time": 1790214916.94107,
+  "run_id": "wYMHIAiELMFTe0Usg_7sQABp13DaSd71",
+  "observation": {
+   "shipments": 21.39089138418827,
+   "inventory_supplier": 80.25836805964462,
+   "inventory_retail": 90.4653753478203
+  }
+ },
+ {
+  "time": 1790214916.997623,
+  "run_id": "FftCgnWVnayx4RSQvIy60GXMHtQSQPFZ",
+  "observation": {
+   "shipments": 27.31578386442534,
+   "inventory_supplier": 101.23350584853924,
+   "inventory_retail": 106.86377767783766
+  }
+ },
+ {
+  "time": 1790214917.0582001,
+  "run_id": "XtLUR3SXScXer1kBF6uQCTjvd9lWz9xm",
+  "observation": {
+   "shipments": 21.57392610231599,
+   "inventory_supplier": 96.08564704696987,
+   "inventory_retail": 113.66775211217973
+  }
+ },
+ {
+  "time": 1790214917.115675,
+  "run_id": "mKpUWecsvM-PqqR0K8BI3kXV6xfxcMNE",
+  "observation": {
+   "shipments": 28.85519326120839,
+   "inventory_supplier": 83.1321509626712,
+   "inventory_retail": 110.0638780959683
+  }
+ },
+ {
+  "time": 1790214917.200465,
+  "run_id": "UcaqE9274LWB72ECtF3bZHwZyiXV7IkO",
+  "observation": {
+   "shipments": 34.18654250826115,
+   "inventory_supplier": 114.68428916667416,
+   "inventory_retail": 110.36265055655353
+  }
+ },
+ {
+  "time": 1790214917.255031,
+  "run_id": "2GjRlwPxDpxK0GDc06KfO2KVRDEJ_bE6",
+  "observation": {
+   "shipments": 20.42237648198494,
+   "inventory_supplier": 88.36862552809085,
+   "inventory_retail": 110.48595893927443
+  }
+ },
+ {
+  "time": 1790214917.307033,
+  "run_id": "blje9KBfgUNc2JQbT_qWnsIz2oWOZKxy",
+  "observation": {
+   "shipments": 26.129578043038766,
+   "inventory_supplier": 92.23032453743758,
+   "inventory_retail": 97.28004119113766
+  }
+ }
+]

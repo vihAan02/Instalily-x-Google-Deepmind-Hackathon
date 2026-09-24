@@ -1,0 +1,272 @@
+[
+ {
+  "time": 1790214907.73409,
+  "run_id": "6KQdH7LbQ_7nN9pRNkx4Oj6XQVqBaAzc",
+  "observation": {
+   "price": 94.71906827885097,
+   "volume": 118.66213437311798,
+   "depth": 119.98352577530471
+  }
+ },
+ {
+  "time": 1790214907.7914371,
+  "run_id": "vE4wtfPo3MmaieakaSTEBM3wxSEwISoN",
+  "observation": {
+   "price": 92.66386237410782,
+   "volume": 105.19722117115832,
+   "depth": 98.95704726838652
+  }
+ },
+ {
+  "time": 1790214907.861768,
+  "run_id": "niQA6MjofPqR3dCC8HnVuZbqEG8aGxS_",
+  "observation": {
+   "price": 103.74324070569509,
+   "volume": 113.73755618212253,
+   "depth": 119.06997735646372
+  }
+ },
+ {
+  "time": 1790214907.917333,
+  "run_id": "btmFktB2lJQm_JPwh2yTU-SS6rgg8_vC",
+  "observation": {
+   "price": 107.45692170349847,
+   "volume": 105.96976241625963,
+   "depth": 94.0739211816167
+  }
+ },
+ {
+  "time": 1790214908.027636,
+  "run_id": "w_rb7LBIc3LjPM73INP3ua-LmB9BSwxE",
+  "observation": {
+   "price": 95.42186643156815,
+   "volume": 103.29530375489138,
+   "depth": 85.66029545652908
+  }
+ },
+ {
+  "time": 1790214908.0807629,
+  "run_id": "rrsxIWrONI8ew74d1RAB0OrlrYFwXAiv",
+  "observation": {
+   "price": 105.98999953794996,
+   "volume": 118.31060637642692,
+   "depth": 116.89125364604236
+  }
+ },
+ {
+  "time": 1790214908.137724,
+  "run_id": "FIZT8OvcVQzwfPayAcLza-ZyCJrAIh18",
+  "observation": {
+   "price": 103.98156638603969,
+   "volume": 88.74505503788563,
+   "depth": 105.76716259026433
+  }
+ },
+ {
+  "time": 1790214908.203391,
+  "run_id": "pEdu_ui0KfC6bJW9TwT_murjqvq_Rd0e",
+  "observation": {
+   "price": 103.48183567064494,
+   "volume": 108.37765217436754,
+   "depth": 118.57923361318997
+  }
+ },
+ {
+  "time": 1790214908.260779,
+  "run_id": "aR_FeJKUvBDqQOt0Eu5a8wxGx5qN-2Wz",
+  "observation": {
+   "price": 106.76531043295984,
+   "volume": 88.46576734340715,
+   "depth": 104.62151239340163
+  }
+ },
+ {
+  "time": 1790214908.318093,
+  "run_id": "Z_CNnqlPNXwWYBD_gZIZQ_uYUkfWZ6QY",
+  "observation": {
+   "price": 99.89150853630706,
+   "volume": 91.27693344602555,
+   "depth": 92.0381351324023
+  }
+ },
+ {
+  "time": 1790214908.36975,
+  "run_id": "WEbpmIWfAJwk68mM7RGYOYDK3Ehm3Dhc",
+  "observation": {
+   "price": 98.84169183790902,
+   "volume": 110.62255015522146,
+   "depth": 87.54312304518278
+  }
+ },
+ {
+  "time": 1790214908.429065,
+  "run_id": "SrKyXZCSqGQn3yptWgy7-oVrIfg85JHi",
+  "observation": {
+   "price": 104.4666016232212,
+   "volume": 85.25753702270815,
+   "depth": 109.71260537765502
+  }
+ },
+ {
+  "time": 1790214908.5515258,
+  "run_id": "iwIKebJz8QlqGaS7eKpASkaestgJ1mS_",
+  "observation": {
+   "price": 109.65441971673948,
+   "volume": 115.17955545893305,
+   "depth": 85.57056600363975
+  }
+ },
+ {
+  "time": 1790214908.6045592,
+  "run_id": "RZeCSZboiaiHaWzHA1TFu0avAMU0mOHe",
+  "observation": {
+   "price": 97.59839176043904,
+   "volume": 117.47730626939249,
+   "depth": 99.60252028687395
+  }
+ },
+ {
+  "time": 1790214908.662603,
+  "run_id": "a6JpLof4WPRmwyqPKvMMu-yjG6xUGpBz",
+  "observation": {
+   "price": 95.21806544635801,
+   "volume": 101.78287848198717,
+   "depth": 98.89618562382857
+  }
+ },
+ {
+  "time": 1790214908.721198,
+  "run_id": "SakdpYOJn5Lhvqf62w4suZGy8pTaGasn",
+  "observation": {
+   "price": 98.04087053204144,
+   "volume": 105.47456872509414,
+   "depth": 108.71094142726955
+  }
+ },
+ {
+  "time": 1790214908.7772312,
+  "run_id": "ZisP6YEC_FFlU9dJUJszy0h0R3j3SvHF",
+  "observation": {
+   "price": 100.6986206796531,
+   "volume": 111.04764095999856,
+   "depth": 103.3160311306365
+  }
+ },
+ {
+  "time": 1790214908.827662,
+  "run_id": "i-diro07AHMHnt8CPHebYQ9JNBArah1D",
+  "observation": {
+   "price": 91.48209966027676,
+   "volume": 98.17729078325014,
+   "depth": 85.9416038574327
+  }
+ },
+ {
+  "time": 1790214908.881204,
+  "run_id": "b8-5ZD7z3PEALy-5YWMsscfE5300-S9K",
+  "observation": {
+   "price": 108.34649256913472,
+   "volume": 106.45929285091837,
+   "depth": 87.24603123315484
+  }
+ },
+ {
+  "time": 1790214908.9361222,
+  "run_id": "RpEN5eZRWDQv667iRbbCIawiTOA-lm90",
+  "observation": {
+   "price": 99.74513857693198,
+   "volume": 98.76042707246452,
+   "depth": 102.91174943559533
+  }
+ },
+ {
+  "time": 1790214909.077473,
+  "run_id": "LGEq86IJzWkmj19cBY8eX60w_sSB19US",
+  "observation": {
+   "price": 96.03041681106771,
+   "volume": 84.67916342138223,
+   "depth": 97.55035393783938
+  }
+ },
+ {
+  "time": 1790214909.146854,
+  "run_id": "5_fTD6UFwctf0IhMiVZyd3rMafw_c28U",
+  "observation": {
+   "price": 97.71352059694199,
+   "volume": 93.27168054937523,
+   "depth": 85.45677523236338
+  }
+ },
+ {
+  "time": 1790214909.219018,
+  "run_id": "JstDI0n5SJZ3px7XdL0TUDS5Wqy8Jc7H",
+  "observation": {
+   "price": 94.87512560973117,
+   "volume": 99.4448451047138,
+   "depth": 105.75906189310767
+  }
+ },
+ {
+  "time": 1790214909.280851,
+  "run_id": "uVSW9Uw_xLKP7VQHS7E50hyPnv0S375q",
+  "observation": {
+   "price": 102.71694952477279,
+   "volume": 103.22568052651297,
+   "depth": 103.45809635767755
+  }
+ },
+ {
+  "time": 1790214909.333685,
+  "run_id": "JOtbqCQmFD1aJAgtDexAPs4SywNSWCZF",
+  "observation": {
+   "price": 97.41595781053407,
+   "volume": 117.12767113508578,
+   "depth": 98.2018328059981
+  }
+ },
+ {
+  "time": 1790214909.389772,
+  "run_id": "e_kSF0ixdP09PBkZbbP9Ljklsf9vNgyk",
+  "observation": {
+   "price": 109.36981336871514,
+   "volume": 118.8382797953803,
+   "depth": 92.45991793156625
+  }
+ },
+ {
+  "time": 1790214909.457116,
+  "run_id": "dekSVdyUtEPW9OCHX2pDw0ZnA2kjbLfB",
+  "observation": {
+   "price": 106.48147547510365,
+   "volume": 84.0414528323015,
+   "depth": 94.38677693703526
+  }
+ },
+ {
+  "time": 1790214909.512001,
+  "run_id": "YDcvjRgl5oNlVvQ5Pj07XSP5ldimxIRk",
+  "observation": {
+   "price": 95.8072160514097,
+   "volume": 85.91865006954373,
+   "depth": 116.10779878314536
+  }
+ },
+ {
+  "time": 1790214909.668171,
+  "run_id": "qSyMldQd9v_K7U9flX5lEbF38aE1fBN5",
+  "observation": {
+   "price": 103.85838758972967,
+   "volume": 82.53230031928406,
+   "depth": 88.96098373475586
+  }
+ },
+ {
+  "time": 1790214909.719521,
+  "run_id": "-RXOzisXA_y8Zfkx-B38iiDTNcCjEaBA",
+  "observation": {
+   "price": 94.0530233621414,
+   "volume": 82.70237361041715,
+   "depth": 93.2095986760121
+  }
+ }
+]

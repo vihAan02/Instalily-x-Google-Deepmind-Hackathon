@@ -1,0 +1,4 @@
+hospital_queue: recovery_spacing {'seed': 10} -> 360 steps
+saved data/hospital_queue/runs/002_recovery_spacing.json; remaining 1400
+hospital_queue: random_holds {'n_steps': 800, 'seed': 110, 'max_hold': 300} -> 800 steps
+saved data/hospital_queue/runs/003_random800.json; remaining 600
