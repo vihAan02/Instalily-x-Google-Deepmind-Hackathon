@@ -108,3 +108,10 @@ Live mean 0.7027; best-of-each-system mean 0.7104.
 Lesson: sustain300 runs used max-disagreement (unusual) settings; refitting existing model families on them hurt
 epidemic and supply_chain publicly, while they helped where they added coverage for new/mixed models.
 Consider down-weighting run 004 in fits, or fitting with/without it and letting the public score decide.
+
+### v3.1 epidemic (uploaded 2026-09-24, epidemic slot 3/3)
+- v3.1 = v2 grey-box params (3-run fit) 0.75 + M1-ET 0.25 -> **0.6597**
+- Decomposition for epidemic: grey-box(3-run) alone 0.6957 (v2) > gb(3-run)+ET 0.6597 (v3.1) > gb(4-run)+ET 0.6441 (v3).
+  => mixing in M1-ET costs ~0.036 and refitting on the sustained run costs another ~0.016. Local OOF selection
+  said the opposite (0.869 mix vs 0.859 gb) -> local proxy sigma/weighting does not track public for epidemic.
+- Plan for Fri Sep 25 slot 1: revert epidemic to exact v2 (tag v2) and supply_chain to exact v1 (tag v1).
