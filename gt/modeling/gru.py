@@ -152,4 +152,6 @@ def add_seeds(system, seeds, **kw):
 
 
 if __name__ == '__main__' and a.mode == 'addseeds':
-    add_seeds(a.system, (2, 3, 4), **kw)
+    import joblib as _jl
+    _have = len(_jl.load(ROOT / 'modeling' / 'gru_models' / f'{a.system}.joblib')['sds'])
+    add_seeds(a.system, tuple(range(_have, 5)), **kw)
