@@ -143,3 +143,17 @@ Consider down-weighting run 004 in fits, or fitting with/without it and letting 
   **Sim budget decision (user):** hold all 300 remaining steps/system until v4 scores are in; then propose a
   ~150-step typical-settings validation run for the weakest systems (social, market, supply_chain, hospital,
   epidemic) and ask before running. Keep >=150/system for Sunday.
+
+### v4 public results (uploaded Fri 2026-09-25 after midnight; slot 1 for 8 systems)
+| System | before | v4 | delta |
+|---|---|---|---|
+| epidemic | 0.6597 | **0.7378** | +0.078 (0.5 gb(v2) + 0.5 GRU5) best ever |
+| market | 0.6101 | **0.6457** | +0.036 (GRU 5 seeds) best ever |
+| supply_chain | 0.6761 | **0.6972** | +0.021 (exact v1) |
+| traffic | 0.7405 | **0.7586** | +0.018 |
+| social_contagion | 0.5485 | **0.5541** | +0.006 |
+| power_grid | 0.7517 | **0.7529** | +0.001 |
+| wildlife | 0.7301 | **0.7314** | +0.001 |
+| hospital_queue | **0.6879** (v3) | 0.6803 | -0.008 -> v3 weights (ET .25 + GRU .75) were better |
+| ad_auction / reservoir | 0.8471 / 0.7907 | unchanged | |
+Live mean **0.7196** (local calibrated prediction was ~0.711). Best-of-each mean 0.7204.
