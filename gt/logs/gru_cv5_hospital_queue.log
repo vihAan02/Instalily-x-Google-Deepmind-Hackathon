@@ -1,0 +1,6 @@
+hospital_queue fold 001_probe.json: 0.902 (192s)
+hospital_queue fold 002_recovery_spacing.json: 0.870 (159s)
+hospital_queue fold 003_random800.json: 0.776 (110s)
+hospital_queue fold 004_sustain300.json: 0.694 (176s)
+hospital_queue fold 005_valid150.json: 0.819 (177s)
+hospital_queue GRU CV mean 0.812 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

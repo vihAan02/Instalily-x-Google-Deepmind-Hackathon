@@ -1,0 +1,6 @@
+social_contagion fold 001_probe.json: 0.875 (192s)
+social_contagion fold 002_recovery_spacing.json: 0.705 (159s)
+social_contagion fold 003_random800.json: 0.714 (110s)
+social_contagion fold 004_sustain300.json: 0.601 (176s)
+social_contagion fold 005_valid150.json: 0.623 (178s)
+social_contagion GRU CV mean 0.703 {'hidden': 32, 'epochs': 1000, 'lr': 0.005, 'wd': 0.0001}

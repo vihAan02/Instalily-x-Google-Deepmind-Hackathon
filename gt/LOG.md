@@ -165,3 +165,8 @@ Live mean **0.7196** (local calibrated prediction was ~0.711). Best-of-each mean
   hospital: HGB 0.714, ET 0.698, GRU5 0.599, best 0.75 ET + 0.125 HGB + 0.125 GRU 0.720 (conflicts with public,
   which preferred GRU-heavy v3 0.688 over HGB-only v1 0.614 -> one 150-step run is weak evidence).
   Next: 5-fold OOF (runs 001-005) + retrain on 5 runs, then choose slot-2 candidates.
+
+### v5 candidates (built Fri 00:35) — social, market, hospital retrained on 5 runs (incl. valid150)
+5-fold calibrated OOF (sustain fold 2x): social 0.75 gb(5-run refit) + 0.25 ET = 0.545 (v4 mix 0.501);
+market 0.75 GRU5 + 0.25 HGB = 0.665 (GRU-only 0.650); hospital v3 weights 0.25 ET + 0.75 GRU5 (public 0.688 > v4 0.680).
+Fallbacks: social v4 (0.5541), market v4 (0.6457), hospital v3 (0.6879).
