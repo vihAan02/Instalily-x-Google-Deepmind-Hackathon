@@ -183,3 +183,35 @@ supply earlier). Hypothesis: all our runs are <=800 steps from reset, so trainin
 startup transient, while public episodes are 4000 steps (mostly long-run behaviour). Trees lose all time features
 after t~1000 and replay late-short-run behaviour; stateful models (grey-box, GRU) extrapolate better.
 Action: Fri slot 3 = revert hospital->v3 exact, market->v4 exact, social->v4 exact (from the uploaded zips).
+
+## Sat-prep / Fri Sep 25 morning — local branch tests (no simulator steps)
+
+**Data audit** (tools/data_audit.py): only 35-55% of our training steps are "eval-like" (every control at recovery or
+65-105% of the way to the reference pulse, the briefs' rule for scored recovery scenarios). random800 (47% of the data)
+is 0-41% eval-like. Every run ends by t=800 while scored episodes run to 4,000. Measurement noise is tiny vs the
+calibrated sigma (<=0.04) except hospital discharges (0.74), reservoir quality (0.48) and market price (0.12).
+Run starts cover the reset distribution of initial observations. Member-vs-member agreement on synthetic 4,000-step
+schedules is the same before and after t=800 (tools/long_members.py).
+
+**New judge** (experiments/branches.py + judge.py): `horizon200` = train on the first 200 steps of every run, score
+t>=200 (4x extrapolation, like 800 -> 4,000). Back-test against 24 public orderings: horizon200 on eval-like steps
+17/24, horizon200 all steps 15/24, old OOF judge 15/19 (cannot see data-only changes; its sigma was fitted to public).
+No judge gets the small data-only effects (0.007-0.028) reliably -> data composition is second-order; model
+structure (0.03-0.22) is first-order.
+
+**Branch results (horizon200)**: down-weighting off-distribution steps (evalw) or the startup (late): mixed, within
+seed noise. **Synthetic data from the physics model ("teacher")**: GRU pretrained on 24 grey-box rollouts of
+synthetic eval-like schedules, then fine-tuned on real runs:
+| system | GRU (real only) | grey-box | GRU + teacher |
+|---|---|---|---|
+| epidemic | 0.665 | 0.695 | **0.750** (seeds 2,3: 0.684 -> 0.775; H300: 0.706 -> 0.758; LORO: 0.639 -> 0.704) |
+| social_contagion | 0.413 | 0.424 | **0.504** (eval-like steps 0.481 -> 0.651) |
+| ad_auction | 0.768 | 0.828 | 0.764 (grey-box already best) |
+| wildlife | 0.806 | 0.780 | 0.788 (grey-box weaker than GRU) |
+| hospital_queue | 0.624 | 0.621 | 0.612 (weak grey-box -> no help) |
+Teacher helps exactly where the physics model is structurally good but the GRU extrapolates better.
+
+**v6 candidate (uploads/v6_epidemic-teach_ad-late.zip)**: epidemic 0.25 gb(v2) + 0.25 GRU5 + 0.5 GRU5-teacher
+(horizon200 0.715 -> 0.765, horizon300 0.743 -> 0.751, LORO 0.730 -> 0.728; differs from live by agreement 0.91);
+ad_auction grey-box refit with the first 50 steps down-weighted (horizon200 0.828 -> 0.851, LORO 0.822 -> 0.823;
+agreement with live 0.96). Fallbacks: epidemic v4, ad_auction v3.

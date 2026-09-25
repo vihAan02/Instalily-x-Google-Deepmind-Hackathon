@@ -1,5 +1,5 @@
 """Build submission/<system>/ as a weighted mixture. Weights: JSON like '{"gb":0.75,"fm_et":0.25}'.
-  python modeling/build_mix.py <system> '<weights json>'"""
+  python modeling/build_mix.py <system> '<weights json>' [grey-box params json, default <system>_params.json]"""
 import json, shutil, sys, warnings
 from pathlib import Path
 import joblib
@@ -14,16 +14,20 @@ import fmcore  # noqa
 from fm import fit  # noqa
 
 
-def build(system, weights):
+def build(system, weights, gb_params=None):
     spec = load_specs()[system]; obs, controls = list(spec['observables']), list(spec['bounds'])
     runs = load_runs(system)
     allv = np.array([[o[k] for k in obs] for r in runs for o in r['observations']])
     center, scale = allv.mean(0), np.maximum(allv.std(0), 1e-9)
-    g = None
-    if weights.get('gru', 0) > 0:
-        g = joblib.load(ROOT / 'modeling' / 'gru_models' / f'{system}.joblib')
-        center, scale = np.asarray(g['center']), np.asarray(g['scale'])   # GRU trained in this normalization
-        assert g['trained_on'] == [r['file'] for r in runs], ('GRU not trained on current runs', g['trained_on'])
+    grus = {}
+    for name, fname in (('gru', system), ('gru_teach', f'{system}_teach')):
+        if weights.get(name, 0) > 0:
+            g = joblib.load(ROOT / 'modeling' / 'gru_models' / f'{fname}.joblib')
+            assert g['trained_on'] == [r['file'] for r in runs], ('GRU not trained on current runs', g['trained_on'])
+            if grus:   # every GRU member must share the payload normalization
+                assert np.allclose(g['center'], center) and np.allclose(g['scale'], scale), name
+            center, scale = np.asarray(g['center']), np.asarray(g['scale'])   # GRU trained in this normalization
+            grus[name] = g
     lo, hi = allv.min(0), allv.max(0); pad = 0.1 * (hi - lo)
     lo = np.where(lo >= 0, np.maximum(lo - pad, 0.0), lo - pad); hi = hi + pad
     members = []
@@ -36,10 +40,10 @@ def build(system, weights):
                 if hasattr(mm, 'n_jobs'):
                     mm.set_params(n_jobs=1)
             members.append({'type': 'fm', 'kind': name[3:], 'weight': w, 'models': ms})
-        elif name == 'gru':
-            members.append({'type': 'gru', 'weight': w, 'sds': g['sds']})
+        elif name in ('gru', 'gru_teach'):
+            members.append({'type': 'gru', 'weight': w, 'sds': grus[name]['sds']})
         elif name == 'gb':
-            P = json.loads((ROOT / 'modeling' / 'greybox' / f'{system}_params.json').read_text())
+            P = json.loads(Path(gb_params or ROOT / 'modeling' / 'greybox' / f'{system}_params.json').read_text())
             members.append({'type': 'gb', 'weight': w, 'params': P})
     payload = {'family': system, 'observables': obs, 'controls': controls, 'bounds': spec['bounds'],
                'u_ref': fmcore.normalize_actions([spec['recovery']], controls, spec['bounds'])[0].tolist(),
@@ -53,7 +57,7 @@ def build(system, weights):
             f.unlink()
     joblib.dump(payload, out / 'model.joblib', compress=3)
     shutil.copy(ROOT / 'modeling' / 'fmcore.py', out / 'fmcore.py')
-    if weights.get('gru', 0) > 0:
+    if grus:
         shutil.copy(ROOT / 'modeling' / 'grucore.py', out / 'grucore.py')
     if weights.get('gb', 0) > 0:
         shutil.copy(ROOT / 'modeling' / 'greybox' / 'xp.py', out / 'xp.py')
@@ -63,4 +67,4 @@ def build(system, weights):
 
 
 if __name__ == '__main__':
-    build(sys.argv[1], json.loads(sys.argv[2]))
+    build(sys.argv[1], json.loads(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)

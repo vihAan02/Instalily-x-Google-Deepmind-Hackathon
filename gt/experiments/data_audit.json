@@ -1,0 +1,375 @@
+{
+ "epidemic": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.15
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.67
+   }
+  },
+  "eval_like_total": 0.54,
+  "steps": 1700,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -0.8,
+   1.65
+  ],
+  "y0_resets_z_range": [
+   -1.6,
+   1.8
+  ],
+  "noise_over_sigma": {
+   "daily_cases": 0.01,
+   "hospital_load": 0.01
+  }
+ },
+ "market": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.05
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 1.0
+   },
+   "005_valid150": {
+    "steps": 150,
+    "eval_like": 0.2
+   }
+  },
+  "eval_like_total": 0.53,
+  "steps": 1850,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.2,
+   1.66
+  ],
+  "y0_resets_z_range": [
+   -1.73,
+   1.86
+  ],
+  "noise_over_sigma": {
+   "price": 0.12,
+   "volume": 0.0,
+   "depth": 0.02
+  }
+ },
+ "traffic": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.0
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.0
+   }
+  },
+  "eval_like_total": 0.35,
+  "steps": 1700,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.92,
+   2.01
+  ],
+  "y0_resets_z_range": [
+   -1.93,
+   2.12
+  ],
+  "noise_over_sigma": {
+   "flow_a": 0.0,
+   "flow_b": 0.01,
+   "speed_a": 0.01,
+   "speed_b": 0.01
+  }
+ },
+ "power_grid": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.41
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.0
+   }
+  },
+  "eval_like_total": 0.55,
+  "steps": 1700,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.52,
+   1.12
+  ],
+  "y0_resets_z_range": [
+   -1.68,
+   2.14
+  ],
+  "noise_over_sigma": {
+   "load": 0.01,
+   "frequency": 0.03,
+   "renewable_share": 0.0
+  }
+ },
+ "supply_chain": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.0
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.0
+   }
+  },
+  "eval_like_total": 0.35,
+  "steps": 1700,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.12,
+   2.11
+  ],
+  "y0_resets_z_range": [
+   -1.7,
+   1.65
+  ],
+  "noise_over_sigma": {
+   "shipments": 0.01,
+   "inventory_supplier": 0.0,
+   "inventory_retail": 0.0
+  }
+ },
+ "wildlife": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.11
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.67
+   }
+  },
+  "eval_like_total": 0.52,
+  "steps": 1700,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.87,
+   1.7
+  ],
+  "y0_resets_z_range": [
+   -1.96,
+   1.93
+  ],
+  "noise_over_sigma": {
+   "prey_north": 0.01,
+   "predator_north": 0.02,
+   "prey_south": 0.01,
+   "predator_south": 0.02
+  }
+ },
+ "reservoir": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.27
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.0
+   }
+  },
+  "eval_like_total": 0.48,
+  "steps": 1700,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.96,
+   1.17
+  ],
+  "y0_resets_z_range": [
+   -1.86,
+   1.66
+  ],
+  "noise_over_sigma": {
+   "level": 0.01,
+   "inflow": 0.04,
+   "outflow": 0.01,
+   "quality": 0.48
+  }
+ },
+ "ad_auction": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.26
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.33
+   }
+  },
+  "eval_like_total": 0.54,
+  "steps": 1700,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.67,
+   1.78
+  ],
+  "y0_resets_z_range": [
+   -1.68,
+   1.93
+  ],
+  "noise_over_sigma": {
+   "win_rate": 0.04,
+   "spend": 0.01,
+   "conversions": 0.01
+  }
+ },
+ "social_contagion": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.27
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.33
+   },
+   "005_valid150": {
+    "steps": 150,
+    "eval_like": 0.2
+   }
+  },
+  "eval_like_total": 0.51,
+  "steps": 1850,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.54,
+   1.17
+  ],
+  "y0_resets_z_range": [
+   -1.85,
+   1.49
+  ],
+  "noise_over_sigma": {
+   "adopters_a": 0.02,
+   "adopters_b": 0.03
+  }
+ },
+ "hospital_queue": {
+  "runs": {
+   "001_probe": {
+    "steps": 240,
+    "eval_like": 1.0
+   },
+   "002_recovery_spacing": {
+    "steps": 360,
+    "eval_like": 1.0
+   },
+   "003_random800": {
+    "steps": 800,
+    "eval_like": 0.29
+   },
+   "004_sustain300": {
+    "steps": 300,
+    "eval_like": 0.0
+   },
+   "005_valid150": {
+    "steps": 150,
+    "eval_like": 0.2
+   }
+  },
+  "eval_like_total": 0.46,
+  "steps": 1850,
+  "max_t": 800,
+  "y0_train_z_range": [
+   -1.28,
+   1.74
+  ],
+  "y0_resets_z_range": [
+   -1.7,
+   1.73
+  ],
+  "noise_over_sigma": {
+   "wait_time": 0.01,
+   "queue": 0.04,
+   "discharges": 0.74
+  }
+ }
+}
