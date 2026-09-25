@@ -170,3 +170,16 @@ Live mean **0.7196** (local calibrated prediction was ~0.711). Best-of-each mean
 5-fold calibrated OOF (sustain fold 2x): social 0.75 gb(5-run refit) + 0.25 ET = 0.545 (v4 mix 0.501);
 market 0.75 GRU5 + 0.25 HGB = 0.665 (GRU-only 0.650); hospital v3 weights 0.25 ET + 0.75 GRU5 (public 0.688 > v4 0.680).
 Fallbacks: social v4 (0.5541), market v4 (0.6457), hospital v3 (0.6879).
+
+### v5 public results (Fri, slot 2) — all three WORSE
+| System | best | v5 | delta |
+|---|---|---|---|
+| market | 0.6457 (v4) | 0.6149 | -0.031 (0.75 GRU5 + 0.25 HGB, 5 runs) |
+| social_contagion | 0.5541 (v4) | 0.5461 | -0.008 (0.75 gb 5-run + 0.25 ET) |
+| hospital_queue | 0.6879 (v3) | 0.6806 | -0.007 (v3 weights, just retrained on 5 runs) |
+**Pattern (3rd time local selection was wrong):** (1) mixing in M1 trees hurts publicly (epidemic, market, social);
+(2) retraining on more short from-reset runs hurts or doesn't help (hospital same weights -0.007; epidemic &
+supply earlier). Hypothesis: all our runs are <=800 steps from reset, so training and local CV are dominated by the
+startup transient, while public episodes are 4000 steps (mostly long-run behaviour). Trees lose all time features
+after t~1000 and replay late-short-run behaviour; stateful models (grey-box, GRU) extrapolate better.
+Action: Fri slot 3 = revert hospital->v3 exact, market->v4 exact, social->v4 exact (from the uploaded zips).
