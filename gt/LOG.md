@@ -115,3 +115,27 @@ Consider down-weighting run 004 in fits, or fitting with/without it and letting 
   => mixing in M1-ET costs ~0.036 and refitting on the sustained run costs another ~0.016. Local OOF selection
   said the opposite (0.869 mix vs 0.859 gb) -> local proxy sigma/weighting does not track public for epidemic.
 - Plan for Fri Sep 25 slot 1: revert epidemic to exact v2 (tag v2) and supply_chain to exact v1 (tag v1).
+
+## Thu Sep 24 evening — findings and Fri Sep 25 plan
+
+- **Sigma calibration** (modeling/sigma_scale.json): fitted a per-system scale k so local OOF scores match public
+  scores. Organizer sigma looks ~0.2-0.9x our proxy (epidemic 0.28, social 0.19, market 0.36, hospital 0.36,
+  wildlife 0.39, ad 0.62, traffic 0.67, supply 0.85, power 0.92). With calibrated sigma, local selection now
+  reproduces the public ordering for epidemic (gb > gb+ET), social (gb+GRU > gb) and hospital (v3 > v2).
+  Small sigma = precision matters: blending a sharp physical model with a blurry tree model hurts.
+- Tried and rejected locally (not uploaded): social member-capacity core (0.486 vs 0.491), epidemic fit with
+  calibrated sigma (0.675 vs 0.687), reservoir 4-run refit (params ~identical -> no change needed).
+- GRU seed ensembles: 3 extra seeds per system (5 total) to reduce variance.
+
+### Fri Sep 25 candidates (v4) — built from tag v3 members unless noted
+| System | slot-1 candidate | why | fallback |
+|---|---|---|---|
+| epidemic | 0.5 grey-box (v2 3-run params) + 0.5 GRU (5 seeds) | calibrated local 0.713 vs gb 0.687 | exact v2 (0.6957) |
+| supply_chain | exact v1 (tag v1) | best known 0.6972 | — |
+| market | GRU 5 seeds | v3 GRU-only 0.6101, v2 mix 0.6144; seeds cut variance | v2 |
+| hospital_queue | 0.125 ET + 0.125 HGB + 0.75 GRU (5 seeds) | calibrated selection | v3 |
+| traffic | 0.375 ET + 0.625 GRU (5 seeds) | calibrated selection | v3 |
+| power_grid | 0.125 ET + 0.375 HGB + 0.5 GRU (5 seeds) | calibrated selection | v3 |
+| wildlife | 0.25 HGB + 0.75 GRU (5 seeds) | v3 weights, more seeds | v3 |
+| social_contagion | 0.75 grey-box + 0.25 GRU (5 seeds) | v3 weights, more seeds | v3 |
+| ad_auction, reservoir | unchanged | 0.847 / 0.791 | — |

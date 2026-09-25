@@ -99,10 +99,19 @@ def forecast(core, P, spec, r):
     return simulate(core, P, y0, u)
 
 
-def cv(system, **kw):
-    core = importlib.import_module(f'{system}_core')
-    spec = load_specs()[system]; runs = load_runs(system); obs = list(spec['observables'])
+def cal_sigma(system, obs, calsig):
     sigma = proxy_sigma(system, obs)
+    if calsig:
+        k = json.loads((ROOT / 'modeling' / 'sigma_scale.json').read_text()).get(system, 1.0)
+        sigma = {o: v * k for o, v in sigma.items()}
+    return sigma
+
+
+def cv(system, calsig=False, exclude=(), tag='gb', **kw):
+    core = importlib.import_module(f'{system}_core')
+    spec = load_specs()[system]; runs = [r for r in load_runs(system) if r['file'][:3] not in exclude]
+    obs = list(spec['observables'])
+    sigma = cal_sigma(system, obs, calsig)
     res = []
     for i, test in enumerate(runs):
         t0 = time.time()
@@ -110,18 +119,18 @@ def cv(system, **kw):
         Y = np.array([[o[k] for k in obs] for o in test['observations']])
         F = forecast(core, P, spec, test)
         oof = ROOT / 'data' / system / 'oof'; oof.mkdir(exist_ok=True)
-        np.save(oof / f'gb_{test["file"].replace(".json", "")}.npy', F)
+        np.save(oof / f'{tag}_{test["file"].replace(".json", "")}.npy', F)
         s, per = score(F, Y, sigma)
         res.append(s)
         print(f'{system} fold {test["file"]}: {s:.3f} {({k: round(v, 3) for k, v in per.items()})} ({time.time()-t0:.0f}s)', flush=True)
     print(f'{system} greybox CV mean {np.mean(res):.3f}', flush=True)
 
 
-def build(system, **kw):
+def build(system, calsig=False, exclude=(), out_name=None, **kw):
     core = importlib.import_module(f'{system}_core')
-    spec = load_specs()[system]; runs = load_runs(system)
-    P = fit(core, spec, runs, proxy_sigma(system, list(spec['observables'])), **kw)
-    out = ROOT / 'modeling' / 'greybox' / f'{system}_params.json'
+    spec = load_specs()[system]; runs = [r for r in load_runs(system) if r['file'][:3] not in exclude]
+    P = fit(core, spec, runs, cal_sigma(system, list(spec['observables']), calsig), **kw)
+    out = ROOT / 'modeling' / 'greybox' / (out_name or f'{system}_params.json')
     out.write_text(json.dumps(P, indent=1) + '\n')
     print('wrote', out, P)
     return P
@@ -131,6 +140,11 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('mode'); p.add_argument('system')
     p.add_argument('--starts', type=int, default=6); p.add_argument('--max_nfev', type=int, default=200)
+    p.add_argument('--calsig', action='store_true'); p.add_argument('--exclude', default='')
+    p.add_argument('--tag', default='gb'); p.add_argument('--out', default=None)
     a = p.parse_args()
-    kw = dict(starts=a.starts, max_nfev=a.max_nfev)
-    cv(a.system, **kw) if a.mode == 'cv' else build(a.system, **kw)
+    kw = dict(starts=a.starts, max_nfev=a.max_nfev, calsig=a.calsig, exclude=tuple(x for x in a.exclude.split(',') if x))
+    if a.mode == 'cv':
+        cv(a.system, tag=a.tag, **kw)
+    else:
+        build(a.system, out_name=a.out, **kw)

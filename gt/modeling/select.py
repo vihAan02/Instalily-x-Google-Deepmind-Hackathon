@@ -37,9 +37,13 @@ def evaluate(pred_by_fold, truth, sig):
     return tot / wsum, per
 
 
-def select(system, grid=(0.0, 0.25, 0.5, 0.75, 1.0)):
+def select(system, grid=(0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0)):
     members, truth = load_oof(system)
     sig = proxy_sigma(system, list(load_specs()[system]['observables']))
+    kpath = ROOT / 'modeling' / 'sigma_scale.json'
+    if kpath.exists():
+        k = json.loads(kpath.read_text()).get(system, 1.0)
+        sig = {o: v * k for o, v in sig.items()}
     base = {k: v for k, v in members.items() if k in ('fm_hgb', 'fm_et')}
     for k in ('gru', 'gb'):
         if k in members:

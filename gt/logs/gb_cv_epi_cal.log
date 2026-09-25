@@ -1,0 +1,5 @@
+epidemic fold 001_probe.json: 0.689 {'daily_cases': 0.655, 'hospital_load': 0.723} (53s)
+epidemic fold 002_recovery_spacing.json: 0.724 {'daily_cases': 0.764, 'hospital_load': 0.684} (59s)
+epidemic fold 003_random800.json: 0.698 {'daily_cases': 0.715, 'hospital_load': 0.682} (44s)
+epidemic fold 004_sustain300.json: 0.590 {'daily_cases': 0.592, 'hospital_load': 0.588} (57s)
+epidemic greybox CV mean 0.675

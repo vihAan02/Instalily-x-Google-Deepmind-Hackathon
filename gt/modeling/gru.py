@@ -133,3 +133,23 @@ def build(system, seeds=(0, 1), **kw):
 
 if __name__ == '__main__' and a.mode == 'build':
     build(a.system, **kw)
+
+
+def add_seeds(system, seeds, **kw):
+    """Train extra seeds on the same runs/normalization and append them to modeling/gru_models/<system>.joblib."""
+    import joblib
+    path = ROOT / 'modeling' / 'gru_models' / f'{system}.joblib'
+    g = joblib.load(path)
+    spec = load_specs()[system]; runs = load_runs(system)
+    assert g['trained_on'] == [r['file'] for r in runs], 'runs changed; rebuild instead'
+    center, scale = np.asarray(g['center']), np.asarray(g['scale'])
+    for sd_seed in seeds:
+        net = train(spec, runs, center, scale, seed=sd_seed, **kw)
+        g = joblib.load(path)  # reload in case of concurrent edits
+        g['sds'].append(export(net))
+        joblib.dump(g, path)
+        print(f'{system}: seed {sd_seed} added -> {len(g["sds"])} seeds', flush=True)
+
+
+if __name__ == '__main__' and a.mode == 'addseeds':
+    add_seeds(a.system, (2, 3, 4), **kw)
