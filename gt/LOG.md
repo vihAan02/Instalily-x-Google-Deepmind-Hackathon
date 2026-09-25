@@ -17,15 +17,15 @@ Finals: open Mon Sep 28 12:00, close Wed Sep 30 12:00 (America/Toronto). Public 
 | System | Spent | Remaining | Notes |
 |---|---|---|---|
 | epidemic | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
-| market | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| market | 1850 | 150 | + sustain300 (Thu 09:00) + valid150 (Fri 00:05, user-approved typical settings) |
 | traffic | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
 | power_grid | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
 | supply_chain | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
 | wildlife | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
 | reservoir | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
 | ad_auction | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
-| social_contagion | 1700 | 300 | + sustain300 (Thu 00:36): A saturates ~240, models said ~195 |
-| hospital_queue | 1700 | 300 (reserve) | + sustain300 (Thu 09:00): A=max M1/GRU disagreement 200, B=Gemma 100 |
+| social_contagion | 1850 | 150 | + sustain300 (Thu 00:36) + valid150 (Fri 00:05, user-approved) |
+| hospital_queue | 1850 | 150 | + sustain300 (Thu 09:00) + valid150 (Fri 00:05, user-approved typical settings) |
 
 ## v1 local CV (leave-one-run-out, proxy sigma = std of observable)
 
@@ -157,3 +157,11 @@ Consider down-weighting run 004 in fits, or fitting with/without it and letting 
 | hospital_queue | **0.6879** (v3) | 0.6803 | -0.008 -> v3 weights (ET .25 + GRU .75) were better |
 | ad_auction / reservoir | 0.8471 / 0.7907 | unchanged | |
 Live mean **0.7196** (local calibrated prediction was ~0.711). Best-of-each mean 0.7204.
+
+- Fri 00:05 — user approved 150-step typical-settings validation runs for social, market, hospital only
+  (supply_chain and epidemic keep 300). Held-out (calibrated sigma) results on run 005:
+  social: gb 0.440, GRU5 0.353, best mix 0.75 gb + 0.25 ET 0.487 (v4 mix <= 0.46);
+  market: GRU5 0.612, ET 0.606, best 0.5 ET + 0.5 GRU 0.627;
+  hospital: HGB 0.714, ET 0.698, GRU5 0.599, best 0.75 ET + 0.125 HGB + 0.125 GRU 0.720 (conflicts with public,
+  which preferred GRU-heavy v3 0.688 over HGB-only v1 0.614 -> one 150-step run is weak evidence).
+  Next: 5-fold OOF (runs 001-005) + retrain on 5 runs, then choose slot-2 candidates.

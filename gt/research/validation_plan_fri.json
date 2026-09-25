@@ -1,0 +1,162 @@
+{
+ "social_contagion": [
+  [
+   "typical_A",
+   {
+    "seeding": 7.774,
+    "incentive": 1.34,
+    "bridge_outreach": 0.099
+   },
+   60
+  ],
+  [
+   "pulse",
+   {
+    "seeding": 7.253,
+    "incentive": 1.681,
+    "bridge_outreach": 0.516
+   },
+   30
+  ],
+  [
+   "typical_B",
+   {
+    "seeding": 9.783,
+    "incentive": 0.261,
+    "bridge_outreach": 0.671
+   },
+   60
+  ]
+ ],
+ "market": [
+  [
+   "typical_A",
+   {
+    "interest_rate": 0.08,
+    "transaction_tax": 0.003
+   },
+   60
+  ],
+  [
+   "pulse",
+   {
+    "interest_rate": 0.093,
+    "transaction_tax": 0.048
+   },
+   30
+  ],
+  [
+   "typical_B",
+   {
+    "interest_rate": 0.009,
+    "transaction_tax": 0.045
+   },
+   60
+  ]
+ ],
+ "supply_chain": [
+  [
+   "typical_A",
+   {
+    "order_quantity": 41.676,
+    "lead_time_buy": 0.421,
+    "product_mix": 0.221,
+    "production_effort": 0.196,
+    "receiving_effort": 0.726,
+    "maintenance": 0.626
+   },
+   60
+  ],
+  [
+   "pulse",
+   {
+    "order_quantity": 70.907,
+    "lead_time_buy": 0.27,
+    "product_mix": 0.749,
+    "production_effort": 1.357,
+    "receiving_effort": 0.617,
+    "maintenance": 0.063
+   },
+   30
+  ],
+  [
+   "typical_B",
+   {
+    "order_quantity": 33.687,
+    "lead_time_buy": 0.565,
+    "product_mix": 0.676,
+    "production_effort": 1.135,
+    "receiving_effort": 0.244,
+    "maintenance": 0.466
+   },
+   60
+  ]
+ ],
+ "hospital_queue": [
+  [
+   "typical_A",
+   {
+    "staffing": 10.449,
+    "elective_scheduling": 7.2,
+    "diagnostic_allocation": 0.605,
+    "urgent_priority": 0.447,
+    "overtime": 0.453,
+    "followup_capacity": 0.026
+   },
+   60
+  ],
+  [
+   "pulse",
+   {
+    "staffing": 7.993,
+    "elective_scheduling": 16.853,
+    "diagnostic_allocation": 0.692,
+    "urgent_priority": 0.891,
+    "overtime": 0.789,
+    "followup_capacity": 0.198
+   },
+   30
+  ],
+  [
+   "typical_B",
+   {
+    "staffing": 18.14,
+    "elective_scheduling": 14.347,
+    "diagnostic_allocation": 0.729,
+    "urgent_priority": 0.033,
+    "overtime": 0.228,
+    "followup_capacity": 0.538
+   },
+   60
+  ]
+ ],
+ "epidemic": [
+  [
+   "typical_A",
+   {
+    "school_closure": 0.421,
+    "mask_mandate": 0.976,
+    "vaccination_rate": 0.002
+   },
+   60
+  ],
+  [
+   "pulse",
+   {
+    "school_closure": 0.908,
+    "mask_mandate": 0.853,
+    "vaccination_rate": 0.002
+   },
+   30
+  ],
+  [
+   "typical_B",
+   {
+    "school_closure": 0.83,
+    "mask_mandate": 0.845,
+    "vaccination_rate": 0.001
+   },
+   60
+  ]
+ ]
+}

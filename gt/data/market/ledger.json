@@ -22,5 +22,11 @@
   "file": "004_sustain300.json",
   "steps": 300,
   "remaining": 300
+ },
+ {
+  "time": "2026-09-25 00:07:56",
+  "file": "005_valid150.json",
+  "steps": 150,
+  "remaining": 150
  }
 ]

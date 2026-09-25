@@ -1,0 +1,2 @@
+market: custom {'segments': [['typical_A', {'interest_rate': 0.08, 'transaction_tax': 0.003}, 60], ['pulse', {'interest_rate': 0.093, 'transaction_tax': 0.048}, 30], ['typical_B', {'interest_rate': 0.009, 'transaction_tax': 0.045}, 60]]} -> 150 steps
+saved data/market/runs/005_valid150.json; remaining 150
