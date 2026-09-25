@@ -139,3 +139,7 @@ Consider down-weighting run 004 in fits, or fitting with/without it and letting 
 | wildlife | 0.25 HGB + 0.75 GRU (5 seeds) | v3 weights, more seeds | v3 |
 | social_contagion | 0.75 grey-box + 0.25 GRU (5 seeds) | v3 weights, more seeds | v3 |
 | ad_auction, reservoir | unchanged | 0.847 / 0.791 | — |
+- 2026-09-24 23:15 — v4 built (tag v4, uploads/v4_8sys.zip), to upload after midnight (Fri slots).
+  **Sim budget decision (user):** hold all 300 remaining steps/system until v4 scores are in; then propose a
+  ~150-step typical-settings validation run for the weakest systems (social, market, supply_chain, hospital,
+  epidemic) and ask before running. Keep >=150/system for Sunday.
