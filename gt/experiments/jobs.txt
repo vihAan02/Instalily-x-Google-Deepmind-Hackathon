@@ -11,3 +11,15 @@ wl_r123_s2 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 2 --no-tea
 wl_r123_s3 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 3 --no-teacher --runs 123 --tag r123
 wl_r123_s4 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 4 --no-teacher --runs 123 --tag r123
 wl_r123_merge | wl_r123_s0,wl_r123_s1,wl_r123_s2,wl_r123_s3,wl_r123_s4 | .venv/bin/python modeling/gru_teach.py wildlife --merge --tag r123
+hq_r1234_s0 | | .venv/bin/python modeling/gru_teach.py hospital_queue --seed 0 --no-teacher --runs 1234 --tag r1234
+hq_r1234_s1 | | .venv/bin/python modeling/gru_teach.py hospital_queue --seed 1 --no-teacher --runs 1234 --tag r1234
+hq_r1234_s2 | | .venv/bin/python modeling/gru_teach.py hospital_queue --seed 2 --no-teacher --runs 1234 --tag r1234
+hq_r1234_s3 | | .venv/bin/python modeling/gru_teach.py hospital_queue --seed 3 --no-teacher --runs 1234 --tag r1234
+hq_r1234_s4 | | .venv/bin/python modeling/gru_teach.py hospital_queue --seed 4 --no-teacher --runs 1234 --tag r1234
+hq_r1234_merge | hq_r1234_s0,hq_r1234_s1,hq_r1234_s2,hq_r1234_s3,hq_r1234_s4 | .venv/bin/python modeling/gru_teach.py hospital_queue --merge --tag r1234
+tr_s5 | | .venv/bin/python modeling/gru_teach.py traffic --seed 5 --no-teacher --tag x5
+tr_s6 | | .venv/bin/python modeling/gru_teach.py traffic --seed 6 --no-teacher --tag x5
+tr_s7 | | .venv/bin/python modeling/gru_teach.py traffic --seed 7 --no-teacher --tag x5
+tr_s8 | | .venv/bin/python modeling/gru_teach.py traffic --seed 8 --no-teacher --tag x5
+tr_s9 | | .venv/bin/python modeling/gru_teach.py traffic --seed 9 --no-teacher --tag x5
+tr_x5_merge | tr_s5,tr_s6,tr_s7,tr_s8,tr_s9 | .venv/bin/python modeling/gru_teach.py traffic --merge --tag x5

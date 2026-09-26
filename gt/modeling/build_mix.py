@@ -4,7 +4,7 @@ Weights JSON: member -> weight, where a weight is a number or a per-observable d
   '{"gru": 0.625, "fm_et": 0.375}'
   '{"gru": {"flow_a": 1, "flow_b": 1, "speed_a": 0.625, "speed_b": 0.625},
     "fm_et": {"flow_a": 0, "flow_b": 0, "speed_a": 0.375, "speed_b": 0.375}}'
-Members: fm_<kind> (M1 trees, fitted here), gb (grey-box params json), gru (modeling/gru_models/<system>.joblib),
+Members: fm_<kind>[@runs] (M1 trees, fitted here, optionally on a run subset, e.g. fm_hgb@123), gb (grey-box params json), gru (modeling/gru_models/<system>.joblib),
 gru_<tag> (modeling/gru_models/<system>_<tag>.joblib, e.g. gru_teach, gru_r1235).
 
   python modeling/build_mix.py <system> '<weights json>' [gb params json] [--runs 1235] [--root candidates/x]
@@ -57,11 +57,12 @@ def build(system, weights, gb_params=None, runs_sel=None, root=None):
         if not _pos(w):
             continue
         if name.startswith('fm_'):
-            ms = fit(spec, runs, name[3:], center, scale)
+            kind, _, sel = name[3:].partition('@')      # fm_hgb@123 = trees fitted on runs 001-003 only
+            ms = fit(spec, [r for r in runs if not sel or r['file'][2] in sel], kind, center, scale)
             for mm in ms:
                 if hasattr(mm, 'n_jobs'):
                     mm.set_params(n_jobs=1)
-            members.append({'type': 'fm', 'kind': name[3:], 'weight': w, 'models': ms})
+            members.append({'type': 'fm', 'kind': kind, 'weight': w, 'models': ms})
         elif name.startswith('gru'):
             members.append({'type': 'gru', 'weight': w, 'sds': grus[name]['sds']})
         elif name == 'gb':

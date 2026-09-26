@@ -54,6 +54,16 @@ FACTS = [
                                         'gru__123-eq': .5}, .189, 'v3 gb vs v2'),
     ('ad_auction', {'fm_ridge__123-eq': 1 / 6, 'fm_hgb__123-eq': 1 / 6, 'fm_et__123-eq': 1 / 6, 'gru__123-eq': .5},
      {'fm_ridge__123-eq': 1 / 3, 'fm_hgb__123-eq': 1 / 3, 'fm_et__123-eq': 1 / 3}, .081, 'v2 vs v1'),
+    # v6 / v7 (Fri night)
+    ('epidemic', {'gb__123-eq': .25, 'gru__1234-eq': .25, 'gru__1234-teach': .5}, {'gb__123-eq': .5, 'gru__1234-eq': .5},
+     .006, 'v6 teacher mix vs v4'),
+    ('epidemic', {'gb__123-eq': .25, 'gru__1234-eq': .25, 'gru__1234-teach': .5}, {'gru__1234-eq': .25, 'gru__1234-teach': .75},
+     .013, 'v6 vs v7 (drop gb, teacher .75)'),
+    ('traffic', {'gru__1234-eq': 1}, {'fm_et__1234-eq': .375, 'gru__1234-eq': .625}, .033, 'v7 GRU-only vs v4 mix'),
+    ('power_grid', {'fm_et__1234-eq': .125, 'fm_hgb__1234-eq': .375, 'gru__1234-eq': .5}, {'gru__1234-eq': 1}, .010,
+     'v4 mix vs v7 GRU-only'),
+    ('wildlife', {'gru__1234-eq': 1}, {'fm_hgb__1234-eq': .25, 'gru__1234-eq': .75}, .027, 'v7 GRU-only vs v4 mix'),
+    ('supply_chain', {'fm_hgb__123-eq': 1}, {'gru__1234-eq': 1}, .010, 'v1 HGB vs v7 GRU-only'),
 ]
 
 

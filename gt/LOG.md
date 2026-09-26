@@ -237,3 +237,20 @@ run 003) was approved by the user but blocked by the auto-mode classifier; not r
 - Social diagnosis: in every grey-box fit incentive params collapse to 0 (model ignores incentive) and community sizes
   are unidentified (3-run Na/Nb ~366/369 vs 5-run ~756/604) -> long-run levels over 4,000 steps are guesswork.
   Opus agent started on a social core v2 (incentive pathway, audience types, identifiable saturation).
+
+### v7 public results (Fri ~22:12; last slot for epidemic/traffic/power/wildlife/supply)
+| System | before | v7 | delta | lesson |
+|---|---|---|---|---|
+| traffic | 0.7586 (0.375 ET + 0.625 GRU5) | **0.7915** | +0.033 | trees hurt traffic -> GRU only |
+| wildlife | 0.7314 (0.25 HGB + 0.75 GRU5) | **0.7586** | +0.027 | trees hurt wildlife -> GRU only |
+| power_grid | 0.7529 (ET+HGB+GRU5) | 0.7428 | -0.010 | trees help power |
+| supply_chain | 0.6972 (HGB 3-run) | 0.6876 | -0.010 | GRU5 alone close to HGB -> try the 50/50 ensemble |
+| epidemic | 0.7438 (v6) | 0.7304 | -0.013 | the grey-box must stay in the mix; LORO predicted this (-0.012), horizon did not |
+Live mean 0.7253; best-of mean 0.7286 (epidemic v6, power v4, supply v1).
+Judge backtest with v6/v7 added: old LORO judge 18/25, horizon200 eval-like 20/30, horizon200 all-steps 17/30.
+Both judges are ~70% on ordering -> public uploads are the real judge; local judges only screen candidates.
+Tree effect is system-specific (traffic, wildlife: trees hurt; power: help; hospital: v3 ET .25 best so far).
+
+### v8 (Fri 22:17; ad slot 2, reservoir slot 1) — uploads/v8_ad-late100_reservoir-qualityGRU.zip
+ad_auction grey-box refit with first 100 steps weighted 0.1 (continues v6's +0.016 direction; agreement w/ live 0.98);
+reservoir = v1.1 hybrid with quality 0.5 hybrid-tree + 0.5 GRU5 (level/inflow/outflow unchanged).
