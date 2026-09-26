@@ -1,0 +1,52 @@
+{
+ "_about": "One node per public experiment. local = horizon200 all-steps/eval-like (analog of live vs candidate). Fill public when the score arrives; then build the matching follow-up.",
+ "epidemic": [
+  {"id": "v6", "question": "physics-teacher GRU in the mix", "spec": {"gb": 0.25, "gru": 0.25, "gru_teach": 0.5},
+   "zip": "uploads/v6_epidemic-teach_ad-late.zip", "baseline": 0.7378, "public": 0.7438, "verdict": "better (+0.006)"},
+  {"id": "v7", "question": "more teacher weight, drop gb", "spec": {"gru": 0.25, "gru_teach": 0.75},
+   "zip": "uploads/v7_epi-teach75_traffic-power-wildlife-supply-GRUonly.zip", "baseline": 0.7438,
+   "local": "horizon200 0.790 vs v6-analog 0.765; LORO 0.716 vs 0.728", "public": null,
+   "if_better": "teacher from an improved grey-box (Sat mechanism runs) + more teacher episodes",
+   "if_worse": "keep v6; splice test: v7 on daily_cases, v6 on hospital_load"}
+ ],
+ "ad_auction": [
+  {"id": "v6", "question": "grey-box refit with first 50 steps down-weighted", "spec": {"gb": 1.0, "params": "ad_auction_params_1234-late.json"},
+   "baseline": 0.8471, "public": 0.8635, "verdict": "better (+0.016)",
+   "if_better": "stronger startup down-weight / late fit on 3 runs; teacher GRU mix 0.8 gb + 0.2 teach"}
+ ],
+ "traffic": [
+  {"id": "v7", "question": "do trees help? GRU5 only vs 0.375 ET + 0.625 GRU5", "spec": {"gru": 1.0},
+   "baseline": 0.7586, "local": "0.657/0.893 vs 0.643/0.888", "public": null,
+   "if_better": "splice: GRU on flows, live mix on speeds -> exact per-observable answer",
+   "if_worse": "splice: live mix on flows, GRU on speeds"}
+ ],
+ "power_grid": [
+  {"id": "v7", "question": "do trees help? GRU5 only vs 0.125 ET + 0.375 HGB + 0.5 GRU5", "spec": {"gru": 1.0},
+   "baseline": 0.7529, "local": "0.709/0.744 vs 0.694/0.709", "public": null,
+   "if_better": "splice per observable (load / frequency / renewable_share)", "if_worse": "splice the other way"}
+ ],
+ "wildlife": [
+  {"id": "v7", "question": "do trees help? GRU5 only vs 0.25 HGB + 0.75 GRU5", "spec": {"gru": 1.0},
+   "baseline": 0.7314, "local": "0.806/0.890 vs 0.816/0.876", "public": null,
+   "if_better": "GRU5 trained without run 004 (gru_r123, queued)", "if_worse": "0.25 HGB + 0.75 gru_r123"}
+ ],
+ "supply_chain": [
+  {"id": "v7", "question": "GRU5 (4 runs) alone vs HGB (3 runs); public v2 mix hinted GRU hurts", "spec": {"gru": 1.0},
+   "baseline": 0.6972, "local": "0.743/0.797 vs 0.644/0.712 (this judge got the v2 fact wrong)", "public": null,
+   "if_better": "grey-box core from the agent as teacher", "if_worse": "grey-box core (agent) alone / mixed with HGB"}
+ ],
+ "market": [
+  {"id": "sat-1", "question": "GRU5 without run 004 (runs 1,2,3,5)", "spec": {"gru_r1235": 1.0},
+   "baseline": 0.6457, "local": "0.703-0.724 vs 0.629-0.684 (two seed sets)", "public": null,
+   "if_better": "grey-box (agent) as teacher for gru_r1235", "if_worse": "grey-box mix 0.25 gb + 0.75 GRU5"}
+ ],
+ "social_contagion": [
+  {"id": "sat-1", "question": "teacher-heavy mix", "spec": {"gb": 0.125, "gru_teach": 0.875},
+   "baseline": 0.5541, "local": "horizon200 0.507 vs 0.464 (seeds 2,3 agree); LORO 0.457 vs 0.504 (disagrees)",
+   "public": null, "if_better": "improved social core as teacher", "if_worse": "0.75 gb + 0.25 gru_teach (conservative swap)"}
+ ],
+ "hospital_queue": [
+  {"id": "sat-1", "question": "splice: GRU on wait_time+queue, ET+GRU on discharges (noisy)", "baseline": 0.6879, "public": null}
+ ],
+ "reservoir": [{"id": "todo", "question": "add hybrid to test bench first", "baseline": 0.7907}]
+}

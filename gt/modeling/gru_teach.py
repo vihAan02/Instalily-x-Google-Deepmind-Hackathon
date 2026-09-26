@@ -1,9 +1,10 @@
-"""Synthetic-data branch for production: a GRU pretrained on grey-box rollouts of synthetic eval-like schedules
-(the physics model as teacher), then fine-tuned on every real run. Same file format as gru.build, so
-build_mix.py can load it as member 'gru_teach'.
+"""Production GRU seeds (batched trainer), optionally pretrained on grey-box rollouts of synthetic eval-like
+schedules (the physics model as teacher), then fine-tuned on the real runs. Same file format as gru.build, so
+build_mix.py loads <system>_<tag>.joblib as member 'gru_<tag>'.
 
-  python modeling/gru_teach.py <system> --seed 0 [--params modeling/greybox/<system>_params.json]
-  python modeling/gru_teach.py <system> --merge      # seed files -> modeling/gru_models/<system>_teach.joblib
+  python modeling/gru_teach.py <system> --seed 0 [--params <gb params json>]          # tag 'teach'
+  python modeling/gru_teach.py <system> --seed 0 --no-teacher --runs 1235 --tag r1235   # plain GRU on a run subset
+  python modeling/gru_teach.py <system> --merge [--tag teach]
 """
 import argparse, importlib, json, sys, time
 from pathlib import Path
@@ -27,37 +28,42 @@ class Teacher:
         self.params = json.loads(Path(params_path).read_text())
 
 
-def train_seed(system, seed, params_path, n_eps=24, T=800, epochs=1500):
-    spec = load_specs()[system]; runs = load_runs(system); controls = list(spec['bounds'])
+def train_seed(system, seed, params_path, n_eps=24, T=800, epochs=1500, runs_sel=None, tag='teach', use_teacher=True):
+    spec = load_specs()[system]; controls = list(spec['bounds'])
+    runs = [r for r in load_runs(system) if runs_sel is None or r['file'][2] in runs_sel]
     center, scale = norm_stats(spec, runs)
-    teacher = teacher_data(system, spec, Teacher(system, params_path), n_eps=n_eps, T=T, seed=seed)
+    teacher = teacher_data(system, spec, Teacher(system, params_path), n_eps=n_eps, T=T, seed=seed) \
+        if use_teacher else None
     real = []
     for r in runs:
         y0, _, Y = arrays(spec, r)
         real.append((y0, fmcore.normalize_actions(r['actions'], controls, spec['bounds']), Y, np.ones(len(Y))))
     t0 = time.time()
-    net = gru_train(spec, teacher, center, scale, seed=seed, epochs=epochs // 2)
+    net = gru_train(spec, teacher, center, scale, seed=seed, epochs=epochs // 2) if teacher else None
     net = gru_train(spec, real, center, scale, seed=seed, net=net, epochs=epochs)
-    joblib.dump({'sds': [export(net)], 'center': center, 'scale': scale, 'teacher': str(params_path),
-                 'trained_on': [r['file'] for r in runs]}, OUT / f'{system}_teach_s{seed}.joblib')
-    print(f'{system} teach seed {seed} done ({time.time() - t0:.0f}s)', flush=True)
+    joblib.dump({'sds': [export(net)], 'center': center, 'scale': scale,
+                 'teacher': str(params_path) if use_teacher else None,
+                 'trained_on': [r['file'] for r in runs]}, OUT / f'{system}_{tag}_s{seed}.joblib')
+    print(f'{system} {tag} seed {seed} done ({time.time() - t0:.0f}s)', flush=True)
 
 
-def merge(system):
-    parts = sorted(OUT.glob(f'{system}_teach_s*.joblib'))
+def merge(system, tag='teach'):
+    parts = sorted(OUT.glob(f'{system}_{tag}_s*.joblib'))
     gs = [joblib.load(p) for p in parts]
     assert len({tuple(g['trained_on']) for g in gs}) == 1 and len({g['teacher'] for g in gs}) == 1
     out = {**gs[0], 'sds': [sd for g in gs for sd in g['sds']]}
-    joblib.dump(out, OUT / f'{system}_teach.joblib')
-    print(f'{system}_teach.joblib: {len(out["sds"])} seeds, teacher {out["teacher"]}, runs {out["trained_on"]}')
+    joblib.dump(out, OUT / f'{system}_{tag}.joblib')
+    print(f'{system}_{tag}.joblib: {len(out["sds"])} seeds, teacher {out["teacher"]}, runs {out["trained_on"]}')
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('system')
     p.add_argument('--seed', type=int); p.add_argument('--merge', action='store_true')
-    p.add_argument('--params', default=None)
+    p.add_argument('--params', default=None); p.add_argument('--runs', default=None)
+    p.add_argument('--tag', default='teach'); p.add_argument('--no-teacher', action='store_true')
     a = p.parse_args()
     if a.merge:
-        merge(a.system)
+        merge(a.system, a.tag)
     else:
-        train_seed(a.system, a.seed, a.params or ROOT / 'modeling' / 'greybox' / f'{a.system}_params.json')
+        train_seed(a.system, a.seed, a.params or ROOT / 'modeling' / 'greybox' / f'{a.system}_params.json',
+                   runs_sel=a.runs, tag=a.tag, use_teacher=not a.no_teacher)

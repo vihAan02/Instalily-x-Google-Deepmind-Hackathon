@@ -225,3 +225,9 @@ Both moved in the direction the horizon judge predicted (+0.023 / +0.05), with s
 **Still live and WORSE: hospital 0.6806, market 0.6149, social 0.5461 = v5.** v5.1 revert (uploads/v5.1_*.zip) is not
 uploaded yet; 1 slot left today for each of the three -> upload before the 23:30 sweep.
 Slots left today: ad 2, epidemic 1, hospital/market/social 1, power/supply/traffic/wildlife 2, reservoir 3.
+
+### v7 (built Fri 22:10) — uploads/v7_epi-teach75_traffic-power-wildlife-supply-GRUonly.zip (candidates/v7/)
+Public slots are experiments (final rank = Final tab only). One question per system; see experiments/tree.json.
+epidemic 0.25 GRU5 + 0.75 teacher-GRU5 (slot 3); traffic, power_grid, wildlife, supply_chain = GRU5 only (slot 2)
+("do trees help?"). Social/market/hospital slot 3 = v5.1 revert (user). Sim-step continuation probe (1 step, traffic
+run 003) was approved by the user but blocked by the auto-mode classifier; not run.

@@ -10,6 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SUB = ROOT / 'submission'   # overridden by --root
 sys.path.insert(0, str(ROOT / 'tools'))
 from specs import SYSTEMS  # noqa: E402
 
@@ -29,7 +30,7 @@ def package(systems, output):
     expanded = 0
     with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as zf:
         for system in systems:
-            folder = ROOT / 'submission' / system
+            folder = SUB / system
             if not (folder / 'predict.py').exists():
                 raise SystemExit(f'{system}: missing predict.py')
             for path in sorted(folder.rglob('*')):
@@ -40,7 +41,7 @@ def package(systems, output):
                 if any(k in data for k in keys):
                     raise SystemExit(f'refusing: credential found in {path}')
                 expanded += len(data)
-                zf.writestr(str(path.relative_to(ROOT / 'submission')), data)
+                zf.writestr(str(path.relative_to(SUB)), data)
     size = output.stat().st_size
     if size > MAX_ZIP or expanded > MAX_EXPANDED:
         raise SystemExit(f'too large: zip {size} B, expanded {expanded} B')
@@ -55,6 +56,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('systems', nargs='*')
     parser.add_argument('-o', '--output', type=Path, default=ROOT / 'uploads' / 'submission.zip')
+    parser.add_argument('--root', default=None, help='folder holding <system>/ subfolders (default submission/)')
     args = parser.parse_args()
-    systems = args.systems or [s for s in SYSTEMS if (ROOT / 'submission' / s).is_dir()]
+    if args.root:
+        SUB = Path(args.root).resolve()
+    systems = args.systems or [s for s in SYSTEMS if (SUB / s).is_dir()]
     package(systems, args.output)

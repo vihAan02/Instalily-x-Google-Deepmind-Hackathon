@@ -1,0 +1,13 @@
+# name | deps | command   (see experiments/jobq.py)
+mk_r1235_s0 | | .venv/bin/python modeling/gru_teach.py market --seed 0 --no-teacher --runs 1235 --tag r1235
+mk_r1235_s1 | | .venv/bin/python modeling/gru_teach.py market --seed 1 --no-teacher --runs 1235 --tag r1235
+mk_r1235_s2 | | .venv/bin/python modeling/gru_teach.py market --seed 2 --no-teacher --runs 1235 --tag r1235
+mk_r1235_s3 | | .venv/bin/python modeling/gru_teach.py market --seed 3 --no-teacher --runs 1235 --tag r1235
+mk_r1235_s4 | | .venv/bin/python modeling/gru_teach.py market --seed 4 --no-teacher --runs 1235 --tag r1235
+mk_r1235_merge | mk_r1235_s0,mk_r1235_s1,mk_r1235_s2,mk_r1235_s3,mk_r1235_s4 | .venv/bin/python modeling/gru_teach.py market --merge --tag r1235
+wl_r123_s0 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 0 --no-teacher --runs 123 --tag r123
+wl_r123_s1 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 1 --no-teacher --runs 123 --tag r123
+wl_r123_s2 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 2 --no-teacher --runs 123 --tag r123
+wl_r123_s3 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 3 --no-teacher --runs 123 --tag r123
+wl_r123_s4 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 4 --no-teacher --runs 123 --tag r123
+wl_r123_merge | wl_r123_s0,wl_r123_s1,wl_r123_s2,wl_r123_s3,wl_r123_s4 | .venv/bin/python modeling/gru_teach.py wildlife --merge --tag r123

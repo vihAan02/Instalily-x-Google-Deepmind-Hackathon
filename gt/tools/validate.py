@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SUB = ROOT / 'submission'   # overridden by --root
 sys.path.insert(0, str(ROOT / 'tools'))
 from specs import SYSTEMS, load_specs, make_context  # noqa: E402
 
@@ -119,7 +120,7 @@ def default_initials(system, spec):
 
 
 def validate(system, n, t, seed, python):
-    folder = ROOT / 'submission' / system
+    folder = SUB / system
     spec = load_specs()[system]
     report = {'system': system, 'ok': False}
     if not (folder / 'predict.py').exists():
@@ -156,8 +157,11 @@ if __name__ == '__main__':
     parser.add_argument('-t', type=int, default=4000)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--python', default=str(ROOT / '.venv' / 'bin' / 'python'))
+    parser.add_argument('--root', default=None, help='folder holding <system>/ subfolders (default submission/)')
     args = parser.parse_args()
-    systems = args.systems or [s for s in SYSTEMS if (ROOT / 'submission' / s).is_dir()]
+    if args.root:
+        SUB = Path(args.root).resolve()
+    systems = args.systems or [s for s in SYSTEMS if (SUB / s).is_dir()]
     all_ok = True
     for system in systems:
         r = validate(system, args.n, args.t, args.seed, args.python)

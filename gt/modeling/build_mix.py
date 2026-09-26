@@ -1,6 +1,15 @@
-"""Build submission/<system>/ as a weighted mixture. Weights: JSON like '{"gb":0.75,"fm_et":0.25}'.
-  python modeling/build_mix.py <system> '<weights json>' [grey-box params json, default <system>_params.json]"""
-import json, shutil, sys, warnings
+"""Build <root>/<system>/ as a weighted mixture.
+
+Weights JSON: member -> weight, where a weight is a number or a per-observable dict (splicing), e.g.
+  '{"gru": 0.625, "fm_et": 0.375}'
+  '{"gru": {"flow_a": 1, "flow_b": 1, "speed_a": 0.625, "speed_b": 0.625},
+    "fm_et": {"flow_a": 0, "flow_b": 0, "speed_a": 0.375, "speed_b": 0.375}}'
+Members: fm_<kind> (M1 trees, fitted here), gb (grey-box params json), gru (modeling/gru_models/<system>.joblib),
+gru_<tag> (modeling/gru_models/<system>_<tag>.joblib, e.g. gru_teach, gru_r1235).
+
+  python modeling/build_mix.py <system> '<weights json>' [gb params json] [--runs 1235] [--root candidates/x]
+"""
+import argparse, json, shutil, sys, warnings
 from pathlib import Path
 import joblib
 import numpy as np
@@ -14,16 +23,29 @@ import fmcore  # noqa
 from fm import fit  # noqa
 
 
-def build(system, weights, gb_params=None):
+def _w(w, obs):
+    """Scalar weight, or a per-observable list for splices."""
+    if isinstance(w, dict):
+        return [float(w.get(o, 0.0)) for o in obs]
+    return float(w)
+
+
+def _pos(w):
+    return max(w) > 0 if isinstance(w, list) else w > 0
+
+
+def build(system, weights, gb_params=None, runs_sel=None, root=None):
     spec = load_specs()[system]; obs, controls = list(spec['observables']), list(spec['bounds'])
-    runs = load_runs(system)
+    runs = [r for r in load_runs(system) if runs_sel is None or r['file'][2] in runs_sel]
     allv = np.array([[o[k] for k in obs] for r in runs for o in r['observations']])
     center, scale = allv.mean(0), np.maximum(allv.std(0), 1e-9)
+    W = {name: _w(w, obs) for name, w in weights.items()}
     grus = {}
-    for name, fname in (('gru', system), ('gru_teach', f'{system}_teach')):
-        if weights.get(name, 0) > 0:
+    for name, w in W.items():
+        if name.startswith('gru') and _pos(w):
+            fname = system if name == 'gru' else f'{system}_{name[4:]}'
             g = joblib.load(ROOT / 'modeling' / 'gru_models' / f'{fname}.joblib')
-            assert g['trained_on'] == [r['file'] for r in runs], ('GRU not trained on current runs', g['trained_on'])
+            assert g['trained_on'] == [r['file'] for r in runs], (name, 'GRU runs differ', g['trained_on'])
             if grus:   # every GRU member must share the payload normalization
                 assert np.allclose(g['center'], center) and np.allclose(g['scale'], scale), name
             center, scale = np.asarray(g['center']), np.asarray(g['scale'])   # GRU trained in this normalization
@@ -31,8 +53,8 @@ def build(system, weights, gb_params=None):
     lo, hi = allv.min(0), allv.max(0); pad = 0.1 * (hi - lo)
     lo = np.where(lo >= 0, np.maximum(lo - pad, 0.0), lo - pad); hi = hi + pad
     members = []
-    for name, w in weights.items():
-        if w <= 0:
+    for name, w in W.items():
+        if not _pos(w):
             continue
         if name.startswith('fm_'):
             ms = fit(spec, runs, name[3:], center, scale)
@@ -40,17 +62,19 @@ def build(system, weights, gb_params=None):
                 if hasattr(mm, 'n_jobs'):
                     mm.set_params(n_jobs=1)
             members.append({'type': 'fm', 'kind': name[3:], 'weight': w, 'models': ms})
-        elif name in ('gru', 'gru_teach'):
+        elif name.startswith('gru'):
             members.append({'type': 'gru', 'weight': w, 'sds': grus[name]['sds']})
         elif name == 'gb':
             P = json.loads(Path(gb_params or ROOT / 'modeling' / 'greybox' / f'{system}_params.json').read_text())
             members.append({'type': 'gb', 'weight': w, 'params': P})
+        else:
+            raise ValueError(name)
     payload = {'family': system, 'observables': obs, 'controls': controls, 'bounds': spec['bounds'],
                'u_ref': fmcore.normalize_actions([spec['recovery']], controls, spec['bounds'])[0].tolist(),
                'center': center.tolist(), 'scale': scale.tolist(), 'lo': lo.tolist(), 'hi': hi.tolist(),
                'members': members, 'gb_core': f'{system}_core', 'weights': weights,
                'trained_on': [r['file'] for r in runs]}
-    out = ROOT / 'submission' / system
+    out = Path(root or ROOT / 'submission').resolve() / system
     out.mkdir(parents=True, exist_ok=True)
     for f in out.glob('*'):
         if f.is_file():
@@ -59,12 +83,17 @@ def build(system, weights, gb_params=None):
     shutil.copy(ROOT / 'modeling' / 'fmcore.py', out / 'fmcore.py')
     if grus:
         shutil.copy(ROOT / 'modeling' / 'grucore.py', out / 'grucore.py')
-    if weights.get('gb', 0) > 0:
+    if 'gb' in W and _pos(W['gb']):
         shutil.copy(ROOT / 'modeling' / 'greybox' / 'xp.py', out / 'xp.py')
         shutil.copy(ROOT / 'modeling' / 'greybox' / f'{system}_core.py', out / f'{system}_core.py')
     shutil.copy(ROOT / 'modeling' / 'templates' / 'predict_mix.py', out / 'predict.py')
-    print(f'built {system}: {weights}  {(out / "model.joblib").stat().st_size / 1024:.0f} KiB')
+    print(f'built {out.relative_to(ROOT)}: {weights} runs={[r["file"][:3] for r in runs]} '
+          f'{(out / "model.joblib").stat().st_size / 1024:.0f} KiB')
 
 
 if __name__ == '__main__':
-    build(sys.argv[1], json.loads(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)
+    p = argparse.ArgumentParser()
+    p.add_argument('system'); p.add_argument('weights'); p.add_argument('gb_params', nargs='?', default=None)
+    p.add_argument('--runs', default=None); p.add_argument('--root', default=None)
+    a = p.parse_args()
+    build(a.system, json.loads(a.weights), a.gb_params, a.runs, a.root)
