@@ -231,3 +231,9 @@ Public slots are experiments (final rank = Final tab only). One question per sys
 epidemic 0.25 GRU5 + 0.75 teacher-GRU5 (slot 3); traffic, power_grid, wildlife, supply_chain = GRU5 only (slot 2)
 ("do trees help?"). Social/market/hospital slot 3 = v5.1 revert (user). Sim-step continuation probe (1 step, traffic
 run 003) was approved by the user but blocked by the auto-mode classifier; not run.
+- Fri ~22:10 — v5.1 revert scored as expected: hospital 0.6879, market 0.6457, social 0.5541 (0 slots left).
+  traffic/power/wildlife/supply went 2 -> 1 slot left with unchanged scores and epidemic still has 1 slot:
+  looks like v7r (the revert zip = live versions) was uploaded instead of v7. v7 still fits the remaining slots.
+- Social diagnosis: in every grey-box fit incentive params collapse to 0 (model ignores incentive) and community sizes
+  are unidentified (3-run Na/Nb ~366/369 vs 5-run ~756/604) -> long-run levels over 4,000 steps are guesswork.
+  Opus agent started on a social core v2 (incentive pathway, audience types, identifiable saturation).
