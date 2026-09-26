@@ -326,3 +326,13 @@ LORO eval-like corr +0.61; horizon200 all corr +0.54 (sign 57%); horizon200 eval
 | **mean** | | **0.757** | **0.752** | **0.732** |
 Caveat: the physics-model deltas (+0.05..+0.15) are far outside the calibration range (most facts are +-0.05), and
 each prediction has +-0.04..0.06 residual; treat supply/social/market as the big uncertain bets.
+
+### Synthetic-data (teacher) experiments, Sat ~10:30 (experiments/teach_report.py)
+Recipe variants on epidemic (v6 mix with each teacher-GRU; LORO all / horizon200 all, vs baseline teacher 24x800):
+teachL (2,000-step episodes) +0.008 / +0.021; teachE (3 grey-box fits as teachers) +0.005 / +0.033;
+teachN (64 episodes) -0.004 / +0.010; teachJ (synthetic data kept in fine-tuning, weight 0.25) -0.020 / -0.054 -> drop.
+Teachers from the new physics models (LORO all, vs the v12 candidate):
+market 0.75 gb + 0.25 teacher-GRU +0.002 (horizon +0.019); social 0.75 v2 + 0.25 teacher-GRU -0.003 (eval-like
++0.021, horizon +0.066); supply: every teacher-GRU mix is worse (-0.030 LORO, -0.022 horizon) -> physics alone.
+Production queued: epidemic teachLE (2,000-step episodes, teachers = v2 params + 2 more 3-run fits), market teacher
+GRU5 (market_params), social teacher GRU5 from the 3 v2 fits.

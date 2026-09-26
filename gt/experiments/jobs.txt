@@ -23,3 +23,80 @@ tr_s7 | | .venv/bin/python modeling/gru_teach.py traffic --seed 7 --no-teacher -
 tr_s8 | | .venv/bin/python modeling/gru_teach.py traffic --seed 8 --no-teacher --tag x5
 tr_s9 | | .venv/bin/python modeling/gru_teach.py traffic --seed 9 --no-teacher --tag x5
 tr_x5_merge | tr_s5,tr_s6,tr_s7,tr_s8,tr_s9 | .venv/bin/python modeling/gru_teach.py traffic --merge --tag x5
+sc_r1234_s0 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 0 --no-teacher --runs 1234 --tag r1234
+sc_r1234_s1 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 1 --no-teacher --runs 1234 --tag r1234
+sc_r1234_s2 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 2 --no-teacher --runs 1234 --tag r1234
+sc_r1234_s3 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 3 --no-teacher --runs 1234 --tag r1234
+sc_r1234_s4 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 4 --no-teacher --runs 1234 --tag r1234
+sc_r1234_merge | sc_r1234_s0,sc_r1234_s1,sc_r1234_s2,sc_r1234_s3,sc_r1234_s4 | .venv/bin/python modeling/gru_teach.py social_contagion --merge --tag r1234
+ens_sc_s1 | | .venv/bin/python modeling/greybox/fit_seeds.py supply_chain --seed 1 --runs 1234
+ens_mk_s1 | | .venv/bin/python modeling/greybox/fit_seeds.py market --seed 1 --runs 12345
+ens_sc_s2 | | .venv/bin/python modeling/greybox/fit_seeds.py supply_chain --seed 2 --runs 1234
+ens_mk_s2 | | .venv/bin/python modeling/greybox/fit_seeds.py market --seed 2 --runs 12345
+ens_sc_s3 | | .venv/bin/python modeling/greybox/fit_seeds.py supply_chain --seed 3 --runs 1234
+ens_mk_s3 | | .venv/bin/python modeling/greybox/fit_seeds.py market --seed 3 --runs 12345
+ens_sc_s4 | | .venv/bin/python modeling/greybox/fit_seeds.py supply_chain --seed 4 --runs 1234
+ens_mk_s4 | | .venv/bin/python modeling/greybox/fit_seeds.py market --seed 4 --runs 12345
+soc_loro_teach_0 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teach --fold 0 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teach_1 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teach --fold 1 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teach_2 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teach --fold 2 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teach_3 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teach --fold 3 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teach_4 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teach --fold 4 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_h200_teach | | .venv/bin/python experiments/branches.py social_contagion --members gru --recipes 12345-teach --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/h200_params.json --suffix _v2t
+soc_loro_teachJ_0 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teachJ --fold 0 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teachJ_1 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teachJ --fold 1 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teachJ_2 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teachJ --fold 2 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teachJ_3 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teachJ --fold 3 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_loro_teachJ_4 | | .venv/bin/python experiments/branches.py social_contagion --judge loro --members gru --recipes 12345-teachJ --fold 4 --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/loro_params_{stem3}.json --suffix _v2t
+soc_h200_teachJ | | .venv/bin/python experiments/branches.py social_contagion --members gru --recipes 12345-teachJ --core social_contagion_core_v2 --teacher-params experiments/preds/soc_gb/v2pri/h200_params.json --suffix _v2t
+mk_loro_teach_0 | | .venv/bin/python experiments/branches.py market --judge loro --members gru,gb --recipes 12345-teach,12345-eq --fold 0 --teacher-params data/market/oof/gbmk_v12e4_{stem}_params.json --suffix _gbt
+mk_loro_teach_1 | | .venv/bin/python experiments/branches.py market --judge loro --members gru,gb --recipes 12345-teach,12345-eq --fold 1 --teacher-params data/market/oof/gbmk_v12e4_{stem}_params.json --suffix _gbt
+mk_loro_teach_2 | | .venv/bin/python experiments/branches.py market --judge loro --members gru,gb --recipes 12345-teach,12345-eq --fold 2 --teacher-params data/market/oof/gbmk_v12e4_{stem}_params.json --suffix _gbt
+mk_loro_teach_3 | | .venv/bin/python experiments/branches.py market --judge loro --members gru,gb --recipes 12345-teach,12345-eq --fold 3 --teacher-params data/market/oof/gbmk_v12e4_{stem}_params.json --suffix _gbt
+mk_loro_teach_4 | | .venv/bin/python experiments/branches.py market --judge loro --members gru,gb --recipes 12345-teach,12345-eq --fold 4 --teacher-params data/market/oof/gbmk_v12e4_{stem}_params.json --suffix _gbt
+mk_h200_teach | | .venv/bin/python experiments/branches.py market --members gru --recipes 1234-teach --suffix _gbt
+sc_loro_teach_0 | | .venv/bin/python experiments/branches.py supply_chain --judge loro --members gru --recipes 1234-teach,1234-eq --fold 0 --suffix _gbt
+sc_loro_teach_1 | | .venv/bin/python experiments/branches.py supply_chain --judge loro --members gru --recipes 1234-teach,1234-eq --fold 1 --suffix _gbt
+sc_loro_teach_2 | | .venv/bin/python experiments/branches.py supply_chain --judge loro --members gru --recipes 1234-teach,1234-eq --fold 2 --suffix _gbt
+sc_loro_teach_3 | | .venv/bin/python experiments/branches.py supply_chain --judge loro --members gru --recipes 1234-teach,1234-eq --fold 3 --suffix _gbt
+sc_h200_teach | | .venv/bin/python experiments/branches.py supply_chain --members gru --recipes 1234-teach --suffix _gbt
+epi_loro_teachL_0 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachL --fold 0
+epi_loro_teachL_1 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachL --fold 1
+epi_loro_teachL_2 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachL --fold 2
+epi_loro_teachL_3 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachL --fold 3
+epi_h200_teachL | | .venv/bin/python experiments/branches.py epidemic --members gru --recipes 1234-teachL
+epi_loro_teachJ_0 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachJ --fold 0
+epi_loro_teachJ_1 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachJ --fold 1
+epi_loro_teachJ_2 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachJ --fold 2
+epi_loro_teachJ_3 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachJ --fold 3
+epi_h200_teachJ | | .venv/bin/python experiments/branches.py epidemic --members gru --recipes 1234-teachJ
+epi_loro_teachE_0 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachE --fold 0
+epi_loro_teachE_1 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachE --fold 1
+epi_loro_teachE_2 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachE --fold 2
+epi_loro_teachE_3 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachE --fold 3
+epi_h200_teachE | | .venv/bin/python experiments/branches.py epidemic --members gru --recipes 1234-teachE
+epi_loro_teachN_0 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachN --fold 0
+epi_loro_teachN_1 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachN --fold 1
+epi_loro_teachN_2 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachN --fold 2
+epi_loro_teachN_3 | | .venv/bin/python experiments/branches.py epidemic --judge loro --members gru --recipes 1234-teachN --fold 3
+epi_h200_teachN | | .venv/bin/python experiments/branches.py epidemic --members gru --recipes 1234-teachN
+epi_fit_s1 | | .venv/bin/python modeling/greybox/fit_seeds.py epidemic --seed 1 --runs 123 --proxy
+epi_fit_s2 | | .venv/bin/python modeling/greybox/fit_seeds.py epidemic --seed 2 --runs 123 --proxy
+epi_teachLE_s0 | epi_fit_s1,epi_fit_s2 | .venv/bin/python modeling/gru_teach.py epidemic --seed 0 --T 2000 --tag teachLE --params modeling/greybox/epidemic_params.json,modeling/greybox/ens/epidemic_core_123-eq_s1.json,modeling/greybox/ens/epidemic_core_123-eq_s2.json
+epi_teachLE_s1 | epi_fit_s1,epi_fit_s2 | .venv/bin/python modeling/gru_teach.py epidemic --seed 1 --T 2000 --tag teachLE --params modeling/greybox/epidemic_params.json,modeling/greybox/ens/epidemic_core_123-eq_s1.json,modeling/greybox/ens/epidemic_core_123-eq_s2.json
+epi_teachLE_s2 | epi_fit_s1,epi_fit_s2 | .venv/bin/python modeling/gru_teach.py epidemic --seed 2 --T 2000 --tag teachLE --params modeling/greybox/epidemic_params.json,modeling/greybox/ens/epidemic_core_123-eq_s1.json,modeling/greybox/ens/epidemic_core_123-eq_s2.json
+epi_teachLE_s3 | epi_fit_s1,epi_fit_s2 | .venv/bin/python modeling/gru_teach.py epidemic --seed 3 --T 2000 --tag teachLE --params modeling/greybox/epidemic_params.json,modeling/greybox/ens/epidemic_core_123-eq_s1.json,modeling/greybox/ens/epidemic_core_123-eq_s2.json
+epi_teachLE_s4 | epi_fit_s1,epi_fit_s2 | .venv/bin/python modeling/gru_teach.py epidemic --seed 4 --T 2000 --tag teachLE --params modeling/greybox/epidemic_params.json,modeling/greybox/ens/epidemic_core_123-eq_s1.json,modeling/greybox/ens/epidemic_core_123-eq_s2.json
+epi_teachLE_merge | epi_teachLE_s0,epi_teachLE_s1,epi_teachLE_s2,epi_teachLE_s3,epi_teachLE_s4 | .venv/bin/python modeling/gru_teach.py epidemic --merge --tag teachLE
+mk_teach_s0 | | .venv/bin/python modeling/gru_teach.py market --seed 0 --tag teach --params modeling/greybox/market_params.json
+mk_teach_s1 | | .venv/bin/python modeling/gru_teach.py market --seed 1 --tag teach --params modeling/greybox/market_params.json
+mk_teach_s2 | | .venv/bin/python modeling/gru_teach.py market --seed 2 --tag teach --params modeling/greybox/market_params.json
+mk_teach_s3 | | .venv/bin/python modeling/gru_teach.py market --seed 3 --tag teach --params modeling/greybox/market_params.json
+mk_teach_s4 | | .venv/bin/python modeling/gru_teach.py market --seed 4 --tag teach --params modeling/greybox/market_params.json
+mk_teach_merge | mk_teach_s0,mk_teach_s1,mk_teach_s2,mk_teach_s3,mk_teach_s4 | .venv/bin/python modeling/gru_teach.py market --merge --tag teach
+soc_teachv2_s0 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 0 --tag teachv2 --core social_contagion_core_v2 --params experiments/preds/soc_gb/v2final_s0/fit_params.json,experiments/preds/soc_gb/v2final_s1/fit_params.json,experiments/preds/soc_gb/v2final_s2/fit_params.json
+soc_teachv2_s1 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 1 --tag teachv2 --core social_contagion_core_v2 --params experiments/preds/soc_gb/v2final_s0/fit_params.json,experiments/preds/soc_gb/v2final_s1/fit_params.json,experiments/preds/soc_gb/v2final_s2/fit_params.json
+soc_teachv2_s2 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 2 --tag teachv2 --core social_contagion_core_v2 --params experiments/preds/soc_gb/v2final_s0/fit_params.json,experiments/preds/soc_gb/v2final_s1/fit_params.json,experiments/preds/soc_gb/v2final_s2/fit_params.json
+soc_teachv2_s3 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 3 --tag teachv2 --core social_contagion_core_v2 --params experiments/preds/soc_gb/v2final_s0/fit_params.json,experiments/preds/soc_gb/v2final_s1/fit_params.json,experiments/preds/soc_gb/v2final_s2/fit_params.json
+soc_teachv2_s4 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 4 --tag teachv2 --core social_contagion_core_v2 --params experiments/preds/soc_gb/v2final_s0/fit_params.json,experiments/preds/soc_gb/v2final_s1/fit_params.json,experiments/preds/soc_gb/v2final_s2/fit_params.json
+soc_teachv2_merge | soc_teachv2_s0,soc_teachv2_s1,soc_teachv2_s2,soc_teachv2_s3,soc_teachv2_s4 | .venv/bin/python modeling/gru_teach.py social_contagion --merge --tag teachv2

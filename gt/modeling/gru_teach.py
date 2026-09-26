@@ -23,17 +23,27 @@ OUT = ROOT / 'modeling' / 'gru_models'
 
 
 class Teacher:
-    def __init__(self, system, params_path):
-        self.core = importlib.import_module(f'{system}_core')
-        self.params = json.loads(Path(params_path).read_text())
+    def __init__(self, system, params, core=None):
+        self.core = importlib.import_module(core or f'{system}_core')
+        self.params = params
 
 
-def train_seed(system, seed, params_path, n_eps=24, T=800, epochs=1500, runs_sel=None, tag='teach', use_teacher=True):
+def train_seed(system, seed, params_path, n_eps=24, T=800, epochs=1500, runs_sel=None, tag='teach', use_teacher=True,
+               core=None):
+    """params_path: one params json, or several comma-separated (teacher ensemble: episodes split between them)."""
     spec = load_specs()[system]; controls = list(spec['bounds'])
     runs = [r for r in load_runs(system) if runs_sel is None or r['file'][2] in runs_sel]
     center, scale = norm_stats(spec, runs)
-    teacher = teacher_data(system, spec, Teacher(system, params_path), n_eps=n_eps, T=T, seed=seed) \
-        if use_teacher else None
+    teacher = None
+    if use_teacher:
+        files = str(params_path).split(',')
+        teacher = []
+        for k, f in enumerate(files):
+            P = json.loads(Path(f).read_text())
+            for j, q in enumerate(P if isinstance(P, list) else [P]):   # a list inside a file: use its first fit
+                teacher += teacher_data(system, spec, Teacher(system, q, core), n_eps=max(1, n_eps // len(files)),
+                                        T=T, seed=seed * 100 + k, offset=k * 7)
+                break
     real = []
     for r in runs:
         y0, _, Y = arrays(spec, r)
@@ -61,9 +71,11 @@ if __name__ == '__main__':
     p.add_argument('--seed', type=int); p.add_argument('--merge', action='store_true')
     p.add_argument('--params', default=None); p.add_argument('--runs', default=None)
     p.add_argument('--tag', default='teach'); p.add_argument('--no-teacher', action='store_true')
+    p.add_argument('--T', type=int, default=800); p.add_argument('--n-eps', type=int, default=24)
+    p.add_argument('--core', default=None)
     a = p.parse_args()
     if a.merge:
         merge(a.system, a.tag)
     else:
         train_seed(a.system, a.seed, a.params or ROOT / 'modeling' / 'greybox' / f'{a.system}_params.json',
-                   runs_sel=a.runs, tag=a.tag, use_teacher=not a.no_teacher)
+                   runs_sel=a.runs, tag=a.tag, use_teacher=not a.no_teacher, n_eps=a.n_eps, T=a.T, core=a.core)

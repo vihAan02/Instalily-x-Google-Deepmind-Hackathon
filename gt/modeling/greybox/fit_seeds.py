@@ -18,13 +18,15 @@ if __name__ == '__main__':
     p.add_argument('--core', default=None); p.add_argument('--runs', default='12345')
     p.add_argument('--weighting', default='eq'); p.add_argument('--starts', type=int, default=6)
     p.add_argument('--max_nfev', type=int, default=300)
+    p.add_argument('--proxy', action='store_true', help='proxy sigma instead of calibrated (like fitnp build default)')
     a = p.parse_args()
     core_name = a.core or f'{a.system}_core'
     spec = load_specs()[a.system]
     runs = [r for r in load_runs(a.system) if r['file'][2] in a.runs]
     t0 = time.time()
     P = gb_fit(importlib.import_module(core_name), spec, runs, [step_weights(spec, r, a.weighting) for r in runs],
-               cal_sigma(a.system, list(spec['observables']), True), starts=a.starts, max_nfev=a.max_nfev, seed=a.seed)
+               cal_sigma(a.system, list(spec['observables']), not a.proxy), starts=a.starts, max_nfev=a.max_nfev,
+               seed=a.seed)
     out = ROOT / 'modeling' / 'greybox' / 'ens' / f'{core_name}_{a.runs}-{a.weighting}_s{a.seed}.json'
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(P, indent=1) + '\n')
