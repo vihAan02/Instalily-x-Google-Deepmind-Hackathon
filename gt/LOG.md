@@ -306,3 +306,23 @@ judge got market and power wrong again; exact splices are the one fully reliable
 - uploads/v12safe_best-restore_power-splice.zip (6 systems): best-known for hospital, market, social, supply, traffic
   + power splice. Safe alternative.
 - submission/ = best-known set (all 10 verified byte-identical to their best-scoring uploads); wildlife now v9.
+
+### Predicted public scores for v12 / v12safe (tools/predict_public.py, recorded BEFORE the scores arrive)
+Calibration on all public results so far (public delta = beta x local delta):
+old LORO judge all-steps: n=23, beta 0.93, corr +0.84, sign agreement 74%, residual 0.039 (best judge);
+LORO eval-like corr +0.61; horizon200 all corr +0.54 (sign 57%); horizon200 eval corr +0.38.
+| System | v12 candidate | pred (LORO-all) | pred (mean of 4 judges) | v12safe |
+|---|---|---|---|---|
+| ad_auction | gb late100 | 0.8718 | 0.8700 | (0.8635 live) |
+| epidemic | v6 + late gb | 0.7437 | 0.7462 | (0.7434 live) |
+| hospital_queue | restore v3 | 0.6879 exact | same | 0.6879 |
+| market | 0.75 gb + 0.25 v4-GRU5 | 0.6764 | 0.7001 | 0.6457 |
+| power_grid | exact splice | 0.7647 exact | same | 0.7647 |
+| reservoir | quality blend | ~0.791 (not in bench) | | (0.7907 live) |
+| social_contagion | v2 core | 0.6379 | 0.6080 | 0.5541 |
+| supply_chain | grey-box | 0.8249 | 0.7749 | 0.6972 |
+| traffic | restore v7 | 0.7915 exact | same | 0.7915 |
+| wildlife | (not uploaded) | 0.7819 | | 0.7819 |
+| **mean** | | **0.757** | **0.752** | **0.732** |
+Caveat: the physics-model deltas (+0.05..+0.15) are far outside the calibration range (most facts are +-0.05), and
+each prediction has +-0.04..0.06 residual; treat supply/social/market as the big uncertain bets.

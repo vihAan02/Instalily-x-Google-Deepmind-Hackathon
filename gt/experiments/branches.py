@@ -10,8 +10,8 @@ Recipe = <runs>-<weighting>
   weighting: eq    = every step equal (production recipe)
              evalw = off-distribution steps (not recovery / 65-105% pulse) weighted 0.3
              late  = the first 50 steps after reset (startup transient) weighted 0.3
-             teach = GRU only: pretrain on grey-box rollouts of synthetic eval-like schedules, then
-                     fine-tune on the real runs (needs a grey-box member for the system)
+             teach* = GRU only: pretrain on grey-box rollouts of synthetic eval-like schedules, then
+                     fine-tune on the real runs (needs a grey-box member for the system); variants in TEACH
 
 Members: gru (2 seeds, averaged), gb (grey-box core), fm_ridge / fm_hgb / fm_et (M1).
 Predictions go to experiments/preds/<judge>/<system>/<member>__<recipe>__<run>.npy
@@ -34,8 +34,16 @@ import fmcore  # noqa
 import fm as fmmod  # noqa
 from xp import NP  # noqa
 
-GB_SYSTEMS = {'epidemic', 'social_contagion', 'ad_auction', 'hospital_queue', 'wildlife'}
+GB_SYSTEMS = {'epidemic', 'social_contagion', 'ad_auction', 'hospital_queue', 'wildlife', 'supply_chain', 'market'}
 OFF_WEIGHT = 0.3
+# synthetic-data (teacher) variants: n episodes, length T, joint = weight of synthetic data during fine-tuning
+# (0 = pretrain then fine-tune on real only), ens = number of grey-box fits (seeds) used as teachers
+TEACH = {'teach': dict(n=24, T=800, joint=0.0, ens=1),
+         'teachL': dict(n=24, T=2000, joint=0.0, ens=1),      # long synthetic episodes (scored episodes are 4,000)
+         'teachJ': dict(n=24, T=800, joint=0.25, ens=1),      # keep synthetic data in the fine-tuning loss
+         'teachN': dict(n=64, T=800, joint=0.0, ens=1),       # more synthetic episodes
+         'teachE': dict(n=24, T=800, joint=0.0, ens=3),       # teacher = 3 grey-box fits (diversity)
+         'teachLJ': dict(n=24, T=2000, joint=0.25, ens=1)}
 
 
 # ---- data ----------------------------------------------------------------------------------------------
@@ -117,7 +125,7 @@ def gru_train(spec, seqs, center, scale, hidden=32, epochs=1500, lr=3e-3, wd=1e-
     return net
 
 
-def gru_member(spec, train, weights, center, scale, seeds=(0, 1), teacher=None, epochs=1500):
+def gru_member(spec, train, weights, center, scale, seeds=(0, 1), teacher=None, epochs=1500, joint=0.0):
     import torch
     controls = list(spec['bounds'])
     seqs = []
@@ -129,7 +137,8 @@ def gru_member(spec, train, weights, center, scale, seeds=(0, 1), teacher=None, 
         net = None
         if teacher is not None:
             net = gru_train(spec, teacher, center, scale, seed=s, epochs=epochs // 2)
-        nets.append(gru_train(spec, seqs, center, scale, seed=s, net=net, epochs=epochs))
+        fine = seqs + [(y0, u, Y, joint * w) for y0, u, Y, w in teacher] if (teacher and joint > 0) else seqs
+        nets.append(gru_train(spec, fine, center, scale, seed=s, net=net, epochs=epochs))
 
     def predict(run):
         y0, _, _ = arrays(spec, run)
@@ -184,10 +193,11 @@ def gb_fit(core, spec, train, weights, sigma, starts=4, max_nfev=200, seed=0):
     return {k: float(v) for k, v in unpack(best[1], core).items()}
 
 
-def gb_member(system, spec, train, weights, sigma, starts=4):
+def gb_member(system, spec, train, weights, sigma, starts=4, seed=0, core_name=None, params=None):
+    """Fit a grey-box (or, with params=dict, use given parameters) and return its forecaster."""
     from fitnp import simulate
-    core = importlib.import_module(f'{system}_core')
-    P = gb_fit(core, spec, train, weights, sigma, starts=starts)
+    core = importlib.import_module(core_name or f'{system}_core')
+    P = params if params is not None else gb_fit(core, spec, train, weights, sigma, starts=starts, seed=seed)
     controls = list(spec['bounds'])
 
     def predict(run):
@@ -198,7 +208,7 @@ def gb_member(system, spec, train, weights, sigma, starts=4):
     return predict
 
 
-def teacher_data(system, spec, gb_pred, n_eps=24, T=800, seed=0):
+def teacher_data(system, spec, gb_pred, n_eps=24, T=800, seed=0, offset=0):
     """Synthetic training episodes: grey-box rollouts of eval-like schedules from sampled reset observations."""
     from schedules import eval_like
     from fitnp import simulate
@@ -207,7 +217,7 @@ def teacher_data(system, spec, gb_pred, n_eps=24, T=800, seed=0):
     resets = json.loads((ROOT / 'data' / system / 'resets.json').read_text())
     seqs = []
     for i in range(n_eps):
-        y0 = np.array([resets[i % len(resets)]['observation'][k] for k in obs], float)
+        y0 = np.array([resets[(i + offset) % len(resets)]['observation'][k] for k in obs], float)
         acts = eval_like(spec, T, rng, kind=i % 4)
         u_raw = np.array([[a[c] for c in controls] for a in acts], float)
         Y = simulate(gb_pred.core, gb_pred.params, y0, u_raw)
@@ -229,7 +239,9 @@ def splits(runs, judge, H):
 
 
 def run_branch(system, members, recipes, judge='horizon', H=200, seeds=(0, 1), starts=4, epochs=1500, fold=None,
-               suffix=''):
+               suffix='', core=None, teacher_params=None):
+    """teacher_params: path to grey-box params json used as teacher instead of fitting one per fold; may contain
+    {stem} (LORO: replaced by the held-out run's file stem) - e.g. an agent's per-fold fits."""
     spec = load_specs()[system]; all_runs = load_runs(system); obs = list(spec['observables'])
     sigma = proxy_sigma(system, obs)
     out = ROOT / 'experiments' / 'preds' / ((judge if judge != 'horizon' else f'horizon{H}') + suffix) / system
@@ -249,22 +261,34 @@ def run_branch(system, members, recipes, judge='horizon', H=200, seeds=(0, 1), s
             for mem in members:
                 if mem == 'gb' and system not in GB_SYSTEMS:
                     continue
-                if weighting == 'teach' and mem != 'gru':
+                if weighting.startswith('teach') and mem != 'gru':
                     continue
                 t0 = time.time()
                 if mem.startswith('fm_'):
                     f = fm_member(mem[3:], spec, train, weights, center, scale)
                 elif mem == 'gb':
-                    f = gb_member(system, spec, train, weights, sigma, starts=starts)
+                    f = gb_member(system, spec, train, weights, sigma, starts=starts, core_name=core)
                 elif mem == 'gru':
                     teacher = None
-                    if weighting == 'teach':
+                    cfg = TEACH.get(weighting)
+                    if cfg:
                         if system not in GB_SYSTEMS:
                             continue
-                        gbp = gb_member(system, spec, train, [np.ones(len(r['actions'])) for r in train], sigma,
-                                        starts=starts)
-                        teacher = teacher_data(system, spec, gbp)
-                    f = gru_member(spec, train, weights, center, scale, seeds=seeds, teacher=teacher, epochs=epochs)
+                        ones = [np.ones(len(r['actions'])) for r in train]
+                        if teacher_params:
+                            stem = tests[0]['file'][:-5] if judge != 'horizon' else ''
+                            tp = json.loads(Path(teacher_params.format(stem=stem, stem3=stem[:3])).read_text())
+                            tps = tp if isinstance(tp, list) else [tp]
+                            gbps = [gb_member(system, spec, train, ones, sigma, core_name=core, params=q) for q in tps]
+                        else:
+                            gbps = [gb_member(system, spec, train, ones, sigma, starts=starts, seed=k, core_name=core)
+                                    for k in range(cfg['ens'])]
+                        teacher = []
+                        for k, gbp in enumerate(gbps):
+                            teacher += teacher_data(system, spec, gbp, n_eps=cfg['n'] // len(gbps), T=cfg['T'], seed=k,
+                                                    offset=k * 7)
+                    f = gru_member(spec, train, weights, center, scale, seeds=seeds, teacher=teacher, epochs=epochs,
+                                   joint=cfg['joint'] if cfg else 0.0)
                 fitted[mem] = f
                 for test in tests:
                     np.save(out / f'{mem}__{recipe}__{test["file"][:-5]}.npy', f(test))
@@ -279,6 +303,9 @@ if __name__ == '__main__':
     p.add_argument('--seeds', default='0,1'); p.add_argument('--starts', type=int, default=4)
     p.add_argument('--epochs', type=int, default=1500)
     p.add_argument('--fold', type=int, default=None); p.add_argument('--suffix', default='')
+    p.add_argument('--core', default=None, help='grey-box core module (default <system>_core)')
+    p.add_argument('--teacher-params', default=None, help='teacher params json, may contain {stem}')
     a = p.parse_args()
     run_branch(a.system, a.members.split(','), a.recipes.split(','), a.judge, a.H,
-               tuple(int(s) for s in a.seeds.split(',')), a.starts, a.epochs, a.fold, a.suffix)
+               tuple(int(s) for s in a.seeds.split(',')), a.starts, a.epochs, a.fold, a.suffix, a.core,
+               a.teacher_params)
