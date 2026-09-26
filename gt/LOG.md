@@ -215,3 +215,13 @@ Teacher helps exactly where the physics model is structurally good but the GRU e
 (horizon200 0.715 -> 0.765, horizon300 0.743 -> 0.751, LORO 0.730 -> 0.728; differs from live by agreement 0.91);
 ad_auction grey-box refit with the first 50 steps down-weighted (horizon200 0.828 -> 0.851, LORO 0.822 -> 0.823;
 agreement with live 0.96). Fallbacks: epidemic v4, ad_auction v3.
+
+### v6 public results (Fri Sep 25; epidemic slot 2, ad_auction slot 1)
+| System | best before | v6 | delta |
+|---|---|---|---|
+| ad_auction | 0.8471 (v3) | **0.8635** | +0.016 (grey-box refit, first 50 steps down-weighted) best ever |
+| epidemic | 0.7378 (v4) | **0.7438** | +0.006 (0.25 gb + 0.25 GRU5 + 0.5 GRU5 physics-teacher) best ever |
+Both moved in the direction the horizon judge predicted (+0.023 / +0.05), with smaller magnitude.
+**Still live and WORSE: hospital 0.6806, market 0.6149, social 0.5461 = v5.** v5.1 revert (uploads/v5.1_*.zip) is not
+uploaded yet; 1 slot left today for each of the three -> upload before the 23:30 sweep.
+Slots left today: ad 2, epidemic 1, hospital/market/social 1, power/supply/traffic/wildlife 2, reservoir 3.
