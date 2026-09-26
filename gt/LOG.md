@@ -273,3 +273,8 @@ reservoir = v1.1 hybrid with quality 0.5 hybrid-tree + 0.5 GRU5 (level/inflow/ou
 - v10 = uploads/v10_social-v2core_supply-gb_epi-lategb.zip: social = v2 core, 3-seed fit ensemble; supply = grey-box
   alone; epidemic = v6 recipe with the late-weighted 3-run gb. Agreement with live: social 0.46, supply 0.74,
   epidemic 0.98.
+- **market grey-box** (market_core.py = agent v12, 27 params: balance price set by rate/tax, 2-stage order pipeline
+  that policy changes don't cancel, investor participation (starts at 0 after reset, suppressed by tax, tau ~90)
+  setting price speed + momentum, dealer inventory lowering depth with capped tax-slowed hedging, EMA volume).
+  LORO fold-mean gb 0.691 / GRU 0.650 / 0.75gb+0.25GRU 0.698; horizon200 (runs 1234) 0.782 vs GRU 0.629.
+  Weakest: price (0.57). v11 = uploads/v11_market-gb75-gru25.zip (agreement with live 0.70).
