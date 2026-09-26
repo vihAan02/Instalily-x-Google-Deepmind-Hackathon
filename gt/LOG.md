@@ -254,3 +254,5 @@ Tree effect is system-specific (traffic, wildlife: trees hurt; power: help; hosp
 ### v8 (Fri 22:17; ad slot 2, reservoir slot 1) — uploads/v8_ad-late100_reservoir-qualityGRU.zip
 ad_auction grey-box refit with first 100 steps weighted 0.1 (continues v6's +0.016 direction; agreement w/ live 0.98);
 reservoir = v1.1 hybrid with quality 0.5 hybrid-tree + 0.5 GRU5 (level/inflow/outflow unchanged).
+- submission/ now holds the best public-validated model per system (the Final-tab set): traffic & wildlife = v7
+  GRU-only, epidemic v6, ad v6, power v4, supply v1, hospital v3, market v4, social v4, reservoir v1.1.
