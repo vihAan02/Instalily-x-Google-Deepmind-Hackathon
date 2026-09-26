@@ -66,8 +66,9 @@ def predict(initial, interventions, context):
             Y = center + scale * Yn
         elif mem['type'] == 'gru':
             Y = center + scale * np.mean([st['gru'].run(sd, y0n, u) for sd in mem['sds']], axis=0)
-        else:
-            Y = _gb(st, mem['params'], y0, interventions, controls, len(obs))
+        else:   # grey-box; a list of parameter sets = seed ensemble of fits, averaged
+            plist = mem['params'] if isinstance(mem['params'], list) else [mem['params']]
+            Y = np.mean([_gb(st, P, y0, interventions, controls, len(obs)) for P in plist], axis=0)
         Y = np.where(np.isfinite(Y), Y, center)
         total += w * Y; wsum += w
     Y = total / np.where(wsum > 0, wsum, 1.0)

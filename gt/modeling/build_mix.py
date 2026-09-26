@@ -7,7 +7,8 @@ Weights JSON: member -> weight, where a weight is a number or a per-observable d
 Members: fm_<kind>[@runs] (M1 trees, fitted here, optionally on a run subset, e.g. fm_hgb@123), gb (grey-box params json), gru (modeling/gru_models/<system>.joblib),
 gru_<tag> (modeling/gru_models/<system>_<tag>.joblib, e.g. gru_teach, gru_r1235).
 
-  python modeling/build_mix.py <system> '<weights json>' [gb params json] [--runs 1235] [--root candidates/x]
+  python modeling/build_mix.py <system> '<weights json>' [gb params json[,json2,...]] [--runs 1235] [--root candidates/x]
+                               [--gb-core social_contagion_core_v2]
 """
 import argparse, json, shutil, sys, warnings
 from pathlib import Path
@@ -34,7 +35,8 @@ def _pos(w):
     return max(w) > 0 if isinstance(w, list) else w > 0
 
 
-def build(system, weights, gb_params=None, runs_sel=None, root=None):
+def build(system, weights, gb_params=None, runs_sel=None, root=None, gb_core=None):
+    gb_core = gb_core or f'{system}_core'
     spec = load_specs()[system]; obs, controls = list(spec['observables']), list(spec['bounds'])
     runs = [r for r in load_runs(system) if runs_sel is None or r['file'][2] in runs_sel]
     allv = np.array([[o[k] for k in obs] for r in runs for o in r['observations']])
@@ -66,14 +68,15 @@ def build(system, weights, gb_params=None, runs_sel=None, root=None):
         elif name.startswith('gru'):
             members.append({'type': 'gru', 'weight': w, 'sds': grus[name]['sds']})
         elif name == 'gb':
-            P = json.loads(Path(gb_params or ROOT / 'modeling' / 'greybox' / f'{system}_params.json').read_text())
-            members.append({'type': 'gb', 'weight': w, 'params': P})
+            files = gb_params.split(',') if gb_params else [ROOT / 'modeling' / 'greybox' / f'{system}_params.json']
+            Ps = [json.loads(Path(f).read_text()) for f in files]   # several files = seed ensemble of fits
+            members.append({'type': 'gb', 'weight': w, 'params': Ps if len(Ps) > 1 else Ps[0]})
         else:
             raise ValueError(name)
     payload = {'family': system, 'observables': obs, 'controls': controls, 'bounds': spec['bounds'],
                'u_ref': fmcore.normalize_actions([spec['recovery']], controls, spec['bounds'])[0].tolist(),
                'center': center.tolist(), 'scale': scale.tolist(), 'lo': lo.tolist(), 'hi': hi.tolist(),
-               'members': members, 'gb_core': f'{system}_core', 'weights': weights,
+               'members': members, 'gb_core': gb_core, 'weights': weights,
                'trained_on': [r['file'] for r in runs]}
     out = Path(root or ROOT / 'submission').resolve() / system
     out.mkdir(parents=True, exist_ok=True)
@@ -86,7 +89,7 @@ def build(system, weights, gb_params=None, runs_sel=None, root=None):
         shutil.copy(ROOT / 'modeling' / 'grucore.py', out / 'grucore.py')
     if 'gb' in W and _pos(W['gb']):
         shutil.copy(ROOT / 'modeling' / 'greybox' / 'xp.py', out / 'xp.py')
-        shutil.copy(ROOT / 'modeling' / 'greybox' / f'{system}_core.py', out / f'{system}_core.py')
+        shutil.copy(ROOT / 'modeling' / 'greybox' / f'{gb_core}.py', out / f'{gb_core}.py')
     shutil.copy(ROOT / 'modeling' / 'templates' / 'predict_mix.py', out / 'predict.py')
     print(f'built {out.relative_to(ROOT)}: {weights} runs={[r["file"][:3] for r in runs]} '
           f'{(out / "model.joblib").stat().st_size / 1024:.0f} KiB')
@@ -96,5 +99,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('system'); p.add_argument('weights'); p.add_argument('gb_params', nargs='?', default=None)
     p.add_argument('--runs', default=None); p.add_argument('--root', default=None)
+    p.add_argument('--gb-core', default=None, help='grey-box core module name (default <system>_core)')
     a = p.parse_args()
-    build(a.system, json.loads(a.weights), a.gb_params, a.runs, a.root)
+    build(a.system, json.loads(a.weights), a.gb_params, a.runs, a.root, a.gb_core)

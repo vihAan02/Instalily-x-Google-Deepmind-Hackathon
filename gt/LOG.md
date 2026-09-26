@@ -256,3 +256,20 @@ ad_auction grey-box refit with first 100 steps weighted 0.1 (continues v6's +0.0
 reservoir = v1.1 hybrid with quality 0.5 hybrid-tree + 0.5 GRU5 (level/inflow/outflow unchanged).
 - submission/ now holds the best public-validated model per system (the Final-tab set): traffic & wildlife = v7
   GRU-only, epidemic v6, ad v6, power v4, supply v1, hospital v3, market v4, social v4, reservoir v1.1.
+
+## Sat Sep 26 morning — physics-model agents (resumed after the 01:30 session-limit reset)
+- **supply_chain grey-box** (modeling/greybox/supply_chain_core.py = agent v7; 27 params: 2-class supplier stock,
+  conveyor, adaptive production commitment, heat/wear + maintenance, bounded dispatch buffers, shared transport,
+  receiving saturation, 2-class retail demand). LORO (calibrated) 0.787 vs HGB 0.671; horizon200 0.795-0.822 vs HGB
+  0.679 / GRU 0.743. Pure gb beats every blend with HGB or GRU. In-sample 0.84-0.91 on every run (HGB: 0.98 on its
+  own runs, 0.61 on unseen run 004). Fit-to-fit variance +-0.03.
+- **social_contagion core v2** (social_contagion_core_v2.py, 26 params + soft priors): incentive as an offer
+  multiplier with promise tracking (the old core's incentive params always collapsed to 0), initial-member dip
+  (incentive-led members without paid promises leave, tau ~7), shared onboarding workforce cap, persistent
+  cross-community relationships. LORO 0.607 vs old 0.476 (per-fold +0.07..+0.21); horizon200 (3-seed average) 0.585
+  vs 0.411; 4,000-step agreement across run-subset fits 0.637 vs 0.564. Pure v2 beats v2+GRU mixes on LORO.
+- epidemic grey-box refit with the first 50 steps down-weighted (runs 1-3, same trick as ad v6): LORO tie
+  (mix 0.728 either way), horizon200 +0.022 on 1234.
+- v10 = uploads/v10_social-v2core_supply-gb_epi-lategb.zip: social = v2 core, 3-seed fit ensemble; supply = grey-box
+  alone; epidemic = v6 recipe with the late-weighted 3-run gb. Agreement with live: social 0.46, supply 0.74,
+  epidemic 0.98.
