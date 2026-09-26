@@ -278,3 +278,31 @@ reservoir = v1.1 hybrid with quality 0.5 hybrid-tree + 0.5 GRU5 (level/inflow/ou
   setting price speed + momentum, dealer inventory lowering depth with capped tax-slowed hedging, EMA volume).
   LORO fold-mean gb 0.691 / GRU 0.650 / 0.75gb+0.25GRU 0.698; horizon200 (runs 1234) 0.782 vs GRU 0.629.
   Weakest: price (0.57). v11 = uploads/v11_market-gb75-gru25.zip (agreement with live 0.70).
+
+### v9 public results (Sat after midnight, slot 1; v8 skipped by user)
+| System | best before | v9 | delta | lesson |
+|---|---|---|---|---|
+| wildlife | 0.7586 (v7 GRU5) | **0.7819** | +0.023 | GRU5 trained without run 004 -> NEW BEST |
+| epidemic | 0.7438 (v6) | 0.7434 | -0.000 | 0.5 gb + 0.25 GRU + 0.25 teacher = tie with v6 |
+| supply_chain | 0.6972 (v1) | 0.6967 | -0.001 | HGB+GRU 50/50 = tie |
+| hospital_queue | 0.6879 (v3) | 0.6840 | -0.004 | new-trainer GRU5 (4 runs) + ET on wait_time only: slightly worse |
+| social_contagion | 0.5541 (v4) | 0.5485 | -0.006 | teacher GRU swap (0.75 gb + 0.25 teach): slightly worse |
+| traffic | 0.7915 (v7) | 0.7833 | -0.008 | 5 old + 5 new-trainer seeds worse than 5 old seeds |
+| power_grid | 0.7529 (v4) | 0.7310 | -0.022 | splice (GRU load+freq, mix renewable) -> see exact decomposition |
+| market | 0.6457 (v4) | 0.5987 | -0.047 | dropping run 004 HURTS market (horizon judge wrong) |
+Live mean 0.7222; best-of mean 0.7309.
+
+**Exact power decomposition** (score is a plain mean over observables; v4, v7 and v9 share identical components):
+S(v7 GRU)=0.7428, S(v4 mix)=0.7529, S(v9 splice)=0.7310 -> GRU beats the mix on renewable_share by 0.035 (per-obs),
+the mix beats GRU on load+frequency by 0.066 (sum). Best splice = mix on load+frequency, GRU on renewable_share:
+predicted exactly 0.7529 + 0.0354/3 = **0.7647** (public set). Built in candidates/v12/power_grid.
+Lessons: new-trainer GRU seeds (batched trainer) have not beaten the original seeds on traffic/hospital; horizon
+judge got market and power wrong again; exact splices are the one fully reliable refinement tool.
+
+### v12 (Sat) — slot 2
+- uploads/v12_best-restore_power-splice_physics-tests.zip (9 systems): restore hospital v3, traffic v7; power exact
+  splice; physics-model tests: social v2 core, supply grey-box, market 0.75 gb + 0.25 v4-GRU5 (4-run GRU, not the
+  5-run one), epidemic v6 with late-weighted gb; v8 tests for ad (late100) and reservoir (quality blend).
+- uploads/v12safe_best-restore_power-splice.zip (6 systems): best-known for hospital, market, social, supply, traffic
+  + power splice. Safe alternative.
+- submission/ = best-known set (all 10 verified byte-identical to their best-scoring uploads); wildlife now v9.
