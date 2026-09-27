@@ -369,3 +369,7 @@ ad: late200 worse on LORO (0.818 vs late100 0.832) and late100 seed fits are ide
 Revert pack for the two systems with a spare slot: uploads/v13r_revert_reservoir-wildlife.zip (v12 reservoir, v9 wildlife).
 submission/ updated to v12 winners (ad late100, reservoir quality blend, supply grey-box, power splice); verified
 byte-identical to the scored v12 zip.
+- v13b (user request): same as v13 but market = 0.75 grey-box + 0.25 teacher-GRU5 (market physics as teacher,
+  5 runs) instead of the v4 restore. Agreement with v12's losing market mix 0.91. Uses market's last Sat slot;
+  revert to v4 (submission/market) on Sunday if worse.
+  uploads/v13b_market-gb-teacher_social-restore_epi-teachLE_supply-ens_res-q1_wl-10seeds.zip
