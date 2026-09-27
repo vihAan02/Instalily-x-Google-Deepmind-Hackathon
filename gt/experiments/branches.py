@@ -63,6 +63,8 @@ def step_weights(spec, run, weighting):
         return np.where(np.arange(len(run['actions'])) < 50, OFF_WEIGHT, 1.0)
     if weighting == 'late100':
         return np.where(np.arange(len(run['actions'])) < 100, 0.1, 1.0)
+    if weighting == 'late200':
+        return np.where(np.arange(len(run['actions'])) < 200, 0.1, 1.0)
     if weighting != 'evalw':
         return np.ones(len(run['actions']))
     return np.array([1.0 if step_class(spec, a) == 'eval' else OFF_WEIGHT for a in run['actions']])

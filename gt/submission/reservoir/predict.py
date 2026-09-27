@@ -1,4 +1,5 @@
-"""Reservoir hybrid forecaster: seasonal inflow, learned screen-fouling efficiency, mass balance with spill."""
+"""Reservoir: the v1.1 hybrid (seasonal inflow + mass balance + tree quality), with selected observables blended
+with a GRU seed ensemble. Pure numerical (numpy/scipy/sklearn/joblib)."""
 import importlib.util
 from pathlib import Path
 import numpy as np
@@ -6,11 +7,10 @@ import joblib
 
 _HERE = Path(__file__).resolve().parent
 _STATE = {}
-OBS = ['level', 'inflow', 'outflow', 'quality']
 
 
 def _mod(name):
-    spec = importlib.util.spec_from_file_location('_gt_' + name, _HERE / (name + '.py'))
+    spec = importlib.util.spec_from_file_location('_gtr_' + name, _HERE / (name + '.py'))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -18,31 +18,25 @@ def _mod(name):
 
 def _load():
     if not _STATE:
+        _STATE['hyb'] = _mod('hybrid')
+        _STATE['gru'] = _mod('grucore')
         _STATE['fm'] = _mod('fmcore')
-        _STATE['core'] = _mod('reservoir_core')
-        _STATE['m'] = joblib.load(_HERE / 'model.joblib')
-    return _STATE['fm'], _STATE['core'], _STATE['m']
+        _STATE['g'] = joblib.load(_HERE / 'gru.joblib')
+    return _STATE
 
 
 def predict(initial, interventions, context):
-    fm, core, m = _load()
-    if len(interventions) == 0:
-        return []
-    controls, bounds = m['controls'], m['bounds']
-    center, scale = np.asarray(m['center']), np.asarray(m['scale'])
-    u = fm.normalize_actions(interventions, controls, bounds)
-    u_ref = np.asarray(m['u_ref'])
-    rel = np.array([float(a['release_rate']) for a in interventions])
-    irr = np.array([float(a['irrigation_allocation']) for a in interventions])
-    req = rel + irr
-    T = len(req)
-    eff = np.clip(m['effm'].predict(fm.features(u, np.zeros(len(OBS)), u_ref)), 0.0, 1.05)
-    inf = core.inflow(T, m['p'])
-    level0 = float(initial.get('level', center[0]))
-    L, O = core.simulate(level0, req, irr, eff, inf, m['p'])
-    y0 = np.array([float(initial.get(k, c)) for k, c in zip(OBS, center)])
-    Xq = fm.features(u, (y0 - center) / scale, u_ref)
-    Q = center[3] + scale[3] * m['qm'][3].predict(Xq)
-    Y = np.column_stack([L, inf, O, np.clip(Q, 0.0, 1.0)])
-    Y = np.where(np.isfinite(Y), Y, center)
-    return [dict(zip(OBS, row)) for row in Y.tolist()]
+    st = _load(); g = st['g']
+    base = st['hyb'].predict(initial, interventions, context)
+    if not base:
+        return base
+    obs = g['observables']
+    H = np.array([[d[k] for k in obs] for d in base])
+    center, scale = np.asarray(g['center']), np.asarray(g['scale'])
+    y0 = np.array([float(initial.get(k, c)) for k, c in zip(obs, center)])
+    u = st['fm'].normalize_actions(interventions, g['controls'], g['bounds'])
+    G = center + scale * np.mean([st['gru'].run(sd, (y0 - center) / scale, u) for sd in g['sds']], axis=0)
+    w = np.asarray(g['w_gru'])                      # per-observable GRU weight
+    Y = (1 - w) * H + w * np.where(np.isfinite(G), G, H)
+    Y = np.clip(Y, np.asarray(g['lo']), np.asarray(g['hi']))
+    return [dict(zip(obs, row)) for row in Y.tolist()]

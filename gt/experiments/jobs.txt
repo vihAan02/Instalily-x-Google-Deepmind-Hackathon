@@ -100,3 +100,9 @@ soc_teachv2_s2 | | .venv/bin/python modeling/gru_teach.py social_contagion --see
 soc_teachv2_s3 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 3 --tag teachv2 --core social_contagion_core_v2 --params experiments/preds/soc_gb/v2final_s0/fit_params.json,experiments/preds/soc_gb/v2final_s1/fit_params.json,experiments/preds/soc_gb/v2final_s2/fit_params.json
 soc_teachv2_s4 | | .venv/bin/python modeling/gru_teach.py social_contagion --seed 4 --tag teachv2 --core social_contagion_core_v2 --params experiments/preds/soc_gb/v2final_s0/fit_params.json,experiments/preds/soc_gb/v2final_s1/fit_params.json,experiments/preds/soc_gb/v2final_s2/fit_params.json
 soc_teachv2_merge | soc_teachv2_s0,soc_teachv2_s1,soc_teachv2_s2,soc_teachv2_s3,soc_teachv2_s4 | .venv/bin/python modeling/gru_teach.py social_contagion --merge --tag teachv2
+wl_r123b_s5 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 5 --no-teacher --runs 123 --tag r123b
+wl_r123b_s6 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 6 --no-teacher --runs 123 --tag r123b
+wl_r123b_s7 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 7 --no-teacher --runs 123 --tag r123b
+wl_r123b_s8 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 8 --no-teacher --runs 123 --tag r123b
+wl_r123b_s9 | | .venv/bin/python modeling/gru_teach.py wildlife --seed 9 --no-teacher --runs 123 --tag r123b
+wl_r123b_merge | wl_r123b_s5,wl_r123b_s6,wl_r123b_s7,wl_r123b_s8,wl_r123b_s9 | .venv/bin/python modeling/gru_teach.py wildlife --merge --tag r123b

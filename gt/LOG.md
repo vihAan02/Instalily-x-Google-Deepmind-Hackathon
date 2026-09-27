@@ -336,3 +336,36 @@ market 0.75 gb + 0.25 teacher-GRU +0.002 (horizon +0.019); social 0.75 v2 + 0.25
 +0.021, horizon +0.066); supply: every teacher-GRU mix is worse (-0.030 LORO, -0.022 horizon) -> physics alone.
 Production queued: epidemic teachLE (2,000-step episodes, teachers = v2 params + 2 more 3-run fits), market teacher
 GRU5 (market_params), social teacher GRU5 from the 3 v2 fits.
+
+### v12 public results (Sat, slot 2) vs predictions recorded beforehand
+| System | best before | v12 | delta | predicted (LORO / 4-judge mean) | verdict |
+|---|---|---|---|---|---|
+| supply_chain | 0.6972 | **0.7814** | +0.084 | 0.825 / 0.775 | grey-box WIN, prediction in range |
+| reservoir | 0.7907 | **0.8016** | +0.011 | ~0.791 | quality 0.5 tree + 0.5 GRU helps |
+| ad_auction | 0.8635 | **0.8681** | +0.005 | 0.872 / 0.870 | late100 better, prediction close |
+| power_grid | 0.7529 | **0.7647** | +0.012 | 0.7647 exact | splice math confirmed to 4 decimals |
+| hospital_queue | 0.6879 | 0.6879 | 0 | exact | restore |
+| traffic | 0.7915 | 0.7915 | 0 | exact | restore |
+| epidemic | 0.7438 | 0.7414 | -0.002 | 0.744 / 0.746 | late gb = tie/slightly worse |
+| social_contagion | 0.5541 | 0.5352 | -0.019 | 0.638 / 0.608 | v2 core LOST; prediction off by -0.08 |
+| market | 0.6457 | 0.6128 | -0.033 | 0.676 / 0.700 | grey-box mix LOST; prediction off by -0.06 |
+Live mean **0.7367** (new high); best-of mean 0.7421.
+Lessons: exact splices and restores are fully reliable; supply's physics model transferred (its data covers the
+mechanisms well); social v2 and market grey-boxes beat everything locally but lost publicly -> their long-run
+behaviour (social zero-control level, market price level) is not identified by our <=800-step data. Local judges
+cannot see this failure mode.
+
+### v13 (Sat 21:30) — last slot for epidemic/market/social/supply; slot 2 of 3 for reservoir/wildlife
+uploads/v13_restore-market-social_epi-teachLE_supply-ens_res-q1_wl-10seeds.zip
+| System | v13 | predicted | why |
+|---|---|---|---|
+| market | restore v4 (GRU5) | 0.6457 exact | physics mix lost |
+| social_contagion | restore v4 | 0.5541 exact | v2 core lost |
+| epidemic | v6 recipe with teacher-GRU from the new synthetic recipe (2,000-step episodes, 3 teacher fits) | ~0.750 (+-0.02) | LORO teachL +0.008, teachE +0.005 in the v6 mix |
+| supply_chain | 4-fit grey-box ensemble | ~0.78-0.79 | fits disagree 0.84-0.93 over 4,000 steps; ensemble in-sample 0.866 vs 0.862 |
+| reservoir | quality = GRU only (w 1.0; v12 had 0.5) | 0.79-0.81 | 3rd point of the quality line search (exact per-observable) |
+| wildlife | GRU r123 with 10 seeds (5 + 5, same trainer) | ~0.78 | variance reduction |
+ad: late200 worse on LORO (0.818 vs late100 0.832) and late100 seed fits are identical -> no ad upload.
+Revert pack for the two systems with a spare slot: uploads/v13r_revert_reservoir-wildlife.zip (v12 reservoir, v9 wildlife).
+submission/ updated to v12 winners (ad late100, reservoir quality blend, supply grey-box, power splice); verified
+byte-identical to the scored v12 zip.

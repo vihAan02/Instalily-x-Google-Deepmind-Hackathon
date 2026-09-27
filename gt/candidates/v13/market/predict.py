@@ -50,10 +50,10 @@ def predict(initial, interventions, context):
     u = fm.normalize_actions(interventions, controls, m['bounds'])
     X = None
     total = np.zeros((len(interventions), len(obs)))
-    wsum = np.zeros(len(obs))
+    wsum = 0.0
     for mem in m['members']:
-        w = np.broadcast_to(np.asarray(mem['weight'], dtype=float), (len(obs),))   # scalar or per-observable
-        if not np.any(w > 0):
+        w = mem['weight']
+        if w <= 0:
             continue
         if mem['type'] == 'fm':
             if X is None:
@@ -66,11 +66,10 @@ def predict(initial, interventions, context):
             Y = center + scale * Yn
         elif mem['type'] == 'gru':
             Y = center + scale * np.mean([st['gru'].run(sd, y0n, u) for sd in mem['sds']], axis=0)
-        else:   # grey-box; a list of parameter sets = seed ensemble of fits, averaged
-            plist = mem['params'] if isinstance(mem['params'], list) else [mem['params']]
-            Y = np.mean([_gb(st, P, y0, interventions, controls, len(obs)) for P in plist], axis=0)
+        else:
+            Y = _gb(st, mem['params'], y0, interventions, controls, len(obs))
         Y = np.where(np.isfinite(Y), Y, center)
         total += w * Y; wsum += w
-    Y = total / np.where(wsum > 0, wsum, 1.0)
+    Y = total / wsum
     Y = np.clip(Y, np.asarray(m['lo']), np.asarray(m['hi']))
     return [dict(zip(obs, row)) for row in Y.tolist()]
