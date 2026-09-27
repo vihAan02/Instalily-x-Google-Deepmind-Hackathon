@@ -373,3 +373,42 @@ byte-identical to the scored v12 zip.
   5 runs) instead of the v4 restore. Agreement with v12's losing market mix 0.91. Uses market's last Sat slot;
   revert to v4 (submission/market) on Sunday if worse.
   uploads/v13b_market-gb-teacher_social-restore_epi-teachLE_supply-ens_res-q1_wl-10seeds.zip
+
+### v13b public results (Sat ~21:45; last slot for epidemic/market/social/supply)
+| System | best before | v13b | delta | lesson |
+|---|---|---|---|---|
+| epidemic | 0.7438 (v6) | **0.7459** | +0.002 | new synthetic recipe (2,000-step episodes, 3 teacher fits) in the v6 mix -> NEW BEST |
+| reservoir | 0.8016 (quality 0.5 GRU) | **0.8088** | +0.007 | quality from GRU alone -> NEW BEST. Line search on quality: w=0 0.7907, 0.5 0.8016, 1.0 0.8088 |
+| social_contagion | 0.5541 | 0.5541 | 0 | restore v4, exact |
+| wildlife | 0.7819 (5 seeds) | 0.7800 | -0.002 | 10 seeds = tie |
+| supply_chain | 0.7814 (1 fit) | 0.7644 | -0.017 | 4-fit ensemble WORSE than the single best fit (extra fits were worse on run 004) |
+| market | 0.6457 (v4 GRU5) | 0.5982 | -0.048 | market grey-box mixes lose publicly twice -> market physics model does not transfer |
+Live mean 0.7364; **peak (best-of) mean 0.7430**.
+
+## HANDOFF (end of Sat Sep 26 session) — read this first in the next chat
+**Peak set = submission/** (verified byte-identical to each best-scoring upload, validated):
+| System | Peak | From | Model |
+|---|---|---|---|
+| ad_auction | 0.8681 | v12 | grey-box, fit with first 100 steps x0.1 (ad_auction_params_1234-late100.json) |
+| reservoir | 0.8088 | v13b | v1.1 hybrid (mass balance) with quality = GRU5 only (build_resmix.py '{"quality":1.0}') |
+| traffic | 0.7915 | v7 | GRU5 only (old trainer) |
+| wildlife | 0.7819 | v9 | GRU5 trained on runs 1-3 (gru_r123) |
+| supply_chain | 0.7814 | v12 | new grey-box supply_chain_core.py, single fit (supply_chain_params.json) |
+| power_grid | 0.7647 | v12 | splice: v4 mix (ET+HGB+GRU) on load+frequency, GRU5 on renewable_share |
+| epidemic | 0.7459 | v13b | 0.25 gb(v2 params) + 0.25 GRU5 + 0.5 teacher-GRU5 (teachLE: 2,000-step episodes, 3 teacher fits) |
+| hospital_queue | 0.6879 | v3 | 0.25 ET + 0.75 GRU (4 runs, 2 seeds) |
+| market | 0.6457 | v4 | GRU5 (4 runs) |
+| social_contagion | 0.5541 | v4 | 0.75 old grey-box (4-run params) + 0.25 GRU5 |
+Peak mean 0.7430. Zips: uploads/v14_peak-restore_market-supply-wildlife.zip (restores the 3 systems below peak;
+upload after midnight Sat->Sun, market/supply have 0 Sat slots) and uploads/v14_all10_peak_set.zip (full peak set =
+the Final-tab package for Mon 12:00). DO NOT upload v13r (it would revert reservoir to 0.8016).
+**Most reliable tools:** exact per-observable splices (score = plain mean over observables; confirmed to 4 decimals on
+power); restores; tools/predict_public.py (LORO judge corr 0.84 with public on mixes, but physics-model deltas for
+social/market mispredicted by 0.06-0.08). **What transferred:** supply grey-box (+0.084), ad late-weighting,
+reservoir quality GRU, epidemic teacher recipe. **What didn't:** social v2 core, market grey-box (local +0.03..+0.13,
+public -0.02..-0.05), fit ensembles when extra fits are worse, dropping run 004 for market, trees in traffic/wildlife.
+**Next ideas:** reservoir: GRU on outflow/level splice tests; social/market: splice tests of the physics models per
+observable (market volume gb was locally best), 50/50 averages of old+new models; hospital: physics agent was paused
+by the Claude session limit before writing code (resume or restart); simulator steps (150-300/system left) need the
+user to run gateway commands themselves (auto-mode classifier blocks them) — the social agent listed the most
+informative continuation experiments (zero controls after t=800) in this log's Sat entries.
