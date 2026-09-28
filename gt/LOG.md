@@ -696,3 +696,9 @@ sits near the best level on that axis; gru42 is +0.0 there, gru3 -2.1. Both are 
 Revert plan (user, Mon ~11:55): public market = uploads/v20_market-restore-v4.zip (market's last Mon slot); Final tab
 Mon = uploads/v20b_FINAL_9sys_no-market.zip; **market MUST go to the Final tab Tue** (v4 = v20 restore zip) - a missing
 system scores 0.
+- Community-a pool alone (b fixed 270), v19c recipe, ens6 LORO: Na 400 0.588 (in-sample 0.748, best of the family:
+  004 .763, 005 .807, 006 .792), Na 450 0.555; v9 with Na 450 0.541 -> Na 350 stays. In-sample gains keep failing
+  to generalize; public followed LORO for v19c (0.616 -> 0.619).
+- LORO re-scored on eval-like steps only (controls at 0 or 70-100% of the pulse, like scored episodes): same ranking.
+  v18 0.541 | v19c 0.614 (a .604, b .625) | v9 0.610 (b .654) | v19b 0.612 | v13 0.603 | v11 0.600 | Na400 0.589 |
+  v12 0.585 -> v19d splice ~0.629 on either measure. v19d remains the social test.
