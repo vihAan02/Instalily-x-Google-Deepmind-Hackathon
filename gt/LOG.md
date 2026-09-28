@@ -554,3 +554,42 @@ v12 v2 had 73/63, live ~100/89); returns to it within ~1,000 steps after pulses.
 holdout run 005 **0.661 vs live 0.411**; run 006 0.769 vs 0.585 (in-sample for both).
 Monday slot-1 package now uploads/v18b_MON-slot1_market-epi-social-tests_hosp-restore.zip
 (market GRU10+006, epidemic refresh, social v2rt150 = tests; hospital = exact restore). Social restore if it loses = slot 3.
+
+### Social structure search, Sun night -> Mon ~01:30 (local only, 0 simulator steps)
+**Upload candidate: uploads/v19c_social-v8-nocr-ens6.zip** (social only; candidates/v19c_soc_v8_nocr_ens6), or the
+combined Monday slot-1 zip **uploads/v18c_MON-slot1_market-epi-tests_social-v19c_hosp-restore.zip** = v18b with its social
+test swapped for v19c (epidemic/market/hospital byte-identical to v18b). Both validated (social 24 s / 40 x 4,000).
+v19c = new v8 grey-box core, mean of 6 fits: population pools fixed Na=350 Nb=270, only broken-promise leavers become
+"disappointed", credibility OFF (active history = relationships + incentive expectations, "2 of 3").
+**6-fold LORO 0.616 vs 0.555 for v18 (v2rt150)**; folds 001-006: .646 .702 .579 .567 .723 .480 vs v18
+.664 .700 .539 .378 .661 .386 (better on 5/6; **run-005 holdout .723 vs .661**, the check that was right 3/3 on Sunday).
+Long run (8 eval-like 4,000-step schedules): level 115/87 (v18 112/84, live 110/82), pure drift 0.1 (same 1,000-step
+block x4), max 219/151, finite. Agreement with v18 0.671. Target 0.8 NOT reached: best LORO 0.62, best in-sample 0.74.
+Runner-up kept in candidates/v19b_soc_v8_cr150_ens6 (credibility recovery fixed 150 steps: LORO 0.610, 005 .698).
+Tools: experiments/soc4.py (parallel multi-start fit + 6-fold LORO, per-fold warm starts, --late/--runeq, saves every
+start), soc_start_ens.py (top-k start ensembles), soc_blend_loro.py, soc_cma.py (CMA-ES on the metric), soc_pairs.py
+(pairwise run compatibility), soc_compare.py (real predict.py on runs + 4,000-step schedules + pure-drift test),
+build_soc.py (candidate folder from core + params), soc_sweep.sh.
+**Diagnosis:** v2 is structure-limited, not optimizer-limited: joint in-sample 0.707 (11 LS starts), 0.717 (11 CMA-ES
+runs from random points), while single runs fit 0.85-0.91. Pair matrix: run 003 conflicts with every other run (fits only
+0.757 alone); 004+006 are compatible (0.887 jointly). Data facts: ~2.6%/step initial decline in every run whatever the
+controls; Erlang-like 3-stage onboarding onset (run 006); backlog delivers 7-12 steps after seeding stops; after an
+incentive crash, recruitment per unit of seeding stays 0.3-0.5x for ~100 steps while zero-control regrowth is unchanged.
+| core | change | in-sample | LORO (best start) |
+|---|---|---|---|
+| v2 rt150 (v18) | - | 0.707 | 0.555 |
+| v4 / v5 | + credibility, expectations, free rel_tau / + 3-stage onboarding pipeline | 0.710 / 0.714 | - |
+| v6 | + shared workforce: onboarding and member support served pro rata, unsupported members churn (cs) | 0.742 | 0.545 |
+| v7 | + bridge introductions (unused by fits) | 0.713 | 0.558 |
+| v8 | + only a share dfrac of ordinary churners enters the disappointed pool | 0.743 | 0.568 |
+| v8, Na=350 Nb=270 fixed | pools from the zero-control logistic (K~100/76) | 0.715 | 0.586 |
+| v8, N fixed, dfrac=0 | 4-start ensemble 0.611 but credibility memory ~1,000 steps -> drift -1.5/2,000 steps | 0.715 | 0.602 |
+| v8, N fixed, dfrac=0, cr_tau=150 | 6-start ensemble 0.610, drift 0.1 -> v19b (runner-up) | 0.723 | 0.580 |
+| **v8, N fixed, dfrac=0, credibility off** | **6-start ensemble 0.616, drift 0.1 -> v19c** | 0.726 | 0.623 |
+| v8 cr150 + startup x0.1 (late30) | ad_auction trick does NOT transfer (the dip pins churn) | 0.717 | 0.525 |
+| v8 cr150 + runs weighted equally (runeq) | worse | - | 0.567 |
+| v10 (credibility on outreach only), N 300/350/450 | best 005 holdout (.727) but fold 004 collapses (.16-.21): a stall under sustained max seeding | 0.728-0.736 | 0.51-0.55 |
+v6 ablations (in-sample / LORO): no relationships 0.689/0.529 (most important history), no expectations 0.725/0.553,
+no credibility 0.741/0.545, f0=0 0.738/0.522, 1-stage pipeline 0.734/0.546. Blends with v18 lower LORO (0.600).
+Lessons: physically fixed pool sizes and averaging over poorly identified parameters (support-squeeze cs 0-0.5 fits
+equally well) are what generalize; the best-training-objective start can be pathological out of sample (v10 fold 004).
