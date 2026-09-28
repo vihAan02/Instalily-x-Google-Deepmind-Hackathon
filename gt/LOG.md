@@ -449,3 +449,30 @@ Hospital peak 0.7486 -> submission/hospital_queue (byte-identical to the v15 zip
 Next: uploads/v15b_restore-epi-mk-wl_social-blend50.zip (slot 3 for epidemic/market/wildlife = exact v14 restores;
 social slot 2 = blend50 test). Hospital keeps its last Sun slot (pure grey-box test goes Mon slot 1).
 
+
+### Social fresh run 006_single150 (Sun ~20:35, user ran research/sun_fresh.py; social budget now 0)
+Old run_ids now return 404 on /step (continuations impossible; the probe spent nothing). Replacement = fresh run from
+reset with the max-disagreement design: seeding alone (7.65) 30, zero 30, bridge alone (0.51) 30, zero 60.
+Truth: a 30 -> peak 179 at t~45 (keeps rising ~15 steps after seeding stops = onboarding backlog), then slow decay
+to 110 at t=150; b 29 -> 80 by t~50 then FLAT at 78-79 for 100 steps (zero, bridge-alone, zero); bridge alone with
+zero seeding has no visible effect. Out-of-sample scores on run 006 (calibrated sigma):
+live v4 0.559 (a .568 b .550) | v4 grey-box part alone 0.498 (peak 160, b drifts up to 102) | v4 GRU part alone 0.234
+(barely reacts to seeding) | v2 core 0.371 (a peak 142, b flat 63) | 50/50 blend 0.523 (a .432, b .613).
+=> blend50 (v15b social) likely scores below live; live is the right base; b's long-run level ~78 is between models.
+
+### Sun ~20:45 — robustness sweep of the peak set, ad_auction NaN bug, Final-tab package
+- Edge tests (all-min / all-max / mid for 4,000 steps, toggling min<->max every step, int-typed inputs, 1- and 10-step
+  episodes, min/max/int initials; numeric warnings treated as errors): 9/10 clean. hospital wait_time reaches 356 on
+  every-step toggling = inside the observed range (run 003 max 350), clipped, fine.
+- **ad_auction bug:** with bid exactly 0 (its lower bound) and budget_cap < ~10, the soft-min spend cap goes negative,
+  participation = spend/(desired+1e-6) explodes, and the audience state overflows to inf/NaN within ~10 steps. It stays
+  NaN for the rest of the episode, so predict falls back to the constant centre (win 0.32, spend 20.2, conv 3.14).
+  Training data never had bid = 0 (min 0.012), and the reference actions (1.5/20, 5/100) don't touch it, so public
+  episodes probably rarely hit it, but schedules may go anywhere inside the bounds.
+- Fix: `spend = max(smin(desired, budget), 0)` in ad_auction_core.py (also in modeling/greybox/). Identical on every
+  stored run (max diff 1e-6); differs only on episodes containing bid == 0 segments (39/40 validator-style episodes,
+  which have 10% exact-bound segments). Edge tests clean. uploads/v16_ad-bid0-nan-guard.zip (ad only).
+  Expected public: exactly 0.8681 if no public episode hits bid == 0, higher if some do. Either way it's safe for Final.
+- uploads/v16_FINAL_all10_peak_set.zip = submission/ as of now (all 10 verified byte-identical to their peak uploads:
+  9 from v14, hospital from v15; validated). Monday-12:00 safety net; rebuild Monday morning with tonight's winners
+  (ad fix, social blend50 if it wins).

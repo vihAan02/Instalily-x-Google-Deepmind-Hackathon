@@ -27,7 +27,7 @@ def step(x, u, P, xp):
     opp = P['opp'] * breadth ** P['opp_pow'] * (P['r_floor'] + (1.0 - P['r_floor']) * R)
     price = P['price'] * bid ** P['price_pow']
     desired = opp * wprob * price
-    spend = xp.smin(desired, budget, 1.0)
+    spend = xp.maximum(xp.smin(desired, budget, 1.0), 0.0)   # soft-min goes negative when bid == 0 -> NaN state
     part = spend / (desired + 1e-6)
     wr = part * wprob
     wins = wr * opp
