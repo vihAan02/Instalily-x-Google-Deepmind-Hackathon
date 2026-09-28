@@ -533,3 +533,24 @@ the holdout-run direction was right all three times -> trust candidates only wit
 Sunday standing ends with social 0.5922 / hospital 0.7400; peaks unchanged (submission/, mean 0.7535).
 **Monday slot-1 package** (replaces the earlier 2-system zip): uploads/v18_MON-slot1_market-epi-tests_social-hosp-restore.zip
 = market GRU10 with run 006 (test), epidemic refresh with run 005 (test, no clean holdout), social + hospital exact restores.
+
+### Social deep-dive (Sun ~21:30-22:00): what goes wrong, what ad_auction teaches
+**Why ad transfers (0.868):** every hidden state relaxes to a control-set level with a finite time constant (audience
+recovers to 1, pipeline drains, rival pressure is an EMA), it starts from the fixed reference state, and it was fitted
+with the startup down-weighted. Nothing drifts over 4,000 steps.
+**What the social data say (runs 001-006):** (1) 25-35% initial dip in ~20 steps; (2) seeding fills an onboarding queue
+that keeps delivering ~15 steps after seeding stops; (3) saturation ~240/150 at full pulse (shared workforce);
+(4) an incentive cut crashes members recruited under it within ~20 steps even at max seeding (run 005: 197 -> 90);
+(5) stopping seeding with incentive kept = slow decay (tau ~50-80); (6) zero controls -> ~90/77; (7) bridge alone = nothing.
+**Live model (old core + GRU) diagnosis:** in-sample 0.74 on zero-control steps but ~0.60 on any seeding/bridge regime;
+holdout run 005 0.411 with +18/+11 bias (misses the incentive-cut crash). Its GRU never saw seeding alone.
+6-fold LORO of the grey-box parts (calibrated sigma): old core 0.472 | v2 core 0.550 | new v3 "ad-style" core 0.424
+(v3 = organic members relaxing to a fitted level + seeded/promised members; cannot fit run 006's fast ramp; parked).
+**Fix = v2 core + ad's no-drift rule:** v2's cross-community relationship memory fitted at rel_tau ~970 steps (nearly
+permanent -> piles up over 4,000-step episodes). Holding rel_tau = 150: LORO 0.555 (free 0.550), run 005 0.661 (free
+0.585), run 002 0.700 (0.645); 3 fit seeds give 005 = 0.661/0.660/0.632 (stable). Zero-control level 89/81 (data ~90/77;
+v12 v2 had 73/63, live ~100/89); returns to it within ~1,000 steps after pulses. Blending with the live model hurts
+(005: blend 0.486). **Candidate v18_soc_v2rt150** = v2 core alone, rel_tau 150, fitted on runs 1-4 + 006:
+holdout run 005 **0.661 vs live 0.411**; run 006 0.769 vs 0.585 (in-sample for both).
+Monday slot-1 package now uploads/v18b_MON-slot1_market-epi-social-tests_hosp-restore.zip
+(market GRU10+006, epidemic refresh, social v2rt150 = tests; hospital = exact restore). Social restore if it loses = slot 3.
