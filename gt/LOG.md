@@ -623,3 +623,6 @@ recipe LORO ~0.61 +- 0.01, matching public 0.6189.
 | blends of v19c / v9 / v19b | 0.615-0.617 | within noise |
 Weak folds 004/006 (fresh-start sustained seeding) under-predict a by 15-19; bigger pools do not fix it (N400 fold 004
 .435). Probably needs data the budget no longer allows (social steps = 0).
+| v12: local outreach = seeding * (1-bridge)^bk, fit bk 2.1 | 0.585 | in-sample 0.742 (006 .848!) but held-out 005 .578, 006 still .481 -> not identified without 006 |
+Best blend (v19c/v12/v9 = .25/.25/.5) 0.618 = noise. **Social stays v19c (public 0.6189).** Hint for any future social
+data: a strongly nonlinear bridge penalty on local recruitment (bk ~2) explains run 006 in-sample.
