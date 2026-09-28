@@ -672,4 +672,27 @@ v4 stays; the rate-only transfer fails, so try v21b or nothing.
   is broad. Built with modeling/templates/predict_blend.py (two complete sub-forecasters + blend.json); validated 88 s /
   40 x 4,000; agreement with v19c 0.88 (a identical); no drift. **uploads/v19d_social-splice-a-v19c_b-v9.zip** = next
   social test (expected public ~ +0.005..+0.013 if the b gain transfers; restore = v19c = submission/social_contagion).
-- hospital's FIFO waiting bins with patience: core v13 (fitting).
+- hospital's FIFO waiting bins with patience: core v13 (consideration stage -> 16 FIFO bins, oldest served first,
+  patience tau_p). Warm start: in-sample 0.721, LORO ens6 0.603 (fit: onb 1.0, tau_p 9.5, consideration ~5.5 steps) ->
+  no gain over v19c; cold start crashed (NaN in one start). Per-observable blend grid: the hard splice v19d is optimal
+  (a = 100% v19c, b = 100% v9). Weakest now: adopters_a on held-out 004/006 (0.44 each).
+
+### v21 public result (Mon ~11:50, market slot 2; uploads/v21_market-gate-ft56.zip) — user uploaded it instead of the restore
+| System | best | v21 | delta | lesson |
+|---|---|---|---|---|
+| market | 0.6457 (v4) | 0.6318 | -0.014 | gated anchored fine-tune LOST |
+v21 = v4 exactly on every episode without a rate-only step, so the whole -0.014 comes from steps after the first rate-only
+step (~30% of steps with the synthetic generator -> ~-0.12 on price per affected step). **The rate-only dynamics of the
+from-reset runs 005/006 (fast ~0.4/step fall, no recovery) do not hold in the scored episodes**; v4's slower response is
+closer there. Likely history dependence: in scored episodes rate-only segments come after recovery/tax/pulse segments
+(e.g. after tax the fall is probably slow, like 004's pulse from reset), while 005/006 start rate-only from reset.
+This also splits v18c's -0.034 roughly into ~-0.014 rate-only knowledge + ~-0.02 seed re-draw. Market uploads that moved
+away from v4: 0/11 wins. Runs 005/006 are now known-misleading for market training AND judging.
+Public market today = 0.6318 until a restore. submission/market = v4 (unchanged; byte-identical to uploads/v20_market-restore-v4.zip).
+Tue market probes (built, validated, NOT uploaded): uploads/v21b_market-gru42.zip (42 v4-recipe seeds; tests "was v4's seed
+draw lucky?") and uploads/v22b_market-gru3-seeds234.zip (v4's seeds 2-4 only; v3 = seeds 0-1 lost 0.036, so maybe 0-1 are
+the weak ones). Post-rate-only price vs v4 across scored models: v3 +3.1 (0.6101), v4 0 (0.6457), v21 -3.2 (0.6318) -> v4
+sits near the best level on that axis; gru42 is +0.0 there, gru3 -2.1. Both are low-confidence probes (~50/50 or worse).
+Revert plan (user, Mon ~11:55): public market = uploads/v20_market-restore-v4.zip (market's last Mon slot); Final tab
+Mon = uploads/v20b_FINAL_9sys_no-market.zip; **market MUST go to the Final tab Tue** (v4 = v20 restore zip) - a missing
+system scores 0.

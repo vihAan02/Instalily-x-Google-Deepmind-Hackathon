@@ -1,0 +1,55 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/vihaank/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/experiments/soc4.py", line 50, in job
+    P = E.fit(core, train, starts=1, max_nfev=kw['nfev'], seed=start, prior_w=kw['prior_w'], z0=z0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/experiments/soc_gb_eval.py", line 118, in fit
+    sol = least_squares(fun, z, jac=jac, bounds=(0.0, 1.0), loss='cauchy', max_nfev=max_nfev, x_scale='jac')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 696, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py", line 1019, in least_squares
+    result = trf(vector_fun.fun, vector_fun.jac, x0, f0, J0, lb, ub, ftol, xtol,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/scipy/optimize/_lsq/trf.py", line 124, in trf
+    return trf_bounds(
+           ^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/scipy/optimize/_lsq/trf.py", line 303, in trf_bounds
+    U, s, V = svd(J_augmented, full_matrices=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1233, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/scipy/linalg/_decomp_svd.py", line 110, in svd
+    a1 = _asarray_validated(a, check_finite=check_finite)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 455, in _asarray_validated
+    a = toarray(a)
+        ^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 665, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/experiments/soc4.py", line 143, in <module>
+    main()
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/experiments/soc4.py", line 88, in main
+    res = pool.map(job, jobs, chunksize=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: array must not contain infs or NaNs
