@@ -595,3 +595,19 @@ Lessons: physically fixed pool sizes and averaging over poorly identified parame
 equally well) are what generalize; the best-training-objective start can be pathological out of sample (v10 fold 004).
 Neighborhood check of the v19c recipe (6-start ensembles, LORO): pools 300/230 0.609, **350/270 0.616 (v19c)**, 400/310 0.582
 (fold 004 .435); expectations off 0.565 (fold 004 .379) -> expectations is an active mechanism; v19c stays the candidate.
+
+### v18c public results (Mon ~10:15, slot 1 for epidemic/hospital/market/social; uploads/v18c_MON-slot1_market-epi-tests_social-v19c_hosp-restore.zip)
+| System | best before | v18c | delta | lesson |
+|---|---|---|---|---|
+| social_contagion | 0.5983 (v15c) | **0.6189** | **+0.021** | v19c (v8 core, fixed pools, credibility off, 6-fit ensemble) -> NEW BEST; LORO said 0.616 vs v18 0.555, run-005 holdout .723 |
+| epidemic | 0.7459 (v13b) | **0.7485** | +0.003 | refresh with run 005 (gb 1235 + both GRUs retrained) -> NEW BEST |
+| hospital_queue | 0.7486 (v15) | 0.7486 | 0 | exact restore |
+| market | 0.6457 (v4) | 0.6116 | -0.034 | GRU10 with run 006 LOST although holdout run 005 said 0.820 vs 0.619 -> the holdout check failed for market |
+Social holdout direction right again (4/4 for social+hospital); market is the counter-example: a designed run's regime
+(rate alone) dominated the holdout gain but not the public mix. submission/social_contagion and submission/epidemic
+replaced by the v18c versions (byte-identical to the scored upload). **Peak mean 0.7558** (live today 0.7524 until the
+market restore scores).
+**Next uploads:** now (public): uploads/v20_market-restore-v4.zip (market slot 2; byte-identical to v4/v14 market).
+From 12:00 (Final tab): **uploads/v20_FINAL_all10_peak_set.zip** = submission/ (all 10 validated; 6 untouched systems
+byte-identical to v16_FINAL; social/epidemic/hospital = v18c; market = v4). Slots after both: market 0, social/epi/hosp 1,
+others 2 -> one public social test left today.
