@@ -518,3 +518,7 @@ Refits (same structure as live, new run added to training; run 005 kept out as a
   center/scale so the seeds can replace members).
 - wildlife GRU r1235 (batched trainer, runs 1-3 + 005): holdout run 004 0.541 vs live 0.540 (tie); agreement 0.90-0.93
   -> low-priority Monday test (candidates/v17_wl_r1235).
+- epidemic full refresh (candidates/v17_epi_all5): live structure 0.25 gb + 0.25 GRU5 + 0.5 teachLE with gb = runs 1-3+005
+  fit, GRU5 (v4 recipe) and teachLE (same teachers, fine-tuned on runs 1-5) retrained with run 005. Agreement with live
+  0.93; run 004 0.839 vs 0.834; run 005 (now in-sample) 0.922 vs 0.513. No clean holdout left for epidemic.
+- **Monday slot-1 package:** uploads/v18_MON-slot1_market-gru10-run006_epi-refresh-run005.zip (market + epidemic).
