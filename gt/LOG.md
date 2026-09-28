@@ -412,3 +412,15 @@ observable (market volume gb was locally best), 50/50 averages of old+new models
 by the Claude session limit before writing code (resume or restart); simulator steps (150-300/system left) need the
 user to run gateway commands themselves (auto-mode classifier blocks them) — the social agent listed the most
 informative continuation experiments (zero controls after t=800) in this log's Sat entries.
+
+## Sun Sep 27 — v14 public result (slot 1 of 3 for all 10)
+Uploaded uploads/v14_all10_peak_set.zip (full peak set). Every system scored exactly its recorded peak:
+ad 0.8681, epidemic 0.7459, hospital 0.6879, market 0.6457, power 0.7647, reservoir 0.8088, social 0.5541,
+supply 0.7814, traffic 0.7915, wildlife 0.7819 -> live mean **0.7430** (= peak). 2 slots left today per system.
+Goal set by the user for tonight: every system at 0.75-0.80. Gaps: social -0.20, market -0.10, hospital -0.06,
+epidemic -0.004.
+
+### v14 public results (Sun Sep 27 after midnight, slot 1 for all 10 — the full peak set was uploaded)
+Every system scored exactly its peak (deterministic models, identical files): ad 0.8681, epidemic 0.7459,
+hospital 0.6879, market 0.6457, power 0.7647, reservoir 0.8088, social 0.5541, supply 0.7814, traffic 0.7915,
+wildlife 0.7819. **Live mean 0.7430 = all-time peak.** Slots left Sun: 2 per system.
