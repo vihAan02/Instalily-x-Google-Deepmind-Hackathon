@@ -626,3 +626,50 @@ Weak folds 004/006 (fresh-start sustained seeding) under-predict a by 15-19; big
 | v12: local outreach = seeding * (1-bridge)^bk, fit bk 2.1 | 0.585 | in-sample 0.742 (006 .848!) but held-out 005 .578, 006 still .481 -> not identified without 006 |
 Best blend (v19c/v12/v9 = .25/.25/.5) 0.618 = noise. **Social stays v19c (public 0.6189).** Hint for any future social
 data: a strongly nonlinear bridge penalty on local recruitment (bk ~2) explains run 006 in-sample.
+
+### Market, Mon ~10:40-11:40 — seed luck, anchored fine-tune, gated candidate (local only, 0 simulator steps)
+**Seed luck is as big as every effect we tested.** v3 (0.6101) = v4 seeds 0-1 exactly; v4 (0.6457) = seeds 0-4, same
+recipe and data -> 3 extra seeds = +0.036 publicly. GRU5 (seeds 0-4) vs GRU5 (seeds 5-9) agree only 0.73 on price over
+4,000-step eval-like schedules. So v18c's -0.034 (GRU10+006) mixes the data effect with a full seed re-draw.
+Seed pool: 42 v4-recipe seeds (runs 1-4, v4 center/scale; modeling/gru_models/extra/market_v4_s*.joblib). On unseen runs
+005/006 (calibrated sigma) random k-seed means: k=1 .580, 2 .591, 5 .607, 10 .610, 20 .615, 30 .616 (saturates ~20);
+v4's own 5 = .600, GRU42 = .616. GRU42 vs v4: no systematic shift, agreement .75-.86 per regime.
+**Bank of the 10 scored market uploads** (experiments/mk_bank.py, same 24 eval-like episodes): every upload that moved away
+from v4 lost 0.03-0.05, in both directions (v3 higher price after rate pulses; v9/v12/v13b/v18c 5-10 lower in rate-only
+regimes, plus seed-noise-level changes 0.6-0.7 agreement everywhere else).
+**Where v4 fails:** rate on with tax ~0 (runs 005/006, from reset): truth falls ~0.42/step (104 -> 79 in 60 steps), v4 ~0.15
+(and first rises to 107); after rate-only the truth stays low (no recovery in 40 steps; flat under tax after a crash).
+Tax slows the fall (004 rate+tax from reset 0.07/step, 003 half tax 0.22/step). v4's in-sample fits of runs 1-4 are
+near-perfect (0.94-0.95). Zero-control long-run price: GRUs ~95 (supported by runs 001/003), market gb ~91.
+**Anchored fine-tune** (modeling/gru_ft.py): start from each v4 seed, 300 epochs lr 1e-3, real runs incl. 005/006 (x3 weight)
++ lam x smooth-L1 to the seed's OWN original forecasts on 8 synthetic 1,200-step eval-like schedules with every rate-only
+step removed (keeps v4 behaviour everywhere else). Holdouts (5-seed mean, calibrated):
+| set | runs | 005 | 006 | runs 1-4 | agreement with v4 (price): both / zero<-both / tax |
+|---|---|---|---|---|---|
+| v4 | 1-4 | .619 (price .29) | .580 (.21) | .940-.950 | 1 |
+| ft6 lam 1 | 1-4+006 | **.758* (.68)** | .882 | .936-.945 | .91 / .94 / .84 |
+| ft5 lam 1 | 1-4+005 | .875 | **.751* (.66)** | .935-.943 | .90 / .94 / .84 |
+| ft6n lam 0 | 1-4+006 | .756* | .899 | .933-.945 | .74 / .80 / .75 |
+| ft6L3 / ft5L3 lam 3 | | .746* / .818 | .847 / .724* | .934-.945 | .93 / .96 / .85 |
+| ft56 lam 1 | 1-6 | .862 | .891 | .930-.939 | .89 / .93 / .82 |
+(* = held out.) Each rate-only run predicts the other (ft6 tracks 005's fall to 78.6 vs true 79.0 at t=60; v4 94.4).
+The anchor keeps the holdout gain and halves the drift elsewhere.
+**Candidate v21 (uploads/v21_market-gate-ft56.zip, candidates/v21_mk_gate_ft56):** v4 GRU5 exactly until the first rate-only
+step (rate > 20% of max while tax < 20% of max), then the same 5 seeds after the anchored fine-tune on runs 1-6 (ft56).
+Byte-identical to v4 on runs 001/002/004 and on every episode without a rate-only step (all recovery-spacing-style
+episodes); differs in rate-only (-5.4 price) and after it (-3.2), and in tax segments that follow a rate-only one.
+Validated (11 s / 40 x 4,000). This is a clean public test of "do 005/006's rate-only dynamics hold in the scored
+episodes?" without the seed re-draw that confounded v18c. Expected if they hold: +0.01..+0.03; if not, -0.01..-0.03.
+Backup test: uploads/v21b_market-gru42.zip (42 v4-recipe seeds, runs 1-4) = "was v4 lucky?"; sign unclear.
+Also built (not packaged): candidates/v21_mk_ft56 (no gate, lam 1), v21_mk_ft56L3 (no gate, lam 3).
+Plan (market has 0 slots left Mon): Tue slot 1 = v21 gate. Win -> keep it for the Final (Tue slot 3 / Wed). Loss ->
+v4 stays; the rate-only transfer fails, so try v21b or nothing.
+
+### Social round 3 (Mon ~11:45): ideas borrowed from the systems that work
+- power_grid's per-observable splice (exact: public = mean of per-observable scores): **v19d = adopters_a from v19c,
+  adopters_b from the v9 ensemble** (promised members' base churn x1.15-1.19). LORO 0.629 vs v19c 0.616; v9's b beats
+  v19c's b on 5/6 folds (+.011 +.003 -.054 +.078 +.086 +.031). Best of 7x7 splices, so some selection bias; the b gain
+  is broad. Built with modeling/templates/predict_blend.py (two complete sub-forecasters + blend.json); validated 88 s /
+  40 x 4,000; agreement with v19c 0.88 (a identical); no drift. **uploads/v19d_social-splice-a-v19c_b-v9.zip** = next
+  social test (expected public ~ +0.005..+0.013 if the b gain transfers; restore = v19c = submission/social_contagion).
+- hospital's FIFO waiting bins with patience: core v13 (fitting).
