@@ -593,3 +593,5 @@ v6 ablations (in-sample / LORO): no relationships 0.689/0.529 (most important hi
 no credibility 0.741/0.545, f0=0 0.738/0.522, 1-stage pipeline 0.734/0.546. Blends with v18 lower LORO (0.600).
 Lessons: physically fixed pool sizes and averaging over poorly identified parameters (support-squeeze cs 0-0.5 fits
 equally well) are what generalize; the best-training-objective start can be pathological out of sample (v10 fold 004).
+Neighborhood check of the v19c recipe (6-start ensembles, LORO): pools 300/230 0.609, **350/270 0.616 (v19c)**, 400/310 0.582
+(fold 004 .435); expectations off 0.565 (fold 004 .379) -> expectations is an active mechanism; v19c stays the candidate.
