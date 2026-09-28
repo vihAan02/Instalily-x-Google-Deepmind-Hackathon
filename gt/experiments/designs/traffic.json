@@ -1,0 +1,46 @@
+{
+ "system": "traffic",
+ "a": "submission/traffic",
+ "b": "candidates/_parts/traffic_v4/traffic",
+ "agreement": 0.8004689404909969,
+ "per_obs": [
+  0.7958439588465249,
+  0.818967352291928,
+  0.7626335249463033,
+  0.8244309258792315
+ ],
+ "segments": [
+  [
+   "recovery",
+   {},
+   25
+  ],
+  [
+   "freigh+signal+lane_c+cleara",
+   {
+    "clearance_effort": 0.025892771187783326,
+    "freight_priority": 0.9720301096269452,
+    "lane_closure": 0.5827486074783191,
+    "signal_timing": 0.1917008649496828
+   },
+   55
+  ],
+  [
+   "recovery",
+   {},
+   13
+  ],
+  [
+   "toll",
+   {
+    "toll": 1.0116815758489435
+   },
+   46
+  ],
+  [
+   "recovery",
+   {},
+   11
+  ]
+ ]
+}

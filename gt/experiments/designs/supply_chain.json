@@ -1,0 +1,54 @@
+{
+ "system": "supply_chain",
+ "a": "submission/supply_chain",
+ "b": "candidates/v12safe/supply_chain",
+ "agreement": 0.62515976377877,
+ "per_obs": [
+  0.6156031399654935,
+  0.6396460806937266,
+  0.6202300706770897
+ ],
+ "segments": [
+  [
+   "pulse",
+   {
+    "lead_time_buy": 0.28902061051003747,
+    "maintenance": 0.08643351074247707,
+    "order_quantity": 78.55540731543458,
+    "product_mix": 0.7302646787709294,
+    "production_effort": 1.4335706318737924,
+    "receiving_effort": 0.42873856444883574
+   },
+   52
+  ],
+  [
+   "recovery",
+   {},
+   27
+  ],
+  [
+   "pulse",
+   {
+    "lead_time_buy": 0.2756455896561114,
+    "maintenance": 0.04344487191984969,
+    "order_quantity": 78.44645747122578,
+    "product_mix": 0.7430571262027222,
+    "production_effort": 1.4866137495575142,
+    "receiving_effort": 0.4094696535087805
+   },
+   49
+  ],
+  [
+   "recovery",
+   {},
+   15
+  ],
+  [
+   "order_",
+   {
+    "order_quantity": 62.59537990123242
+   },
+   7
+  ]
+ ]
+}

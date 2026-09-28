@@ -1,0 +1,38 @@
+{
+ "system": "wildlife",
+ "a": "submission/wildlife",
+ "b": "candidates/_parts/wl_gb/wildlife",
+ "agreement": 0.5576683358357154,
+ "per_obs": [
+  0.512348595223855,
+  0.5898868822020265,
+  0.5578251657764455,
+  0.5706127001405349
+ ],
+ "segments": [
+  [
+   "recovery",
+   {},
+   25
+  ],
+  [
+   "corrid",
+   {
+    "corridor_access": 0.9343571506229135
+   },
+   60
+  ],
+  [
+   "recovery",
+   {},
+   15
+  ],
+  [
+   "habita",
+   {
+    "habitat_protection": 0.1330671954146151
+   },
+   50
+  ]
+ ]
+}

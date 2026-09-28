@@ -1,0 +1,44 @@
+{
+ "system": "hospital_queue",
+ "a": "candidates/v15/hq_gb100",
+ "b": "candidates/v12/hospital_queue",
+ "agreement": 0.3915919707692262,
+ "per_obs": [
+  0.44499417511662115,
+  0.19837505400495292,
+  0.5314066831861045
+ ],
+ "segments": [
+  [
+   "electi",
+   {
+    "elective_scheduling": 14.442446080386835
+   },
+   33
+  ],
+  [
+   "recovery",
+   {},
+   33
+  ],
+  [
+   "diagno",
+   {
+    "diagnostic_allocation": 0.6894924315118969
+   },
+   29
+  ],
+  [
+   "recovery",
+   {},
+   39
+  ],
+  [
+   "electi",
+   {
+    "elective_scheduling": 18.104302688450197
+   },
+   16
+  ]
+ ]
+}

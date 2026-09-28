@@ -1,0 +1,36 @@
+{
+ "system": "epidemic",
+ "a": "candidates/_parts/epi_gb/epidemic",
+ "b": "candidates/_parts/epi_teachLE/epidemic",
+ "agreement": 0.4518611418028732,
+ "per_obs": [
+  0.44132433064024296,
+  0.4623979529655034
+ ],
+ "segments": [
+  [
+   "mask_m",
+   {
+    "mask_mandate": 0.9963012608980218
+   },
+   49
+  ],
+  [
+   "recovery",
+   {},
+   31
+  ],
+  [
+   "mask_m",
+   {
+    "mask_mandate": 0.7815157007059477
+   },
+   50
+  ],
+  [
+   "recovery",
+   {},
+   20
+  ]
+ ]
+}
