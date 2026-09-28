@@ -702,3 +702,10 @@ system scores 0.
 - LORO re-scored on eval-like steps only (controls at 0 or 70-100% of the pulse, like scored episodes): same ranking.
   v18 0.541 | v19c 0.614 (a .604, b .625) | v9 0.610 (b .654) | v19b 0.612 | v13 0.603 | v11 0.600 | Na400 0.589 |
   v12 0.585 -> v19d splice ~0.629 on either measure. v19d remains the social test.
+- epidemic's teacher-GRU recipe with v19c as teacher (per fold: pretrained on 24 x 1,500-step rollouts of that fold's own
+  top-3 v19c fits, fine-tuned on the other 5 runs, 3 seeds; experiments/soc_teach_eval.py): GRU alone LORO 0.491; mix
+  with v19c at GRU weight 0.25 / 0.5 / 0.75 -> 0.596 / 0.564 / 0.530 (v19c alone 0.616). Helps 001/002 (+.04-.05 at 0.25),
+  hurts 003-006 -> no. (Full-data seeds exist: modeling/gru_models/social_contagion_tv19c_fall_s*.joblib, unused.)
+**Round summary:** borrowed ideas tried = per-observable splice (power: WIN locally, v19d), FIFO + patience (hospital:
+no), teacher-GRU (epidemic: no), startup down-weighting (ad: no), pool/mechanism selection (hospital: done in v19c).
+Best local social = v19d 0.629; next information comes from its public score.
