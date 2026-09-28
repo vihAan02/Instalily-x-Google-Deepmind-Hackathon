@@ -522,3 +522,14 @@ Refits (same structure as live, new run added to training; run 005 kept out as a
   fit, GRU5 (v4 recipe) and teachLE (same teachers, fine-tuned on runs 1-5) retrained with run 005. Agreement with live
   0.93; run 004 0.839 vs 0.834; run 005 (now in-sample) 0.922 vs 0.513. No clean holdout left for epidemic.
 - **Monday slot-1 package:** uploads/v18_MON-slot1_market-gru10-run006_epi-refresh-run005.zip (market + epidemic).
+
+### v16s / v17h public results (Sun ~21:40, last Sun slot for social and hospital)
+| System | best | tonight | delta | lesson |
+|---|---|---|---|---|
+| social_contagion | 0.5983 (v15c) | 0.5922 | -0.006 | GRU part retrained with run 006 = worse (holdout run 005 had said 0.402 vs 0.411) |
+| hospital_queue | 0.7486 (v15) | 0.7400 | -0.009 | gb refit with run 006 = worse (run 005 had said 0.742 vs 0.747) |
+Lesson: a new run as training data is not automatically good (social gb +0.044, social GRU -0.006, hospital gb -0.009);
+the holdout-run direction was right all three times -> trust candidates only with a clean holdout gain (market: +0.20).
+Sunday standing ends with social 0.5922 / hospital 0.7400; peaks unchanged (submission/, mean 0.7535).
+**Monday slot-1 package** (replaces the earlier 2-system zip): uploads/v18_MON-slot1_market-epi-tests_social-hosp-restore.zip
+= market GRU10 with run 006 (test), epidemic refresh with run 005 (test, no clean holdout), social + hospital exact restores.
