@@ -511,3 +511,10 @@ Refits (same structure as live, new run added to training; run 005 kept out as a
 - hospital gb v2h_h refit on 6 runs (in 0.75 gb + 0.25 v3): run 006 0.634 vs 0.617 (in-sample), run 005 tie; agreement
   with live 0.91 -> uploads/v17h_hospital-gb-refit-run006.zip (Sun slot 3).
 - running: epidemic gb refit runs 1-3+005, wildlife GRU r1235 (batched trainer).
+- epidemic gb refit on runs 1-3 + 005 (fitnp, proxy sigma like v2): params stay close to v2 (beta 1.28->1.35, gamma
+  0.41->0.45; the Thu 4-run refit had jumped to 2.10/0.99 and lost) -> the mask-alone run is consistent with v2 physics.
+  Live structure with only the gb params swapped: agreement 0.99, run 004 0.834 -> 0.839 (candidates/v17_epi_gb1235).
+  Retraining both GRU members with run 005 (v4 recipe GRU5 + teachLE recipe; gru_teach.py --norm pins the live bundle's
+  center/scale so the seeds can replace members).
+- wildlife GRU r1235 (batched trainer, runs 1-3 + 005): holdout run 004 0.541 vs live 0.540 (tie); agreement 0.90-0.93
+  -> low-priority Monday test (candidates/v17_wl_r1235).

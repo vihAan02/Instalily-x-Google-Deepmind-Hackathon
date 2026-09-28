@@ -29,11 +29,14 @@ class Teacher:
 
 
 def train_seed(system, seed, params_path, n_eps=24, T=800, epochs=1500, runs_sel=None, tag='teach', use_teacher=True,
-               core=None):
+               core=None, norm=None):
     """params_path: one params json, or several comma-separated (teacher ensemble: episodes split between them)."""
     spec = load_specs()[system]; controls = list(spec['bounds'])
     runs = [r for r in load_runs(system) if runs_sel is None or r['file'][2] in runs_sel]
     center, scale = norm_stats(spec, runs)
+    if norm:   # reuse a live bundle's normalization so the new seeds can replace members of that bundle
+        _m = joblib.load(Path(norm) / 'model.joblib')
+        center, scale = np.asarray(_m['center']), np.asarray(_m['scale'])
     teacher = None
     if use_teacher:
         files = str(params_path).split(',')
@@ -73,9 +76,11 @@ if __name__ == '__main__':
     p.add_argument('--tag', default='teach'); p.add_argument('--no-teacher', action='store_true')
     p.add_argument('--T', type=int, default=800); p.add_argument('--n-eps', type=int, default=24)
     p.add_argument('--core', default=None)
+    p.add_argument('--norm', default=None, help='bundle folder whose center/scale to reuse (e.g. submission/epidemic)')
     a = p.parse_args()
     if a.merge:
         merge(a.system, a.tag)
     else:
         train_seed(a.system, a.seed, a.params or ROOT / 'modeling' / 'greybox' / f'{a.system}_params.json',
-                   runs_sel=a.runs, tag=a.tag, use_teacher=not a.no_teacher, n_eps=a.n_eps, T=a.T, core=a.core)
+                   runs_sel=a.runs, tag=a.tag, use_teacher=not a.no_teacher, n_eps=a.n_eps, T=a.T, core=a.core,
+                   norm=a.norm)
