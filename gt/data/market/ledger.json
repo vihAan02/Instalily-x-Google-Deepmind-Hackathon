@@ -28,5 +28,11 @@
   "file": "005_valid150.json",
   "steps": 150,
   "remaining": 150
+ },
+ {
+  "time": "2026-09-27 21:08:38",
+  "file": "006_maxdis150.json",
+  "steps": 150,
+  "remaining": 0
  }
 ]

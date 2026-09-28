@@ -490,3 +490,24 @@ score -> targeted runs in never-measured single-control regimes are worth more t
 submission/social_contagion = v15c social (byte-identical). Peak mean **0.7535**. Slots left Sun: social 1, hospital 1,
 ad/power/reservoir/supply/traffic 2, epidemic/market/wildlife 0.
 
+
+### Sun ~21:05 — max-disagreement fresh runs (user ran research/run_designs.py; 150 steps each)
+Designs from tools/design_search.py (random eval-like schedules from reset, pick min agreement of two competing models):
+market 006_maxdis150 (interest rate alone x2; budget now 0), hospital 006_maxdis150 (elective alone / diagnostic alone;
+budget 0), epidemic 005_maxdis150 (mask alone x2; 150 left), wildlife 005_maxdis150 (corridor alone / low habitat; 150 left).
+Scores on the new runs (unseen by every model), calibrated sigma:
+- market: live GRU5 0.580 (price 0.21) | GRU10 same recipe 0.586 | grey-box alone 0.761 (price 0.645). Truth: rate
+  alone drops price 104 -> 78 and it does NOT recover in 40 recovery steps (after rate+tax pulses it did) -> tax likely
+  suppresses the trend-following investors; the GRU never saw rate without tax.
+- hospital: live (0.75 gb + 0.25 v3) 0.617 | gb alone 0.545 | old v3 0.393 -> keep the mix; drop the gb-only test.
+- epidemic: gb alone 0.758 | live mix 0.513 | v15 teacher mix 0.500 | GRU5 0.412 | teachLE 0.472.
+- wildlife: v15 predator splice 0.714 | live 0.672 | gb alone 0.642 -- but that splice LOST 0.052 publicly tonight.
+=> designed runs over-reward physics models (short, from reset, chosen where models differ): do NOT use them to pick
+models. What transferred for social was using the new run as TRAINING data inside the live structure.
+Refits (same structure as live, new run added to training; run 005 kept out as a holdout where it exists):
+- market GRU10, v4 recipe, runs 1-4 + 006: on holdout run 005 **0.820 vs live 0.619** (price 0.703 vs 0.292; GRU10
+  without the new run 0.654). run 005's first segment is nearly rate-only. -> uploads/v17m_market-gru10-with-run006.zip
+  (Monday slot 1; market has 0 Sun slots).
+- hospital gb v2h_h refit on 6 runs (in 0.75 gb + 0.25 v3): run 006 0.634 vs 0.617 (in-sample), run 005 tie; agreement
+  with live 0.91 -> uploads/v17h_hospital-gb-refit-run006.zip (Sun slot 3).
+- running: epidemic gb refit runs 1-3+005, wildlife GRU r1235 (batched trainer).
