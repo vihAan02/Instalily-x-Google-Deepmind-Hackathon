@@ -1,0 +1,1 @@
+epidemic r12345 seed 3 done on ['001_probe.json', '002_recovery_spacing.json', '003_random800.json', '004_sustain300.json', '005_maxdis150.json']

@@ -1,0 +1,7 @@
+   start 0: in-sample score 0.7348 (3s, nfev 32)
+   start 1: in-sample score 0.7727 (6s, nfev 62)
+   start 2: in-sample score 0.7845 (8s, nfev 81)
+   start 3: in-sample score 0.7845 (7s, nfev 73)
+   start 4: in-sample score 0.7724 (6s, nfev 59)
+   start 5: in-sample score 0.7808 (8s, nfev 82)
+wrote /Users/vihaank/Desktop/deepmind hackathon/gt/modeling/greybox/wildlife_params_all5.json {'Fmax_n': 1827.7711984918783, 'Fmax_s': 1758.088526126273, 'renew': 0.013377881489072874, 'hab_n': 0.5986943799059714, 'hab_s': 0.4285998128682448, 'eat': 0.9999999999999999, 'K': 111.14847789947599, 'birth': 0.15741105911421602, 'pdeath': 0.03756934655258864, 'attack': 0.0107964757164348, 'shelter': 0.9499999999999998, 'conv': 0.021546542148021916, 'ydeath': 0.028231656154952454, 'crowd_y': 0.004368202389148138, 'imm': 0.05744747954483396, 'hunt_n': 0.4285084624476648, 'hunt_eff': 2.9999999999999996, 'hunt_k': 92.77871219932483, 'mig_x': 0.055412149800849346, 'mig_y': 0.027711089816165255, 'travel': 0.0541754414345537, 'f0': 0.9999999999999999}

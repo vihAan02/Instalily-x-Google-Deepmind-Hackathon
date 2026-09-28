@@ -1,0 +1,8 @@
+social_contagion_core_v2: 1 fits in 54s (starts 6, nfev 300, prior_w 3.0)
+  in-sample 001_probe.json: 0.710 [0.711 0.709]
+  in-sample 002_recovery_spacing.json: 0.750 [0.736 0.763]
+  in-sample 003_random800.json: 0.722 [0.731 0.714]
+  in-sample 004_sustain300.json: 0.654 [0.475 0.833]
+  in-sample 005_valid150.json: 0.745 [0.732 0.758]
+social_contagion_core_v2 IN-SAMPLE mean 0.716  (53s)
+{"fi_a": 0.0, "fi_b": 0.0557, "i_lo": 1.79995, "i_w": 1.99927, "seed_eff": 0.00291, "split_a": 0.75817, "wom_a": 0.01874, "wom_b": 0.02373, "p0": 0.00157, "rel_gain": 0.01891, "rel_tau": 233.78378, "cross": 0.00197, "ia": 0.52253, "ip": 1.74493, "W": 79.99071, "load": 0.0, "onb": 0.17413, "cb": 0.02054, "kg": 0.0341, "gp": 0.85983, "rec": 0.05932, "f0": 0.39003, "k0": 0.09553, "Na": 420.0, "Nb": 323.0}

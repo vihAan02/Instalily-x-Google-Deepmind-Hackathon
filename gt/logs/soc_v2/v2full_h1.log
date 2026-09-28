@@ -1,0 +1,2 @@
+social_contagion_core_v2: 1 fits in 38s (starts 8, nfev 300, prior_w 1.0)
+social_contagion_core_v2 HORIZON200 all 0.549 per-obs [0.537 0.561] eval-like 0.589  [001 0.600, 002 0.655, 003 0.522, 004 0.522]  (38s)

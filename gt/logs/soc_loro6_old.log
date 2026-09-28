@@ -1,0 +1,8 @@
+social_contagion_core: 6 fits in 24s (starts 3, nfev 200, prior_w 1.0)
+  loro 001_probe.json: 0.572 [0.614 0.531]
+  loro 002_recovery_spacing.json: 0.478 [0.577 0.379]
+  loro 003_random800.json: 0.476 [0.518 0.434]
+  loro 004_sustain300.json: 0.368 [0.225 0.51 ]
+  loro 005_valid150.json: 0.456 [0.449 0.464]
+  loro 006_single150.json: 0.480 [0.437 0.523]
+social_contagion_core LORO mean 0.472 step-weighted 0.470 per-obs [0.47  0.474]

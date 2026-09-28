@@ -1,0 +1,23 @@
+social_contagion_core: 13 fits in 95s (starts 4, nfev 200, prior_w 1.0)
+social_contagion_core HORIZON200 all 0.415 per-obs [0.505 0.325] eval-like 0.469  [001 0.511, 002 0.370, 003 0.401, 004 0.528]  (20s)
+  loro 001_probe.json: 0.621 [0.63  0.612]
+  loro 002_recovery_spacing.json: 0.526 [0.454 0.599]
+  loro 003_random800.json: 0.455 [0.507 0.403]
+  loro 004_sustain300.json: 0.331 [0.318 0.344]
+  loro 005_valid150.json: 0.448 [0.445 0.452]
+social_contagion_core LORO mean 0.476 step-weighted 0.470 per-obs [0.471 0.482]
+social_contagion_core SPREAD subsets ['123', '1234', '12345', '1235', '345', '2345', '1245']: pairwise agreement all 0.564  t>=800 0.563  min 0.457;  long-run level (t>=1000) rel. std per obs [0.056 0.053]
+   123    mean level t>=1000 [109.4  95.9]  max [193.5 173.8]  finite True
+   1234   mean level t>=1000 [117.3  88.1]  max [241.5 152.9]  finite True
+   12345  mean level t>=1000 [112.7  88.3]  max [212.7 153.7]  finite True
+   1235   mean level t>=1000 [111.4  98.8]  max [195.4 171.6]  finite True
+   345    mean level t>=1000 [125.6  91.7]  max [212.3 150.2]  finite True
+   2345   mean level t>=1000 [112.4  87.7]  max [210.9 150.1]  finite True
+   1245   mean level t>=1000 [106.   84.6]  max [239.5 146.6]  finite True
+   123: {"Na": 403.2934, "Nb": 455.1227, "seed_eff": 0.0163, "split_a": 0.8833, "wom_a": 0.0415, "wom_b": 0.039, "bridge_eff": 0.0096, "inc_attr": 0.0, "cap": 7.3708, "load": 0.0, "onb": 0.035, "churn0": 0.0204, "churn_gap": 0.0554, "tau_e": 23.74, "inc_ret": 0.0, "reconsider": 0.2, "gap_pow": 0.6641}
+   1234: {"Na": 1046.6063, "Nb": 767.2461, "seed_eff": 0.0017, "split_a": 0.6971, "wom_a": 0.0658, "wom_b": 0.0708, "bridge_eff": 0.015, "inc_attr": 0.0, "cap": 30.8407, "load": 0.0309, "onb": 0.0797, "churn0": 0.0489, "churn_gap": 0.0541, "tau_e": 30.3308, "inc_ret": 0.0, "reconsider": 0.0894, "gap_pow": 1.091}
+   12345: {"Na": 515.7227, "Nb": 416.4101, "seed_eff": 0.012, "split_a": 0.748, "wom_a": 0.0462, "wom_b": 0.0522, "bridge_eff": 0.0256, "inc_attr": 0.0, "cap": 9.0664, "load": 0.0, "onb": 0.0295, "churn0": 0.0248, "churn_gap": 0.0593, "tau_e": 30.974, "inc_ret": 0.0, "reconsider": 0.2, "gap_pow": 0.7991}
+   1235: {"Na": 449.4483, "Nb": 510.3926, "seed_eff": 0.016, "split_a": 0.9095, "wom_a": 0.0481, "wom_b": 0.0462, "bridge_eff": 0.0131, "inc_attr": 0.0, "cap": 8.2814, "load": 0.0, "onb": 0.0292, "churn0": 0.0229, "churn_gap": 0.0577, "tau_e": 26.0531, "inc_ret": 0.0, "reconsider": 0.2, "gap_pow": 0.6809}
+   345: {"Na": 549.5955, "Nb": 419.7152, "seed_eff": 0.015, "split_a": 0.7287, "wom_a": 0.0556, "wom_b": 0.0586, "bridge_eff": 0.0005, "inc_attr": 0.0, "cap": 14.7658, "load": 0.0192, "onb": 0.0211, "churn0": 0.0215, "churn_gap": 0.0483, "tau_e": 38.3511, "inc_ret": 0.0, "reconsider": 0.0734, "gap_pow": 0.8609}
+   2345: {"Na": 454.3218, "Nb": 355.9458, "seed_eff": 0.0152, "split_a": 0.7604, "wom_a": 0.0399, "wom_b": 0.0481, "bridge_eff": 0.0214, "inc_attr": 0.0, "cap": 15.5117, "load": 0.0238, "onb": 0.0244, "churn0": 0.0192, "churn_gap": 0.0559, "tau_e": 36.6786, "inc_ret": 0.0, "reconsider": 0.2, "gap_pow": 0.9149}
+   1245: {"Na": 607.2934, "Nb": 411.517, "seed_eff": 0.0025, "split_a": 0.7498, "wom_a": 0.0483, "wom_b": 0.0582, "bridge_eff": 0.0, "inc_attr": 0.1161, "cap": 18.277, "load": 0.0107, "onb": 0.0993, "churn0": 0.038, "churn_gap": 0.0497, "tau_e": 21.697, "inc_ret": 0.0232, "reconsider": 0.1698, "gap_pow": 1.3809}

@@ -1,0 +1,8 @@
+scv2d: 1 fits in 98s (starts 4, nfev 300, prior_w 1.0)
+  in-sample 001_probe.json: 0.739 [0.761 0.717]
+  in-sample 002_recovery_spacing.json: 0.743 [0.747 0.74 ]
+  in-sample 003_random800.json: 0.730 [0.739 0.721]
+  in-sample 004_sustain300.json: 0.654 [0.493 0.815]
+  in-sample 005_valid150.json: 0.709 [0.673 0.745]
+scv2d IN-SAMPLE mean 0.715  (97s)
+{"Na": 636.12141, "Nb": 513.24856, "seed_eff": 0.00161, "split_a": 0.76818, "wom": 0.03596, "p0": 0.00059, "bridge_eff": 0.0, "rel_gain": 0.00273, "rel_tau": 462.04739, "cross": 0.00681, "ia": 0.20773, "W": 36.69387, "load": 0.06654, "onb": 0.17831, "cu": 0.03095, "ci": 0.03585, "kg": 0.03349, "gp": 0.83355, "ke": 0.00314, "tau_e": 30.71643, "rec": 0.05085, "ir": 0.02171, "f0": 0.3517, "k0": 0.09678}

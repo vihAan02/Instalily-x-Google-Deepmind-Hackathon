@@ -1,0 +1,6 @@
+epidemic          live weights {'gb': 0.5, 'gru': 0.5}  agreement t<800 -> t>=800:  gb~gru: 0.69 -> 0.70
+social_contagion  live weights {'gb': 0.75, 'gru': 0.25}  agreement t<800 -> t>=800:  gb~gru: 0.46 -> 0.41
+hospital_queue    live weights {'fm_et': 0.25, 'gru': 0.75}  agreement t<800 -> t>=800:  fm_et~gru: 0.67 -> 0.68
+traffic           live weights {'fm_et': 0.375, 'gru': 0.625}  agreement t<800 -> t>=800:  fm_et~gru: 0.84 -> 0.79
+power_grid        live weights {'fm_et': 0.125, 'fm_hgb': 0.375, 'gru': 0.5}  agreement t<800 -> t>=800:  fm_et~fm_hgb: 0.82 -> 0.82  fm_et~gru: 0.78 -> 0.79  fm_hgb~gru: 0.77 -> 0.77
+wildlife          live weights {'fm_hgb': 0.25, 'gru': 0.75}  agreement t<800 -> t>=800:  fm_hgb~gru: 0.75 -> 0.74

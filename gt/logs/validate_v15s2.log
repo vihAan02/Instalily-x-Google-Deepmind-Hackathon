@@ -1,0 +1,4 @@
+OK   hospital_queue    load 0.07s run 10.1s proj 10s 
+OK   wildlife          load 0.05s run 8.3s proj 8s 
+OK   epidemic          load 0.03s run 20.9s proj 21s 
+OK   social_contagion  load 0.01s run 16.4s proj 16s 

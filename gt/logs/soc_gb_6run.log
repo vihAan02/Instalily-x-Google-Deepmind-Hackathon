@@ -1,0 +1,7 @@
+   start 0: in-sample score 0.6102 (12s, nfev 115)
+   start 1: in-sample score 0.6077 (20s, nfev 200)
+   start 2: in-sample score 0.5234 (6s, nfev 64)
+   start 3: in-sample score 0.6102 (7s, nfev 76)
+   start 4: in-sample score 0.6080 (5s, nfev 53)
+   start 5: in-sample score 0.5229 (4s, nfev 44)
+wrote /Users/vihaank/Desktop/deepmind hackathon/gt/modeling/greybox/social_contagion_params_6run.json {'Na': 799.7595135854529, 'Nb': 598.0269251050559, 'seed_eff': 0.002273718989038919, 'split_a': 0.7326073232504067, 'wom_a': 0.06410938407232682, 'wom_b': 0.06834145488361916, 'bridge_eff': 0.008874369100518293, 'inc_attr': 1.9112862391237864e-08, 'cap': 26.392631380926286, 'load': 0.02477913779816937, 'onb': 0.0900256910733312, 'churn0': 0.04827111632784571, 'churn_gap': 0.05116890910766577, 'tau_e': 24.227381303436555, 'inc_ret': 0.05320047632222208, 'reconsider': 0.11483199044553928, 'gap_pow': 1.1350714959895352}

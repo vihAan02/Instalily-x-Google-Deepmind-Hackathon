@@ -1,0 +1,10 @@
+social_contagion_core_v3: 1 fits in 27s (starts 4, nfev 200, prior_w 1.0)
+  in-sample 001_probe.json: 0.611 [0.596 0.625]
+  in-sample 002_recovery_spacing.json: 0.648 [0.665 0.63 ]
+  in-sample 003_random800.json: 0.497 [0.563 0.43 ]
+  in-sample 004_sustain300.json: 0.766 [0.679 0.852]
+  in-sample 005_valid150.json: 0.555 [0.555 0.555]
+  in-sample 006_single150.json: 0.459 [0.31  0.608]
+social_contagion_core_v3 IN-SAMPLE mean 0.589  (26s)
+{"La": 74.22209, "Lb": 57.78228, "r_o": 0.01842, "f0": 0.69821, "k0": 0.07066, "seed_eff": 0.3, "split_a": 0.50677, "g_br": 0.54397, "ia": 5.0, "ip": 2.17577, "Ka": 415.36558, "Kb": 178.45014, "W": 79.99326, "load": 0.09897, "onb": 0.03327, "qa": 0.00558, "phi": 1.0, "cs_a": 0.01406, "cs_b": 0.00433, "kg": 0.08425, "gp": 1.01295, "rec": 0.03239}
+wrote modeling/greybox/social_contagion_params_v3.json
