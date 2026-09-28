@@ -476,3 +476,8 @@ live v4 0.559 (a .568 b .550) | v4 grey-box part alone 0.498 (peak 160, b drifts
 - uploads/v16_FINAL_all10_peak_set.zip = submission/ as of now (all 10 verified byte-identical to their peak uploads:
   9 from v14, hospital from v15; validated). Monday-12:00 safety net; rebuild Monday morning with tonight's winners
   (ad fix, social blend50 if it wins).
+Social refits with run 006 (old core, fitnp build --calsig; in-sample 0.61-0.62 = the old structure cannot reproduce
+006's shape): v16 candidates, scored on run 006 (NOT out-of-sample: each saw 006): live 0.559 | 0.75 gb(6-run) +
+0.25 v4 GRU 0.579 | 0.75 gb(runs 1-4+6) + 0.25 GRU 0.585 | splice live-a + blend50-b 0.591. Refit lowers the
+zero-control long-run level (run 002 continued: live 115/103 -> 101/88). History warns: social refits on more runs lost
+publicly twice (v2.1, v5) -> test on Monday, not in Sunday's last slot.

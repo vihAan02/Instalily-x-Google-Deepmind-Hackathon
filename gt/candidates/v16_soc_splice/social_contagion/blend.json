@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {
+   "dir": "p0",
+   "w": {
+    "adopters_a": 1.0,
+    "adopters_b": 0.5
+   },
+   "src": "submission/social_contagion"
+  },
+  {
+   "dir": "p1",
+   "w": {
+    "adopters_a": 0.0,
+    "adopters_b": 0.5
+   },
+   "src": "candidates/v12/social_contagion"
+  }
+ ]
+}
