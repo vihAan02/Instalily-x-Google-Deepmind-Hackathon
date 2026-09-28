@@ -437,3 +437,15 @@ forecasters with per-observable weights).
 | social_contagion | 50/50 blend of live v4 and v12 v2 core (zero-control level ~94/83) | hedge between two models that bracket the data; agreement 0.56 |
 | market | live GRU5 on price+depth, grey-box v12 params on volume | LORO volume gb 0.850 vs GRU 0.811; agreement 0.95 |
 Slot 3 tonight = restore the peak for any system that comes back worse.
+
+### v15 public results (Sun ~20:40, slot 2; uploads/v15_hosp-gb75_wl-predgb_epi-teachmix_mk-volgb.zip)
+| System | best before | v15 | delta | lesson |
+|---|---|---|---|---|
+| hospital_queue | 0.6879 (v3) | **0.7486** | +0.061 | grey-box v2h_h (handover only) 0.75 + live 0.25 -> NEW BEST; physics transferred |
+| epidemic | 0.7459 (v13b) | 0.7448 | -0.001 | adding the v6 teacher-GRU = tie/slightly worse |
+| market | 0.6457 (v4) | 0.6364 | -0.009 | exact splice: grey-box VOLUME is worse publicly by ~0.028 (per-obs) |
+| wildlife | 0.7819 (v9) | 0.7299 | -0.052 | exact splice: grey-box PREDATORS worse by ~0.10 each (per-obs); LORO said +0.03-0.06 |
+Hospital peak 0.7486 -> submission/hospital_queue (byte-identical to the v15 zip). Peak mean 0.7491.
+Next: uploads/v15b_restore-epi-mk-wl_social-blend50.zip (slot 3 for epidemic/market/wildlife = exact v14 restores;
+social slot 2 = blend50 test). Hospital keeps its last Sun slot (pure grey-box test goes Mon slot 1).
+
