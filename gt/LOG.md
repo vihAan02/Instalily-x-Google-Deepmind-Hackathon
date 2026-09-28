@@ -611,3 +611,15 @@ market restore scores).
 From 12:00 (Final tab): **uploads/v20_FINAL_all10_peak_set.zip** = submission/ (all 10 validated; 6 untouched systems
 byte-identical to v16_FINAL; social/epidemic/hospital = v18c; market = v4). Slots after both: market 0, social/epi/hosp 1,
 others 2 -> one public social test left today.
+
+### Social round 2 (Mon ~11:00, local only) — nothing beats v19c; keep it, don't spend the social slot on these
+Noise level: the v19c recipe rerun with 11 starts gives top-k ensembles 0.602-0.610 (v19c's 6-start set: 0.616) ->
+recipe LORO ~0.61 +- 0.01, matching public 0.6189.
+| variant (all: pools 350/270, dfrac 0, credibility off) | ens6 LORO | folds 001-006 |
+|---|---|---|
+| v19c (v8) | 0.616 | .646 .702 .579 .567 .723 .480 |
+| v11: separate incentive response for outreach vs word of mouth (warm / cold) | 0.592 / 0.562 | 006 drops to .38-.42 |
+| v9: promised members' base churn x(1+cpx), fit cpx 0.19 | 0.614 | .637 .689 .521 .607 .728 .501 (004/006 up, 003 down) |
+| blends of v19c / v9 / v19b | 0.615-0.617 | within noise |
+Weak folds 004/006 (fresh-start sustained seeding) under-predict a by 15-19; bigger pools do not fix it (N400 fold 004
+.435). Probably needs data the budget no longer allows (social steps = 0).
