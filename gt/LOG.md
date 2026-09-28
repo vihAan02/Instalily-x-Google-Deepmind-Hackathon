@@ -481,3 +481,12 @@ Social refits with run 006 (old core, fitnp build --calsig; in-sample 0.61-0.62 
 0.25 v4 GRU 0.579 | 0.75 gb(runs 1-4+6) + 0.25 GRU 0.585 | splice live-a + blend50-b 0.591. Refit lowers the
 zero-control long-run level (run 002 continued: live 115/103 -> 101/88). History warns: social refits on more runs lost
 publicly twice (v2.1, v5) -> test on Monday, not in Sunday's last slot.
+
+### v15c public results (Sun ~21:00; slot 3 for epidemic/market/wildlife, slot 2 for social)
+Restores exact: epidemic 0.7459, market 0.6457, wildlife 0.7819. **social_contagion 0.5541 -> 0.5983 (+0.044), NEW BEST**
+= live v4 structure (0.75 old grey-box + 0.25 v4 GRU5) with the grey-box refit on runs 1-4 + 006 (excl. 005).
+The fresh max-disagreement run (006: seeding alone / bridge alone / zero) is the first social data that moved the public
+score -> targeted runs in never-measured single-control regimes are worth more than more runs of known regimes.
+submission/social_contagion = v15c social (byte-identical). Peak mean **0.7535**. Slots left Sun: social 1, hospital 1,
+ad/power/reservoir/supply/traffic 2, epidemic/market/wildlife 0.
+
