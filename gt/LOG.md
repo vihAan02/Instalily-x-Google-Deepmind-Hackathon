@@ -413,14 +413,27 @@ by the Claude session limit before writing code (resume or restart); simulator s
 user to run gateway commands themselves (auto-mode classifier blocks them) — the social agent listed the most
 informative continuation experiments (zero controls after t=800) in this log's Sat entries.
 
-## Sun Sep 27 — v14 public result (slot 1 of 3 for all 10)
-Uploaded uploads/v14_all10_peak_set.zip (full peak set). Every system scored exactly its recorded peak:
-ad 0.8681, epidemic 0.7459, hospital 0.6879, market 0.6457, power 0.7647, reservoir 0.8088, social 0.5541,
-supply 0.7814, traffic 0.7915, wildlife 0.7819 -> live mean **0.7430** (= peak). 2 slots left today per system.
-Goal set by the user for tonight: every system at 0.75-0.80. Gaps: social -0.20, market -0.10, hospital -0.06,
-epidemic -0.004.
-
 ### v14 public results (Sun Sep 27 after midnight, slot 1 for all 10 — the full peak set was uploaded)
 Every system scored exactly its peak (deterministic models, identical files): ad 0.8681, epidemic 0.7459,
 hospital 0.6879, market 0.6457, power 0.7647, reservoir 0.8088, social 0.5541, supply 0.7814, traffic 0.7915,
 wildlife 0.7819. **Live mean 0.7430 = all-time peak.** Slots left Sun: 2 per system.
+Goal set by the user for Sun night: every system at 0.75-0.80 (gaps: social -0.20, market -0.10, hospital -0.06).
+
+### Sun Sep 27 evening — diagnosis and v15 slot-2 candidates (candidates/v15s2/)
+**Social diagnosis:** with all controls at zero the live model (v4) settles at 115/103 adopters, the v2 core at 73/63;
+run 002's zero-control tail points to ~93/75. That ~40-adopter (~4 sigma) disagreement covers every recovery stretch
+of every scored episode -> likely why every social model has scored 0.49-0.55. The models also disagree within 50
+steps of continuing runs 003/004 (e.g. run 003 +50: live 68, v2 117). **User approved (Sun ~20:10)** spending the
+last social 150 + hospital 150 + market 150 steps on continuations past the runs' ends: research/sun_cont.py
+(`--probe` = 1 social step first; user runs it, the auto-mode classifier blocks gateway calls from Claude).
+New tools: tools/score_cont.py (score folders on continuation steps only), GT_EXTEND=1 makes load_runs append
+continuations to their base runs (proxy sigma unaffected), modeling/templates/predict_blend.py (average complete
+forecasters with per-observable weights).
+| System | slot-2 candidate | local evidence |
+|---|---|---|
+| hospital_queue | 0.75 grey-box v2h_h (handover only; paused agent's draft, 5-run fit) + 0.25 live v3 | LORO gb 0.694 / mix 0.695 vs live-analog 0.658; horizon200 mix 0.644 vs live-analog 0.632; agreement with live 0.72 |
+| wildlife | live GRU on prey, grey-box (wildlife_core, 4-run fit) on both predators | LORO per-obs predators gb 0.747/0.718 vs GRU 0.689/0.686; agreement 0.91 |
+| epidemic | 0.2 gb + 0.2 GRU5 + 0.2 teacher-GRU5 (v6) + 0.4 teachLE-GRU5 (live) | LORO equal 5-member mean 0.7265 vs v6 recipe 0.7205; agreement 0.975 |
+| social_contagion | 50/50 blend of live v4 and v12 v2 core (zero-control level ~94/83) | hedge between two models that bracket the data; agreement 0.56 |
+| market | live GRU5 on price+depth, grey-box v12 params on volume | LORO volume gb 0.850 vs GRU 0.811; agreement 0.95 |
+Slot 3 tonight = restore the peak for any system that comes back worse.
