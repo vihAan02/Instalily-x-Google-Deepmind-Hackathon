@@ -1,0 +1,19 @@
+{
+ "parts": [
+  {
+   "dir": "a_v19c",
+   "w": {
+    "adopters_a": 1.0,
+    "adopters_b": 0.0
+   }
+  },
+  {
+   "dir": "b_v9",
+   "w": {
+    "adopters_a": 0.0,
+    "adopters_b": 1.0
+   }
+  }
+ ],
+ "note": "per-observable splice: adopters_a = v19c (public 0.6189 total), adopters_b = v9 ensemble (LORO b 0.645 vs 0.619, better on 5/6 folds)"
+}

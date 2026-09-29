@@ -709,3 +709,50 @@ system scores 0.
 **Round summary:** borrowed ideas tried = per-observable splice (power: WIN locally, v19d), FIFO + patience (hospital:
 no), teacher-GRU (epidemic: no), startup down-weighting (ad: no), pool/mechanism selection (hospital: done in v19c).
 Best local social = v19d 0.629; next information comes from its public score.
+
+### Mon ~13:00-16:15 — ad_auction + reservoir optimization (two sub-agents, local only, 0 simulator steps)
+Predictions recorded BEFORE any public score. Details: docs/ad_auction/opt_mon.md, docs/reservoir/opt_mon.md.
+**reservoir -> uploads/v23r_res-physRD.zip** (candidates/v23r_res_physRD; validated 9 s / 40 x 4,000; quality GRU5 byte-identical
+to the peak). The peak's outflow "fouling" is really a level-dependent release cap (~4.6 + 0.39*sqrt(level), same in runs
+001-003); the peak drains level to 0 in long pulses (clip 186) while the truth settles ~260-320. Also: spill at 941 (observed
+mean in all 4 runs), inflow falls ~0.054 per 100 level, slow inflow term (depth vs release history not identified -> physRD
+averages both). LORO per obs level/inflow/outflow/quality: peak-like .860/.899/.881/.685 = 0.831 | physRD .959/.946/.961/.685
+= **0.888** (4/4 folds up). Agreement with peak 0.934, long runs finite, no drift. Judge 0.862-0.875; agent's estimate ~0.85
+(0.83-0.87). If it wins: slot 2 = uploads/v23r_res-capLiC.zip (same core without the slow term, LORO 0.877). Lose -> keep 0.8088.
+No-gain: GRU on level/outflow (.72/.74), more quality seeds, GRU with physics inputs, fouling state, startup down-weighting.
+Optional sim design (150 steps, worth <= +0.005): experiments/designs/reservoir.json.
+**ad_auction -> uploads/v23a_ad-seg3ens-b75.zip** (candidates/v23a_ad_seg3ens_b75; validated 15 s / 40 x 4,000) = 0.75 x new
+core experiments/ad_core_seg3.py (nested audience segments along targeting breadth, per-segment fatigue + commitment/cooldown
+pools, "unprepared" audience primed by won exposure ~35 steps; rival mechanism now active; mean of 2 fits from different basins)
++ 0.25 x the peak (with NaN guard). LORO 0.8695 vs peak 0.8323 (4/4 folds: .900/.903/.812/.958 vs .850/.849/.784/.927; per obs
+win/spend/conv .898/.861/.849 vs .886/.809/.803); h200 0.8885 (eval-like steps .906 vs .877); jittered refits agree 0.996,
+cold start same gain. Agreement with peak 0.915. Judge ~0.892; agent's estimate 0.88 +- 0.03. Main risk: bid-alone pulses with
+budget 20 (cap binds): new win 0.34 vs peak 0.45, no run covers it. Slot 2: A >= 0.871 -> uploads/v23a_ad-seg3ens.zip (pure,
+judge 0.891); A < 0.868 -> uploads/v23a_ad-guard.zip (= v16 file-for-file, exact 0.8681 + NaN guard). late100 is the local
+optimum of startup weightings (ramps/exp/75/150 all worse).
+**NaN guard is missing from submission/ad_auction and both Final zips (v20_FINAL, v20b_FINAL)** -> the Final ad entry must be
+rebuilt from a guarded folder (v23a winner or v23a_ad-guard).
+Optional sim design (150 steps, bid-alone regime, agreement 0.74): experiments/designs/ad_auction.json.
+
+### v23 public results (Mon ~16:30; ad slot 2, reservoir slot 2; uploads/v23a_ad-seg3ens-b75.zip + uploads/v23r_res-physRD.zip)
+| System | best before | v23 | delta | predicted (recorded before) | lesson |
+|---|---|---|---|---|---|
+| ad_auction | 0.8681 (v12) | **0.8939** | **+0.026** | judge 0.892, agent 0.88 +- 0.03 | seg3 core (segments + priming + rival) 0.75 + peak 0.25 -> NEW BEST; LORO +0.037 -> public +0.026 |
+| reservoir | 0.8088 (v13b) | **0.8423** | **+0.034** | judge 0.862-0.875, agent ~0.85 | level-dependent release cap etc. -> NEW BEST; LORO +0.057 -> public +0.034 |
+Both physics fixes transferred at ~60-70% of the local LORO gain (mechanisms seen directly in the data).
+Slots left Mon: ad 1, reservoir 1. Final tab still holds v20b (old ad without the NaN guard, old reservoir).
+Promoted by the user (Mon ~16:45): submission/ad_auction = v23a_ad_seg3ens_b75, submission/reservoir = v23r_res_physRD
+(byte-identical to the scored zips; previous versions moved to candidates/_prev_sub_ad_v12 and _prev_sub_res_v13b).
+**Final-tab package: uploads/v24_FINAL_all10_peak_set.zip** = submission/ (all 10 incl. market v4; social v19c). Identical to
+v20_FINAL except ad_auction and reservoir; all 10 validated from the zip (40 x 4,000). Peak mean 0.7558 -> **0.7617**.
+
+### v19d public result (Mon evening, social slot 2; uploads/v19d_social-splice-a-v19c_b-v9.zip) + Tue Final package
+| System | best before | v19d | delta | predicted (recorded before) | lesson |
+|---|---|---|---|---|---|
+| social_contagion | 0.6189 (v19c) | **0.6383** | **+0.019** | ~0.627 (0.619-0.632); LORO 0.629 vs 0.616 | per-observable splice (a = v19c, b = v9 ensemble) -> NEW BEST; transferred > 100% of the LORO gain |
+Also Mon evening: market restore uploaded (public 0.6457 = v4 again). Public Tue before uploads: ad 0.8939, epi 0.7485,
+hosp 0.7486, market 0.6457, power 0.7647, reservoir 0.8423, social 0.6383, supply 0.7814, traffic 0.7915, wildlife 0.7819
+= **0.7636 (all-time peak)**. submission/social_contagion = v19d (byte-identical to the scored zip); commit also records
+the Mon 16:45 ad/reservoir promotion (byte-identical to v23a_ad-seg3ens-b75 / v23r_res-physRD).
+**Final-tab package: uploads/v25_FINAL_all10_peak_set.zip** = submission/ = v24 with social v19d (only social differs;
+all 10 validated 40 x 4,000). Upload to the Final tab first thing Tue (Final had no market).
