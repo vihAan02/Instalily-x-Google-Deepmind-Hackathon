@@ -756,3 +756,95 @@ hosp 0.7486, market 0.6457, power 0.7647, reservoir 0.8423, social 0.6383, suppl
 the Mon 16:45 ad/reservoir promotion (byte-identical to v23a_ad-seg3ens-b75 / v23r_res-physRD).
 **Final-tab package: uploads/v25_FINAL_all10_peak_set.zip** = submission/ = v24 with social v19d (only social differs;
 all 10 validated 40 x 4,000). Upload to the Final tab first thing Tue (Final had no market).
+
+### Social round 4 (Tue Sep 29, local only, 0 simulator steps) — the objective was wrong, not just the structure
+**Framing change.** LORO scores our research runs, which are 150-800 steps and mostly transient. The scored
+episodes are 4,000 steps built by `eval_like`, and measuring 40 x 4,000 of them gives a very different mixture:
+
+| regime (controls above 20% of bound) | scored episodes | our 6 runs | importance weight |
+|---|---|---|---|
+| none (the all-zero reference recovery) | 48.9% | 28.0% | 1.75 |
+| seeding alone | 8.9% | 1.5% | 5.93 |
+| incentive alone | 10.1% | 5.0% | 2.02 |
+| bridge alone | 7.4% | 6.2% | 1.20 |
+| all three | 16.0% | 30.4% | 0.53 |
+| bridge+seeding | 3.3% | 16.2% | 0.20 |
+
+56% of scored steps are >= 50 steps after the last control change and 49% sit at the all-zero recovery action,
+so **the equilibrium map is most of the public score** while a plain least-squares fit optimises the joint-pulse
+transients. Two directly measured fixed points exist: run 004 holds 241.4/147.1 for 100 steps at (9, 2, 0.3),
+and run 006 holds adopters_b at 78.43 +- 0.40 for 90 steps at (0, 0, 0) with adopters_a decaying to 98.8 (tau 49).
+**The live model scores 0.545 on those two points** (zero-control -2.8/+5.4, pulse -10.5/+14.9, and b creeps from
+152 at t=200 to 162 by t=1000) - that is the cap on its public score, not its transient fit.
+
+New tools: `soc4.py --eq W` (steady-state pseudo-runs, one per measured fixed point, each carrying the weight of
+one average run x W; a spec read off a held-out run is dropped so LORO stays honest), `soc4.py --iw` (importance
+weighting to EVAL_MIX above), `soc4.py --ssw age,w`, `soc_eqcheck.py` (fixed points + 3,000-step drift vs the
+measured facts, one EQ SCORE), `soc_iwloro.py` (LORO, IW-LORO, zero-control and pulse subsets), `soc_vary.py`
+(which single parameter, varied per run, would reconcile the runs), `soc_search.py` / `soc_blend_fwd.py`
+(exhaustive / greedy per-observable blend search), `build_soc_splice.py` (candidate folder from two ensembles).
+
+**Diagnosis of the structure limit.** v8 fits each run ALONE at 0.858/0.855/0.861/0.938/0.875/0.949 (mean 0.889)
+but jointly at 0.726. `soc_vary.py` re-optimised every parameter per run with the rest frozen: the best single
+parameter buys +0.015 of that 0.16 gap (ex_tau, cs, wom_a, rec ~ +0.010-0.015 each). So no knob reconciles the
+runs - it needs structure, and the per-run fits differ in many parameters at once (different basins).
+
+| core / fit | in-sample | LORO | IW-LORO | EQ | note |
+|---|---|---|---|---|---|
+| v19c = v8 sN ens6 (live a-side) | 0.726 | 0.616 | 0.636 | 0.545 | baseline |
+| v9 ens6 (live b-side) | - | 0.614 | 0.626 | 0.525 | v19d splice = 0.629 LORO, public 0.6383 |
+| **v14** = v8 + the brief's three audiences (relationship-led / incentive-led / deliberative, each with its own pool, onboarding speed and churn), pools free | **0.789** | 0.547 | - | - | best joint in-sample ever for social (prev 0.743); Na ran to 1654 -> overfit |
+| v14, pools fixed 350/270, sdslow 1 | 0.756 | 0.586 | - | - | |
+| v14, + iaR 0, rR 0.15 (v14_sNs) | 0.744 | **0.637** | 0.644 | - | fold 006 .719 vs v19c .480; zero-control subset 0.725 vs 0.634 |
+| v15 = v8 + saturating outreach reach = s/(1+s/shalf), free bridge trade-off | 0.738 | 0.568 | **0.650** | - | best fold 003 (.619) and best IW-LORO of the unanchored cores |
+| v16 = v9 + separate lapsed (fast) and disappointed (slow) pools | 0.712 | 0.589 | 0.625 | - | no gain; the brief already implies ordinary leavers return at once |
+| v8, pools scanned Na 350-380 x Nb 235-270 | 0.72-0.73 | 0.583-0.614 | - | - | no pool beats 350/270 on LORO |
+| v8 + steady-state weighting (--ssw 40,3) | 0.719 | 0.587 | - | - | no |
+| **v8 + equilibrium anchors (--eq 1), 6-fit ensemble** | 0.725 | **0.633** | **0.645** | **0.666** | beats the live splice on all three judges as a single model |
+
+v14's free fit is informative even though it overfits: it wants a DIFFERENT audience mix per community
+("audiences mix differently" in the brief) and incentive-led members churning ~4x faster than relationship-led
+(independent support for v9's cpx). Each new mechanism wins a different fold - v15 fold 003, v8-pools fold 004,
+v14 fold 006 - and an exhaustive per-observable blend search over 8 candidates reaches only 0.638 LORO, so
+blending the unanchored cores is not the answer.
+
+**The equilibria and the transients genuinely conflict under this structure.** Re-fitting 15 of v8's parameters
+to hit both measured fixed points exactly is possible (99.0/78.4 and 241.4/147.1 reached to 0.1) but drops the
+run fit from 0.726 to 0.54, and no (Na, Nb) removes the tension. So `--eq` buys equilibrium accuracy at a price
+in transient accuracy, and the right trade-off is set by the step mixture above, not by LORO.
+
+### Market round 4 (Tue, local only, 0 simulator steps) — diagnosis, 3 new cores, and why 0.75 is out of reach
+Full write-up: **docs/market/opt_tue.md**. New tooling: experiments/mk_lab.py (ad_auction's fit recipe + `s14` judge =
+fit runs 001-004 only, so 005/006 are structural holdouts), mk_core_long.py (long-run sanity), mk_anchor.py (v4's own
+forecasts as anchor pseudo-data), mk_splice.py (per-observable blends into v4), mk_bank_runs.py (the 11 scored uploads
+scored on our runs). New cores: modeling/greybox/market_core_p1/p2/p3.py.
+- **The gap is all price.** Price noise is measurement noise (lag-1 autocorr of diffs -0.479, std 0.32 = 0.12 sigma),
+  so a perfect model scores ~0.91 on price. v4 scores price 0.90 in-sample but **0.29 / 0.21** on the fresh-reset runs
+  005/006; public 0.6457 decomposes as roughly price 0.35, volume 0.82, depth 0.77 (the v15 volume-only splice, -0.0093
+  public = -0.028 on volume, pins volume near 0.8). Price carries ~0.55 of recoverable score, volume+depth ~0.1 each.
+- **All 11 scored uploads share one large error.** Pairwise on 24 x 4,000-step episodes they agree 0.756 (0.32 sigma
+  apart) while averaging 0.613 publicly (0.63 sigma from truth): the truth is twice as far from the family as the
+  family is wide. Across-bank spread: price 1.09 sigma, depth 0.26, volume 0.09.
+- **No local statistic ranks market models like the board.** Spearman vs public (n=10): all six runs +0.53, eval-like
+  steps +0.59, runs 005+006 **-0.09**, 005+006 price **-0.11**. Calibration `public = 0.303*eval + 0.348`, residual sd
+  0.0176. **A locally perfect model (eval = 1.0) predicts public 0.65; 0.75 would need eval = 1.33.** The 0.75-0.80
+  target is not reachable for market from the data we have - the scored episodes charge us for behaviour our <=800-step
+  runs do not contain.
+- **Three new cores** built from mechanisms read off the data (order pipeline lag of 10-20 steps; finite replenishing
+  working cash - first pulse after a reset moves price 24-27, later pulses 4-6; the tax leaking cash out of the opening
+  burst, which is why 004's 200-step pulse moves price only -14; an adaptive fundamental that the tax stops repricing,
+  which is why 006 never recovers). s14 holdout price: v12 core 0.622, p2 0.478, p3 0.471, v4 0.251. p1 diverged
+  (gm > 1 self-amplifies the trend term; price -> -100 on 006) - fixed by bounding gm <= 0.9 in p2/p3.
+- **The trade-off is structural, and it points at v4.** Blending p3's price into v4 raises the 005/006 holdout
+  monotonically (price 0.251 -> 0.471) and lowers the eval-like statistic monotonically (0.889 -> 0.869). Eval-like is
+  the statistic that tracks the board; 005/006 is the one that does not. Every blend weight predicts a worse public
+  score, so nothing here should be uploaded. Anchoring the grey-box to v4's long-run levels (weight 0.15) made the fit
+  worse on the real runs *and* kept the low rate-only asymptote - the structure cannot hold both.
+- **Only candidate that dominates v4 on every measurable axis: uploads/v21b_market-gru42.zip** (42 v4-recipe seeds) -
+  all6 0.896 vs 0.892, eval-like 0.891 vs 0.889, 005+006 0.616 vs 0.600, in-sample 0.945 vs 0.944. Pure seed-variance
+  reduction (k=5 0.607 -> k=20 0.615 -> k=30 0.616 on unseen runs), not a bet on an unidentified mechanism. Expected
+  +0.00..+0.02, downside ~-0.01. **submission/market stays v4 unless the user wants that probe.**
+- **What would unlock price:** a >=300-step sustained rate-only hold (pins the asymptote that separates v4's 71 from
+  every grey-box's 27-59, ~15% of scored steps at 1-5 sigma of price error) and a rate-only segment entered after a
+  taxed pulse (separates reset-state from depleted-state response - the confound that made v21 lose). Market has 0
+  steps, so this needs a step grant from another system or nothing.
