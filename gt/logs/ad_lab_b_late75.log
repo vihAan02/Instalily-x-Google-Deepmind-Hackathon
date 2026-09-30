@@ -1,0 +1,8 @@
+  b_late75 loro 2 done 9s
+  b_late75 loro 3 done 13s
+  b_late75 loro 1 done 13s
+  b_late75 loro 0 done 16s
+  b_late75 full -1 done 17s
+  b_late75 h200 -1 done 17s
+b_late75                     loro  all 0.8314 eval 0.8375 fold-mean 0.8516 obs [0.879 0.809 0.806] folds [0.85  0.845 0.784 0.927]
+b_late75                     h200  all 0.8576 eval 0.8729 fold-mean 0.8848 obs [0.917 0.858 0.797] folds [0.959 0.922 0.84  0.818]

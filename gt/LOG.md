@@ -848,3 +848,206 @@ scored on our runs). New cores: modeling/greybox/market_core_p1/p2/p3.py.
   every grey-box's 27-59, ~15% of scored steps at 1-5 sigma of price error) and a rate-only segment entered after a
   taxed pulse (separates reset-state from depleted-state response - the confound that made v21 lose). Market has 0
   steps, so this needs a step grant from another system or nothing.
+
+### Tue Sep 29 ~15:00-19:20 — hospital_queue mechanism round (local only, 0 simulator steps; hospital's budget is 0)
+Full detail: `docs/hospital_queue/opt_tue.md`. Peak before = **0.7486** (v15 = 0.75 gb `v2h_h` 5-run fit + 0.25 live
+[0.25 ET + 0.75 GRU5]). Judges: LORO (6 folds now that 006 exists), h200, and a **mix judge** = LORO grey-box
+blended with the peak's own trees/GRU over runs 001-005 with the blend weight swept (the form that gets uploaded).
+**First: the old hospital LORO number 0.6925 was a 5-fold judge whose folds each trained on one run less.** The
+matched 6-fold baseline for the peak core is **0.6732** — every comparison below uses that.
+
+| core | LORO | wait/queue/disch | h200 | best mix | w_gb |
+|---|---|---|---|---|---|
+| v2h_h (peak core) | 0.6732 | .701 .709 .610 | 0.6188 | 0.6854 | 0.75 |
+| v3_h Little's-law wait | 0.6883 | .725 .734 .606 | 0.6444 | 0.7055 | 0.85 |
+| v3L_h lean wait (-4 params) | 0.6834 | .712 .739 .600 | — | — | — |
+| v4_h + dual work | 0.6924 | .741 .718 .618 | 0.6480 | 0.7077 | 0.90 |
+| v4c_h + urgent_priority | 0.6962 | .755 .707 .626 | — | 0.7114 | 0.90 |
+| **splice wait+disch v4c / queue v3** | **0.7050** | .755 .734 .626 | — | **0.7192** | 0.95 |
+
+**Three findings.** (1) **`urgent_priority` was dead code in the peak model**: `det = out_n*(1 - g(P,'pl',1.0))`
+with `pl` absent from PARAMS is identically 0, so the urgent pool is empty on all six runs, and the chair split
+`tw = ug*U + (1-ug)*R` cancels exactly — one of six controls had no effect on the forecast. (2) **The local judge's
+discharge term is noise-floored**: observation noise (2nd differences at constant action) is ~0.9-2.9 against a
+calibrated sigma of 1.70, so a perfect model scores only 0.55-0.74 there; the grey-box was already at 0.636, so all
+local headroom is wait (ceiling ~0.99) and queue (~0.98). This is also why local LORO 0.67 reads below public
+0.7486. (3) **The reported wait is Little's law, not a power law of the count**: over the 10 long constant segments
+wait = queue / gross-discharges to within 15%, and decisively, at the same queue (~326) the wait is 94 at staffing
+5.8 / dg 0.59 but **121 at staffing 10.7 / dg 0.80** — more staff, longer wait, because the diagnostic split cuts
+throughput. Run 006 runs the brief's own controlled experiment at staffing 20: dg 0.40 drains the queue -2.33/step,
+dg 0.69 fills it +1.00/step, dg 0.40 drains -3.13/step.
+**Mechanism verdict:** handover is directly visible (throughput ramps 7.0 -> 11.9 over ~50 steps after staffing is
+restored, constant action). Returning case mix stays **unidentified** (`_hr` never separated from `_h`; the two
+sub-cap plateaus have fu 0.95 *and* fu 0.23, so an earlier followup-driven story in this round's notes was wrong —
+the sub-cap plateaus are set by low `dg`). Fatigue never won. What the fits reward is handover + the deterioration
+path, and only once assessment and treatment work are separate (v3c, the same change on the single-work core, was
+**-0.004**: with one work pool a patient who is heavy to assess is necessarily heavy to treat).
+**Also negative:** down-weighting the 1400 capped steps in the loss (-0.017 on v2h_h, -0.032 on v3_h) — the two
+sub-cap folds improve exactly as designed (004 .568 -> .611, 006 .545 -> .596) but capped steps are part of the
+*score*, not just the loss. Every non-Little's-law wait form lost on the frozen-pool judge, including the
+physically motivated capacity denominator (0.706 vs 0.799 for the incumbent).
+
+**Candidates (built, validated 40 x 4,000, NOT uploaded — uploads are the user's action):**
+- **uploads/v24h_hospital-splice-v4c-wait_v3-queue.zip** (`candidates/v24h_hq_splice`) = predict_blend over
+  p0 (v4c core -> wait_time, discharges) and p1 (v3 core -> queue), each 0.90 gb + 0.025 ET + 0.075 GRU. w_gb 0.90
+  deliberately, not the 0.95 optimum. Validated 48 s / 40 x 4,000. Agreement with the live peak 0.82 / 0.84.
+  Best of all 4x8 two-core splices, and the same mask won when the pool was only v3/v4.
+- **uploads/v24hb_hospital-v3h-b90.zip** (`candidates/v24hb_hq_v3h_b90`) = backup, single core (v3 only, one
+  structural change), mix judge 0.7055, validated 21 s.
+Both grey-box fits use runs 001-005, matching v15 (Sunday's 6-run refit lost 0.009 publicly). The trees and GRU are
+lifted byte-identical from the scored 0.7486 payload — `experiments/hq_pack.py` edits that payload, because no
+saved gru_models joblib has the peak's 2-seed/4-run set and `build_mix.py` asserts on `trained_on`.
+**Prediction recorded before any public score:** mix judge +0.0338 over the peak; at Monday's transfer rate (~65%)
+that is **0.7486 -> 0.77 +- 0.015**. Against it: hospital's only previous held-out-validated change went the wrong
+way publicly, and the candidate's in-sample score over all 6 runs (0.7608) barely exceeds the peak's (0.7597).
+Recommended Tue order: hospital slot 1 = v24h splice; if it wins, keep it for the Final; if it loses by more than
+0.005, slot 2 = v24hb (tests whether the splice or the core is at fault); restore = `submission/hospital_queue`.
+**Still open for hospital:** run 004 and 006 remain the worst folds (queue .543/.475 even in v4c) because 1400 of
+1850 steps sit at the overflow cap and only ~450 constrain the population dynamics — that is an identifiability
+limit, not a missing mechanism, and with 0 simulator steps left it cannot be resolved from this data.
+Tooling added: `experiments/hq_resid.py`, `hq_mix.py`, `hq_lab.py` (per-step fit weights), `hq_pack.py`,
+`--runsel` on `hq_gb_eval.py`; cores `hospital_queue_core_v3*`, `_v4*`.
+
+**Fix = fit the metric.** Two changes to the objective, no new mechanism needed for either:
+- `--iw`: importance-weight every step by p_eval(regime) / p_train(regime) (capped at 6, normalised to mean 1).
+- `--eq W --eq_hold`: two pseudo-runs that START at a measured fixed point and must HOLD it for 400 of 700 steps
+  (`EQ_HOLD`). The first `EQ_SPECS` form travelled to the fixed point from a reset over 1,400-2,200 steps; it
+  anchored just as well but cost far more transient accuracy (v8 LORO 0.573 vs 0.635 for the hold form at the same
+  weight) and tripled the fit time, so the hold form is the one to use.
+
+New judges (LORO alone is the wrong ranking): `soc_eqcheck.py` -> EQ SCORE over the two measured fixed points,
+`soc_iwloro.py` -> IW-LORO, and `soc_pubest.py` / `soc_mix_est.py` -> one metric-aligned estimate,
+`est = 0.685 * IW-LORO(age < 100) + 0.315 * (0.508 * zeroFP + 0.492 * pulseFP)`, from the measured step mixture
+(31.5% of scored steps are >= 100 steps into a hold; 50.8% of those are at the all-zero action). Calibration
+point: the live v19d scores est 0.625 and actually scored 0.6383 publicly, so est reads ~0.013 low.
+
+| candidate | LORO | IW-LORO | EQ | est | zero FP err | pulse FP err |
+|---|---|---|---|---|---|---|
+| v19c ens6 / v9 ens6 (= live v19d) | 0.616 / 0.614 | 0.636 | 0.545 | 0.625 | -2.8/+5.4 | -10.5/+14.9 |
+| v8 --eq 1 (travel form) ens6 | 0.633 | 0.645 | 0.666 | 0.658 | | |
+| v8 --iw ens6 | 0.628 | 0.657 | 0.490 | 0.610 | -6.9/+5.8 | -18.0/+9.5 |
+| v8 --iw --eq 1 (travel) ens3 | 0.600 | 0.640 | 0.755 | 0.679 | -1.9/+1.6 | -5.9/+3.8 |
+| **v8 --iw --eq 3 --eq_hold ens4** (candidates/v28_soc_iweqh) | 0.632 | 0.655 | 0.890 | 0.729 | -0.7/+0.8 | -1.8/+1.0 |
+| v8 --iw --eq 6 --eq_hold ens4 | 0.621 | - | - | 0.734 | | |
+| v9 --iw --eq 3 --eq_hold ens6 | 0.581 | - | - | 0.704 | | |
+| **v14 --iw --eq 3 --eq_hold ens6** (candidates/v29_soc_seg_iweqh) | **0.644** | **0.664** | **0.933** | **0.749** | -0.3/+0.4 | -1.1/+0.8 |
+| v14 same, best single start | 0.658 | - | - | - | | |
+
+v29 = the three-audience core fitted to the metric: **LORO 0.644 (best social LORO ever; live 0.629), IW-LORO
+0.664, zero-control subset 0.704 vs 0.634, EQ 0.933 vs 0.545, est 0.749 vs 0.625.** Validated 158 s / 40 x 4,000.
+Its fixed points are 98.7/78.8 (truth 99.0/78.4) and 240.3/147.9 (truth 241.4/147.1) with no drift to t=3,000;
+the reference pulse (9, 2, 0.6) now sits at 235/153 instead of the live model's 234/174. A hedge blend with the
+live model is monotonically worse on est at every weight (0.614 at w=0 -> 0.729 at w=1), so no 0.75/0.25 mix.
+Biggest remaining risk: the deep term uses two settings to stand for all deep steps, and the model's b is now
+~20 lower than the live model wherever bridge_outreach is high, a regime with no measured equilibrium. Fold 003
+(the bridge+seeding-heavy run) is the one fold where v29 is worse than the live model.
+
+**Anchor-weight scan (v14 core, `--iw --eq W --eq_hold`, judged by LORO / est):**
+
+| W | best-start LORO | ens LORO | est | note |
+|---|---|---|---|---|
+| 1 | **0.668** (best social LORO measured) | 0.634 (ens6) | 0.721 | maximises LORO, under-anchors the equilibria |
+| 3 | 0.658 | **0.644** (ens6) | 0.749 | -> candidates/v29_soc_seg_iweqh |
+| 6 | 0.623 | 0.644 (ens4) / 0.635 (ens8) | 0.756 (ens8) | best est, LORO back to ~live |
+| 3, 12 starts warm from the best W=3 fit | - | 0.564 | - | warm-starting every start from one basin collapses the ensemble; jitter from the generic warm start is what makes the ensemble work |
+
+**Final pair (both validated from candidates/, 40 x 4,000):**
+- `candidates/v29_soc_seg_iweqh` - 6 fits at W=3. LORO **0.644**, IW-LORO 0.664, EQ 0.933, est 0.749, 158 s.
+- `candidates/v30_soc_seg_iweqh_mix` - 14 fits (6 at W=3 + 8 at W=6), i.e. averaged over the anchor weight as
+  well as over the starts. LORO 0.640, EQ **0.949** (fixed points 99.0/78.8 and 240.5/147.7, no drift), est 0.7535.
+
+Both beat the live v19d on every judge (LORO 0.629, EQ 0.545, est 0.625 -> public 0.6383). Still unfixed: the
+recovery-spacing penalty for a short gap is too weak in both (run 002's second pulse peaks at 138.3 after 15 zero
+steps; v29/v30 give ~155, the live model 148.5), and fold 003 (the bridge+seeding-heavy run) is the one fold where
+the new models are worse than the live one - the high-bridge equilibrium has no measurement.
+
+### v29 public result (Tue Sep 29 20:46; uploads/v29_social-seg-iweqh.zip)
+| System | best before | v29 | delta | predicted (recorded before) | lesson |
+|---|---|---|---|---|---|
+| social_contagion | 0.6383 (v19d) | **0.6715** | **+0.033** | 0.72-0.78 from est 0.749; LORO 0.644 vs 0.629 | v14 three-audience core fitted with regime importance weighting + hold-form steady-state anchors -> NEW BEST, the largest single social gain of the event |
+
+**Judge calibration on this one result** (local delta -> public delta +0.0332):
+
+| judge | live v19d | v29 | delta | transfer ratio |
+|---|---|---|---|---|
+| **IW-LORO** | 0.6359 | 0.6641 | +0.0282 | **1.18 (best calibrated)** |
+| LORO | 0.6292 | 0.6437 | +0.0145 | 2.29 (under-states gains) |
+| est (soc_pubest) | 0.625 | 0.7487 | +0.1237 | 0.27 (over-states 4x) |
+| EQ score | 0.545 | 0.933 | +0.388 | 0.09 |
+
+So **IW-LORO is the judge to optimise from here**, with EQ kept as a constraint rather than an objective: the
+equilibrium fix was worth a lot, but `est`'s 31.5% weight on the two measured fixed points over-credits it (the
+deep steps of the scored episodes span many settings, only two of which are measured). By IW-LORO, v30
+(candidates/v30_soc_seg_iweqh_mix, 14-fit mix, IW-LORO 0.6641) is indistinguishable from v29 and is NOT worth a
+slot; beating 0.6715 needs IW-LORO above 0.664.
+Actions after v29 scored: `uploads/v31_FINAL_all10_social-v29.zip` = current `submission/` for 9 systems with
+social swapped to `candidates/v29_soc_seg_iweqh` (all 10 validated from the extracted zip). The Final tab still
+holds v19d social (0.6383), so it is 0.033 behind until v31 goes up; rebuild v31 if hospital or market is promoted
+later today. `submission/social_contagion` still holds v19d and needs the v29 promotion (note the folder layout
+changes: v19d has `a_v19c/` + `b_v9/`, v29 has `both/`).
+
+### v30 public result (uploads/v30_social-seg-iweqh-mix.zip, Wed slot 1)
+| System | best | v30 | delta | predicted | lesson |
+|---|---|---|---|---|---|
+| social_contagion | 0.6715 (v29) | 0.6694 | -0.002 | "indistinguishable from v29" (IW-LORO 0.6641 for both) | confirmed |
+
+Two things settled by this pair:
+1. **IW-LORO is calibrated and the others are not.** v29 and v30 have the same IW-LORO (0.6641) and scored within
+   0.002 of each other, while their LORO differed by 0.004 and their `est` by 0.005 in v30's favour.
+2. **EQ is a constraint, not an objective.** v30 has the better equilibria (EQ 0.949 vs 0.933; fixed points
+   99.0/78.8 and 240.5/147.7 vs 98.7/78.8 and 240.3/147.9) and scored 0.002 LOWER. Anchoring was worth +0.033 as a
+   correction of a large error (live EQ 0.545), but past ~0.93 there is nothing left to win there.
+Social best stays **v29 = 0.6715**; `uploads/v31_FINAL_all10_social-v29.zip` is the Final package (validated).
+
+### Wed: is anchor weight 1 better than v29's weight 3? No (local only)
+The 8-start `--eq 1` run's top-2 ensemble had IW-LORO 0.6842 vs v29's 0.6641, which at the measured transfer ratio
+would have been ~0.695. Re-running the same recipe with **16 starts** (`v14_iweqh1L`) settles it: IW-LORO by
+ensemble size 2/3/4/5/6/8/10 = 0.669 / 0.665 / 0.662 / 0.659 / 0.651 / 0.656 / 0.656 - a monotone decline, so the
+0.6842 was a lucky pair of starts, not the recipe. v29's weight-3 recipe instead PEAKS at ens6 (0.6641 with
+0.6554 at ens2, 0.6521 at ens3), which is the healthier signature. Honest gap: weight 1 ~= weight 3, within noise.
+**Rule for picking a social ensemble: require IW-LORO to be flat or rising in the ensemble size**; a value that
+only appears at the smallest size is start luck.
+Same 16-start check at weight 2 (`v14_iweqh2L`): IW-LORO 0.668 / 0.658 / 0.654 / 0.646 / 0.653 / 0.645 / 0.641 at
+ensemble sizes 2/3/4/5/6/8/10 - again a decline. Across every recipe tried, **v29's weight-3 run is the only one
+whose IW-LORO RISES with ensemble size** (ens2 0.6554 -> ens6 0.6641), which is why it is the one to trust.
+Anchor weight is at a plateau: 1, 2, 3 and 6 all land at IW-LORO 0.65-0.67 once start luck is removed.
+
+**candidates/v32_soc_splice** (validated 157 s / 40 x 4,000) = the only local gain left that survives the
+ensemble-size check, found by `soc_iwblend.py` restricted to equilibrium-anchored models:
+adopters_a = v14 `--iw --eq 1 --eq_hold` 16-start top-4 (IWa 0.6500 vs v29 0.6426);
+adopters_b = 1x v14 eq3 ens6 + 2x v8 eq3 ens6 + 1x v14 eq1 ens4 (IWb 0.6920 vs v29 0.6857).
+IW-LORO **0.6710** vs v29 0.6641 -> at the measured transfer ratio ~**0.680** (range 0.665-0.690). It is a searched
+splice (9 models, greedy per observable), so part of the +0.007 is selection; social splices have transferred well
+before (v19d was picked from 7x7 and transferred >100%), but this is a small, optional bet, not a clear win.
+**v17 (segments + saturating outreach, `--iw --eq 1/2 --eq_hold`, 12 starts) is a dead end.** In-sample 0.754 (vs
+v14's 0.763) but IW-LORO 0.6677 at ens2 -> 0.648 at ens6/ens8, the start-luck signature again, and it makes the
+fold it was built for WORSE: fold 003 IW 0.50-0.53 vs v29's 0.575. Saturating outreach (v15's `shalf`) and the
+three-audience split are competing explanations of the same curvature, not complementary ones.
+**Search closed:** with the ensemble-size check applied, nothing beats v29 as a single recipe, and the only
+surviving local gain is the v32 splice (+0.007 IW-LORO, part selection).
+
+### Market round 5 (Tue, local only) — cleaned targets, disclosed-spec episodes, synthesised teacher data
+Budget re-checked free: epidemic 150, traffic/power/supply/reservoir/ad 300, wildlife 150, **market/social/hospital 0**
+(per-system, no transfer), so no new market trajectories are possible. Full write-up: docs/market/opt_tue.md section 7.
+New: experiments/mk_clean.py (denoised targets -> data/market/clean/), mk_episodes.py (the disclosed 40 x 4000 design),
+mk_teach.py (synthesised teacher data + teacher-GRU); mk_lab honours GT_MARKET_CLEAN=1; mk_anchor now uses the
+disclosed episode distribution.
+- **docs/market/context.json (free, previously unused) is the real find:** forecasts are scored against the *noiseless*
+  observables; resets sample only price [90,110], volume [80,120], depth [80,120] with hidden state a deterministic
+  function of them and no random prehistory; each phase is 40 episodes x 4000 steps, ten of each scored category.
+- **Cleaning** (Whittaker-Henderson per constant-control segment, penalty set so residual RMS = measured noise std
+  0.323/0.014/0.214): first-difference autocorr flips -0.07..-0.45 -> +0.70..+0.99, every score rises by a near-constant
+  amount (v4 in-sample 0.944 -> 0.966), fits improve slightly (v12 s14 holdout 0.732 -> 0.735). **Judge correlation with
+  the board unchanged** (+0.588): the noise was a shared tax, not the ranking problem.
+- **Teacher-GRU** (grey-box rollouts over the disclosed distribution, pretrain then fine-tune on the cleaned runs,
+  trained on runs 001-004 only, v4's normalisation): t14 all6 0.918 / eval 0.916 / in-sample 0.968 / 005+006 0.633
+  (price 0.330) vs v4 0.907 / 0.904 / 0.966 / 0.600 (0.251) — **the first market model to beat v4 on every local axis.**
+  Pinning the teacher's rate coefficient (pr=23, forcing its sustained rate-only price to 70.7 vs v4's 71.1) costs
+  nothing locally and moves the student's rate-only offset from -7.6 to -5.7 (t14b).
+- **Still not uploadable, and now we know exactly why.** Gating the price splice to leave rate-only steps at v4 erases
+  the whole gain (all6 0.893 -> 0.892, eval 0.890 -> 0.889); ungated it carries v21's signature (-5.75 in the rate
+  regime -> ~-0.014 by the v21/v12 slope). **Every local signal that says "market can be improved" is a rate-only
+  signal, and the board has twice said our runs' rate-only dynamics do not transfer.** t14b also inherits the
+  grey-box's weak depth destruction (sustained-rate depth 97.5 vs v4 86.5) where run 004 says v4 is right.
+- submission/market stays v4. The only market change still worth a slot is uploads/v21b_market-gru42.zip (seed-variance
+  reduction, dominates v4 on every axis without touching the rate-only axis).

@@ -1,0 +1,7 @@
+  loro 001_probe.json: 0.713 [0.882 0.675 0.581]
+  loro 002_recovery_spacing.json: 0.687 [0.776 0.744 0.54 ]
+  loro 003_random800.json: 0.712 [0.691 0.77  0.675]
+  loro 004_sustain300.json: 0.664 [0.73  0.539 0.723]
+  loro 005_valid150.json: 0.775 [0.838 0.917 0.571]
+  loro 006_maxdis150.json: 0.593 [0.813 0.463 0.501]
+hospital_queue_core_v4c_h LORO step-weighted 0.6962 fold-mean 0.6906 per-obs [0.755 0.707 0.626] eval-steps 0.731 folds [0.713 0.687 0.712 0.664 0.775 0.593] (1533s)

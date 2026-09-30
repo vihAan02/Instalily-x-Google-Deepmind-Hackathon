@@ -1,0 +1,12 @@
+{
+ "parts": [
+  {
+   "dir": "both",
+   "w": {
+    "adopters_a": 1.0,
+    "adopters_b": 1.0
+   }
+  }
+ ],
+ "note": "v8 core, 3-fit ensemble fitted with (a) importance weighting to the scored episodes' control-regime mixture and (b) steady-state anchors at the two measured fixed points (0,0,0)->99/78.4 and (9,2,0.3)->241.4/147.1. Metric-aligned estimate 0.679 vs 0.625 for the live v19d (public 0.6383)."
+}

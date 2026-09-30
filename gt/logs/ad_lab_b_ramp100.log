@@ -1,0 +1,8 @@
+  b_ramp100 loro 2 done 10s
+  b_ramp100 loro 3 done 12s
+  b_ramp100 loro 1 done 13s
+  b_ramp100 loro 0 done 13s
+  b_ramp100 h200 -1 done 9s
+  b_ramp100 full -1 done 23s
+b_ramp100                    loro  all 0.8233 eval 0.8345 fold-mean 0.8479 obs [0.859 0.799 0.813] folds [0.849 0.845 0.765 0.933]
+b_ramp100                    h200  all 0.8504 eval 0.8634 fold-mean 0.8729 obs [0.914 0.846 0.79 ] folds [0.916 0.881 0.836 0.858]

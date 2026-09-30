@@ -1,0 +1,8 @@
+  b_late100_cal loro 2 done 8s
+  b_late100_cal loro 3 done 13s
+  b_late100_cal loro 1 done 14s
+  b_late100_cal h200 -1 done 9s
+  b_late100_cal loro 0 done 18s
+  b_late100_cal full -1 done 21s
+b_late100_cal                loro  all 0.8331 eval 0.8405 fold-mean 0.8530 obs [0.886 0.809 0.804] folds [0.849 0.85  0.785 0.928]
+b_late100_cal                h200  all 0.8624 eval 0.8809 fold-mean 0.8930 obs [0.925 0.867 0.795] folds [0.967 0.936 0.842 0.827]

@@ -11,7 +11,7 @@ Judges written to experiments/preds/mk_lab/<tag>/:
   loro__<stem>.npy   leave-one-run-out forecast of the held-out run
   s14__<stem>.npy    fit on runs 001-004 only, forecast every run (005/006 are true structural holdouts)
 """
-import argparse, importlib, json, sys, time, warnings
+import argparse, importlib, json, os, sys, time, warnings
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
@@ -39,8 +39,20 @@ SIG_CAL = SIG_PROXY * CAL_K
 TRAIN14 = ('001', '002', '003', '004')
 
 
+CLEAN = os.environ.get('GT_MARKET_CLEAN') == '1'
+
+
 def runs_all():
-    return load_runs(SYSTEM)
+    """The six runs; with GT_MARKET_CLEAN=1 the observations come from data/market/clean (experiments/mk_clean.py),
+    which is what the board actually scores against ("the underlying noiseless physical observables")."""
+    runs = load_runs(SYSTEM)
+    if not CLEAN:
+        return runs
+    out = []
+    for r in runs:
+        f = ROOT / 'data' / SYSTEM / 'clean' / r['file']
+        out.append({**r, 'observations': json.loads(f.read_text())['observations']} if f.exists() else r)
+    return out
 
 
 def arrays(r):
@@ -239,7 +251,6 @@ def run(cfg, kinds=('loro', 's14', 'full'), workers=6):
 
 
 if __name__ == '__main__':
-    import os
     os.environ.setdefault('OMP_NUM_THREADS', '1')
     p = argparse.ArgumentParser()
     p.add_argument('mode'); p.add_argument('tags', nargs='*')

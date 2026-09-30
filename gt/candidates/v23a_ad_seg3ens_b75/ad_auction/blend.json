@@ -1,0 +1,13 @@
+{
+ "parts": [
+  {
+   "dir": "p0_ad_core_seg3_ens",
+   "w": 0.75
+  },
+  {
+   "dir": "p1_peak_guard",
+   "w": 0.25
+  }
+ ],
+ "note": "0.75 x seg3 2-fit ensemble + 0.25 x peak (v12 late100 + bid0 guard)"
+}

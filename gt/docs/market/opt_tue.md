@@ -107,3 +107,69 @@ Simulator steps in the regimes that decide it, which market no longer has:
   (27-59). This single number is worth more than any refit: it is ~15% of scored steps at 1-5 sigma of price error.
 * a **rate-only segment entered mid-episode** after a taxed pulse, to separate "reset-state" from "depleted-state"
   response - the confound that made v21 lose.
+
+## 7. Tue later: cleaned targets, disclosed-spec episodes, synthesised teacher data
+
+Market has 0 simulator steps and budgets are per-system (confirmed by a free budget call: epidemic 150, traffic 300,
+power 300, supply 300, wildlife 150, reservoir 300, ad 300, market/social/hospital 0), so no new trajectories exist.
+What `docs/market/context.json` (free, and never used before) adds instead:
+
+* "Measurement noise is present in research observations; forecasts are scored against the underlying **noiseless**
+  physical observables." -> our targets and every local judge were scored against the wrong thing.
+* "A reset samples only the initial physical observable values from these ranges: depth [80,120], price [90,110],
+  volume [80,120]" ... "Unobserved memory always starts from the same fixed reference rule ... deterministic
+  dependence on the initial observable state. There is no random prehistory."
+* "Each phase contains 40 secret episodes of 4000 steps: ten sustained-operation, ten intervention-order, ten
+  recovery-spacing and ten joint-intervention episodes."
+* "Initial reported measurements include the same observation-noise process used during research."
+
+**Cleaned targets** (experiments/mk_clean.py -> data/market/clean/*.json). Whittaker-Henderson second-difference
+smoothing per constant-control segment, penalty set by the discrepancy principle (residual RMS = the measured noise
+std: price 0.323, volume 0.014, depth 0.214). Validation: residual RMS hits the target exactly and the first-difference
+autocorrelation flips from -0.07..-0.45 (measurement-noise signature) to +0.70..+0.99 (smooth deterministic path).
+Raw `initial` is left alone, because a forecaster is handed a noisy initial at scoring time too.
+Effect: every score rises by a roughly constant amount (v4 in-sample 0.944 -> 0.966, all6 0.892 -> 0.907) and fits
+improve slightly (v12 core s14 holdout 0.732 -> 0.735, p3 0.653 -> 0.658). **The judge's correlation with the board is
+unchanged** (eval-like spearman +0.588 either way): the noise was a shared tax, not the source of the ranking failure.
+Use with `GT_MARKET_CLEAN=1`.
+
+**Disclosed-spec episodes** (experiments/mk_episodes.py): 40 x 4000 with exactly ten of each scored category, initial
+observables uniform over the disclosed reset box plus the initial measurement noise. Regime shares: zero 49.4%,
+rate-only 15.5%, tax-only 13.6%, both 21.4%. mk_anchor now uses it, so every long-run judge matches the real design.
+
+**Synthesised teacher data and a teacher-GRU** (experiments/mk_teach.py): grey-box rollouts over that distribution
+pretrain a GRU which is then fine-tuned on the cleaned runs - epidemic's winning recipe, never tested for market on its
+own (v13b was a 75% grey-box mix). Trained on runs 001-004 only, so 005/006 stay structural holdouts, and reusing v4's
+center/scale. Scored against cleaned truth:
+
+| model (runs 001-004 only) | all6 | eval-like | in-sample | 005+006 | 005+006 price |
+|---|---|---|---|---|---|
+| v4 (GRU5) | 0.907 | 0.904 | 0.966 | 0.600 | 0.251 |
+| **t14** teacher = free-pr grey-box, 5 seeds | 0.918 | 0.916 | 0.968 | 0.633 | 0.330 |
+| **t14b** teacher = pr-pinned grey-box, 5 seeds | 0.916 | 0.913 | 0.967 | 0.628 | 0.323 |
+
+t14/t14b are the first market candidates to beat v4 on *every* local axis, including the one that correlates with the
+board. Pinning the teacher's rate coefficient (`--fix '{"pr":23}'`, which forces its sustained rate-only price to
+70.7 against v4's 71.1) costs almost nothing locally - s14 holdout 0.734 vs 0.735, price 0.603 vs 0.628 - and moves the
+student's rate-only offset from -7.6 to -5.7.
+
+**But the gain is entirely in the rate-only regime, which is the one axis the board has already measured twice.**
+Price-only splice of t14b into v4, and the same splice gated to leave rate-only steps at v4 exactly:
+
+| variant | all6 | eval-like | 005+006 price | rate-regime price vs v4 | rate-axis estimate |
+|---|---|---|---|---|---|
+| v4 | 0.892 | 0.889 | 0.251 | 0 | 0 |
+| price splice w=0.5 | 0.894 | 0.891 | 0.281 | -2.87 | -0.007 |
+| price splice w=1 | 0.896 | 0.892 | 0.326 | -5.75 | -0.014 |
+| gated (rate-only steps kept at v4) | 0.893 | 0.890 | 0.271 | +0.00 | 0 |
+| gated + 30-step tail | 0.892 | 0.889 | 0.262 | -0.03 | 0 |
+
+(Rate-axis estimate uses the slope from the two controlled public tests: v21 at -5.4 in rate-only lost 0.0139, v12's
+blend at ~-10.7 lost 0.033, i.e. ~0.0025 public per price unit.) Gate the rate-only regime and the entire gain
+disappears; leave it ungated and the candidate carries exactly v21's signature. The eval-calibration predicts +0.001
+and the rate-axis predicts -0.014; the latter comes from a controlled experiment against the real system, so it wins.
+
+**Conclusion: no upload.** t14b is the best local market model we have built, and it is still a bet that our runs'
+rate-only dynamics transfer - the bet the board has refused twice. Also note t14b inherits the grey-box's weaker depth
+destruction (sustained-rate depth 97.5 vs v4's 86.5, sustained-pulse 25.3 vs 11.1) where run 004 (depth -> 10.9) says
+v4 is right; the price-only splice removes that, which is why any upload here should be a per-observable splice.

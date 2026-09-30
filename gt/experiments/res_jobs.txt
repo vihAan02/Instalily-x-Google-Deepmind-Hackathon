@@ -1,0 +1,16 @@
+res_gru_f1_s1 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 1
+res_gru_f2_s1 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 1
+res_gru_f3_s1 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 1
+res_gru_f4_s1 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 1
+res_gru_f1_s2 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 2
+res_gru_f2_s2 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 2
+res_gru_f3_s2 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 2
+res_gru_f4_s2 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 2
+res_gru_f1_s3 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 3
+res_gru_f2_s3 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 3
+res_gru_f3_s3 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 3
+res_gru_f4_s3 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 3
+res_gru_f1_s4 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 4
+res_gru_f2_s4 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 4
+res_gru_f3_s4 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 4
+res_gru_f4_s4 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 4

@@ -1,0 +1,38 @@
+{
+ "system": "reservoir",
+ "a": "candidates/v23r_res_capLiCR300/reservoir",
+ "b": "candidates/v23r_res_capLiCD/reservoir",
+ "agreement": 0.9793804801350247,
+ "per_obs": [
+  0.9942835224056027,
+  0.9573610581962946,
+  0.9658773399382015,
+  1.0
+ ],
+ "segments": [
+  [
+   "withdr",
+   {
+    "withdrawal_depth": 0.7885699823686424
+   },
+   56
+  ],
+  [
+   "recovery",
+   {},
+   31
+  ],
+  [
+   "withdr",
+   {
+    "withdrawal_depth": 0.8941497809280523
+   },
+   58
+  ],
+  [
+   "recovery",
+   {},
+   5
+  ]
+ ]
+}

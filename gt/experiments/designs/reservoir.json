@@ -1,0 +1,11 @@
+{
+ "system": "reservoir",
+ "a": "candidates/v23r_res_capLiCR300/reservoir",
+ "b": "candidates/v23r_res_capLiCD/reservoir",
+ "agreement": 0.968,
+ "per_obs": [0.994, 0.925, 0.954, 1.0],
+ "segments": [
+  ["depth_alone", {"withdrawal_depth": 1.0}, 150]
+ ],
+ "note": "Recovery action with withdrawal_depth held at 1.0 for 150 steps from reset. Tells apart the two candidate slow inflow drivers (release history vs withdrawal-depth history): release model predicts no inflow shift, depth model +0.2 by the last 50 steps. Use as TRAINING data (refit both, keep the one whose inflow term survives), not to pick a model family."
+}

@@ -117,11 +117,14 @@ def main():
     ap.add_argument('--params', default=None); ap.add_argument('--warm', default=None)
     ap.add_argument('--jobs', type=int, default=3); ap.add_argument('--top', type=int, default=2)
     ap.add_argument('--save', default=None, help='fit: also write params json here')
+    ap.add_argument('--runsel', default=None, help='digits of the runs to use, e.g. 12345')
     ap.add_argument('--ens', type=int, default=1, help='loro: independent fits (seeds seed..seed+ens-1) per fold, '
                                                         'predictions averaged')
     a = ap.parse_args()
     core = importlib.import_module(a.core)
     spec = load_specs()[SYS]; runs = load_runs(SYS)
+    if a.runsel:
+        runs = [r for r in runs if r['file'][2] in a.runsel]
     sig = calibrated_sigma(SYS, OBS)
     out = ROOT / 'experiments' / 'preds' / 'hq_gb' / (a.core + a.tag); out.mkdir(parents=True, exist_ok=True)
     fitkw = dict(starts=a.starts, max_nfev=a.max_nfev, seed=a.seed, refine=a.refine, pert=a.pert, top=a.top)

@@ -1,0 +1,6 @@
+capLiCR300_m fold 001: level 0.970 inflow 0.943 outflow 0.972  a=11.17 b=2.207 P=67.69 ph=-0.007275 l0=0.7517 l1=0.0006656 g=0.06984 c0=4.741 c1=0.3821 kL=-0.02107 kr=0.5142 cap=941 itau=300
+capLiCR300_m fold 002: level 0.971 inflow 0.958 outflow 0.961  a=11.21 b=2.195 P=67.69 ph=-0.0006253 l0=0.7275 l1=0.0008087 g=0.0747 c0=4.964 c1=0.369 kL=-0.02501 kr=0.4311 cap=941 itau=300
+capLiCR300_m fold 003: level 0.935 inflow 0.907 outflow 0.955  a=11.21 b=2.237 P=67.74 ph=0.003993 l0=1.253 l1=0.0002322 g=0.1274 c0=4.213 c1=0.4047 kL=-0.008655 kr=0.2825 cap=941 itau=300
+capLiCR300_m fold 004: level 0.968 inflow 0.932 outflow 0.978  a=11.31 b=2.188 P=67.69 ph=-0.001561 l0=0.7343 l1=0.0007032 g=0.06654 c0=4.688 c1=0.3847 kL=-0.03878 kr=0.2682 cap=941 itau=300
+capLiCR300_m LORO fold-mean: level 0.9607 inflow 0.9350 outflow 0.9665
+capLiCR300_m all-run fit in-sample [0.9689 0.95   0.9735] a=11.18 b=2.208 P=67.69 ph=-0.004486 l0=0.842 l1=0.0006291 g=0.08248 c0=4.676 c1=0.3848 kL=-0.02129 kr=0.4986 cap=941 itau=300

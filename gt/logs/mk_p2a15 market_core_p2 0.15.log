@@ -1,0 +1,7 @@
+usage: mk_lab.py [-h] [--tag TAG] [--core CORE] [--weighting WEIGHTING]
+                 [--starts STARTS] [--max_nfev MAX_NFEV] [--seed SEED]
+                 [--fix FIX] [--init INIT] [--sigma SIGMA] [--runw RUNW]
+                 [--obsw OBSW] [--jitter JITTER] [--loss LOSS]
+                 [--anchor ANCHOR] [--kinds KINDS] [--workers WORKERS]
+                 mode [tags ...]
+mk_lab.py: error: argument --core: expected one argument

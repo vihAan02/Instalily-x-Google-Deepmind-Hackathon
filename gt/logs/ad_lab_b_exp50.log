@@ -1,0 +1,8 @@
+  b_exp50 loro 2 done 11s
+  b_exp50 loro 3 done 12s
+  b_exp50 loro 0 done 14s
+  b_exp50 loro 1 done 14s
+  b_exp50 full -1 done 22s
+  b_exp50 h200 -1 done 11s
+b_exp50                      loro  all 0.8218 eval 0.8341 fold-mean 0.8475 obs [0.857 0.795 0.813] folds [0.849 0.844 0.761 0.936]
+b_exp50                      h200  all 0.8422 eval 0.8533 fold-mean 0.8619 obs [0.91  0.828 0.79 ] folds [0.897 0.861 0.831 0.859]

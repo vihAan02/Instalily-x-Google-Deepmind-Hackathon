@@ -1,0 +1,4 @@
+  ep 0 loss 0.1189
+  ep 100 loss 0.0475
+  ep 200 loss 0.0335
+market ft5 seed 1 done on ['001_probe.json', '002_recovery_spacing.json', '003_random800.json', '004_sustain300.json', '005_valid150.json']

@@ -56,10 +56,18 @@ def load(ver, folder):
     return m
 
 
-def main():
+def clean_truth(r, obs):
+    """Denoised observations from data/market/clean (experiments/mk_clean.py), else the raw ones."""
+    f = ROOT / 'data' / SYS / 'clean' / r['file']
+    src = json.loads(f.read_text())['observations'] if f.exists() else r['observations']
+    return np.array([[o[k] for k in obs] for o in src])
+
+
+def main(clean=False):
     spec = load_specs()[SYS]; obs = list(spec['observables'])
     sig = calibrated_sigma(SYS, obs); ctx = make_context(spec)
     runs = load_runs(SYS)
+    print('truth =', 'DENOISED (data/market/clean)' if clean else 'raw research observations')
     rows = []
     for ver in BANK:
         folder = extract(ver)
@@ -70,7 +78,7 @@ def main():
         for r in runs:
             P = np.array([[d[k] for k in obs] for d in mod.predict(dict(r['initial']),
                                                                    [dict(a) for a in r['actions']], ctx)])
-            Y = np.array([[o[k] for k in obs] for o in r['observations']])
+            Y = clean_truth(r, obs) if clean else np.array([[o[k] for k in obs] for o in r['observations']])
             s = 1 / (1 + np.abs(P - Y) / sig)
             sc[r['file'][:3]] = s
             if r['file'][:3] not in BANK[ver][2]:
@@ -107,8 +115,10 @@ def main():
         x = np.array([r['hold'] for r in sub]); y = np.array([r['public'] for r in sub])
         print(f'  hold (runs-1234 uploads only, n={len(sub)}) spearman {spearmanr(x, y).statistic:+.3f}')
         print('   ', [(r['ver'], round(r['hold'], 3), r['public']) for r in sub])
-    json.dump(rows, (ROOT / 'experiments' / 'preds' / 'mk_bank_runs.json').open('w'), indent=1)
+    tag = 'clean' if clean else 'raw'
+    json.dump(rows, (ROOT / 'experiments' / 'preds' / f'mk_bank_runs_{tag}.json').open('w'), indent=1)
+    return rows
 
 
 if __name__ == '__main__':
-    main()
+    main(clean='--clean' in sys.argv)

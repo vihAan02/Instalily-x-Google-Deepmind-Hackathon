@@ -1,0 +1,6 @@
+capLiC_m fold 001: level 0.969 inflow 0.947 outflow 0.948  a=11.42 b=2.179 P=67.7 ph=5.65e-05 l0=0.4387 l1=0.001126 g=0.03173 c0=5.125 c1=0.3567 kL=-0.05789 cap=941
+capLiC_m fold 002: level 0.957 inflow 0.946 outflow 0.933  a=11.43 b=2.171 P=67.71 ph=0.01392 l0=0.2131 l1=0.001458 g=0.015 c0=5.507 c1=0.3367 kL=-0.05815 cap=941
+capLiC_m fold 003: level 0.916 inflow 0.868 outflow 0.941  a=11.3 b=2.237 P=67.75 ph=0.005856 l0=1.212 l1=0.0002412 g=0.1186 c0=4.321 c1=0.4002 kL=-0.005168 cap=941
+capLiC_m fold 004: level 0.933 inflow 0.909 outflow 0.968  a=11.44 b=2.176 P=67.7 ph=0.000719 l0=0.5418 l1=0.0007817 g=0.04042 c0=4.83 c1=0.3785 kL=-0.05789 cap=941
+capLiC_m LORO fold-mean: level 0.9435 inflow 0.9174 outflow 0.9473
+capLiC_m all-run fit in-sample [0.9656 0.9392 0.9672] a=11.43 b=2.182 P=67.7 ph=0.002733 l0=0.8966 l1=0.000651 g=0.07749 c0=4.581 c1=0.3855 kL=-0.05606 cap=941

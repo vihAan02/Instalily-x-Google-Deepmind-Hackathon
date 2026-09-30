@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 for p in ('tools', 'experiments', 'modeling'):
     sys.path.insert(0, str(ROOT / p))
 from specs import load_specs, make_context  # noqa
-from schedules import eval_like  # noqa
+from mk_episodes import episodes as disclosed_episodes  # noqa
 
 SYS = 'market'
 CACHE = ROOT / 'experiments' / 'preds' / 'mk_anchor'
@@ -25,8 +25,9 @@ def schedules(spec, seed=11):
     for name, (fr, ft) in [('zero', (0.0, 0.0)), ('rate', (0.85, 0.0)), ('tax', (0.0, 0.85)), ('both', (0.85, 0.85))]:
         a = {k: rec[k] + f * (pul[k] - rec[k]) for k, f in zip(list(spec['bounds']), (fr, ft))}
         hold.append((name, [a] * T))
-    rng = np.random.default_rng(seed)
-    ev = [(f'ev{k}', eval_like(spec, T, rng, kind=k)) for k in range(4)]
+    # one episode of each disclosed scored category, truncated to T, with the disclosed reset box and noisy initial
+    eps = disclosed_episodes(n_per_kind=1, T=T, seed=seed)
+    ev = [(f'ev{k}', acts) for k, (_, acts) in enumerate(eps)]
     return hold + ev
 
 
@@ -34,9 +35,9 @@ def build(force=False):
     spec = load_specs()[SYS]; obs = list(spec['observables'])
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / f'v4_T{T}.npz'
-    resets = json.loads((ROOT / 'data' / SYS / 'resets.json').read_text())
     scheds = schedules(spec)
-    inits = [dict(resets[i % len(resets)]['observation']) for i in range(len(scheds))]
+    eps = disclosed_episodes(n_per_kind=1, T=T, seed=11)
+    inits = [dict(eps[i % len(eps)][0]) for i in range(len(scheds))]
     if f.exists() and not force:
         d = np.load(f, allow_pickle=True)
         return list(d['names']), inits, [s for _, s in scheds], d['Y']

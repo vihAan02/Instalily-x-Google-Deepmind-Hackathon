@@ -1,0 +1,12 @@
+   start 0: loss 1829.3 (73s)
+   start 1: loss 2006.7 (94s)
+   start 2: loss 2189.2 (79s)
+   start 3: loss 2051.6 (28s)
+   refined best loss 1829.3
+  in-sample 001_probe.json: 0.758 [0.892 0.775 0.607]
+  in-sample 002_recovery_spacing.json: 0.722 [0.835 0.788 0.544]
+  in-sample 003_random800.json: 0.761 [0.743 0.842 0.698]
+  in-sample 004_sustain300.json: 0.777 [0.901 0.72  0.709]
+  in-sample 005_valid150.json: 0.776 [0.853 0.896 0.58 ]
+hospital_queue_core_v3_h_r12345 in-sample step-weighted 0.7569 per-obs [0.815 0.807 0.649] (280s)
+{"l0": 0.0676, "capT": 327.493, "tau_p": 9.4987, "dh": 0.0117, "dht": 0.0005, "Ca": 24.3524, "Tqm": 29.5621, "Cb": 189.7137, "ka": 0.7554, "kt": 1.729, "h_b": 0.5181, "h_e": 0.909, "g_ot": 1.0183, "o_eff": 0.832, "tau_o": 5.0739, "fu_cost": 0.0007, "kw": 1.9736, "q0": 2.0821, "tau_d": 8.8962, "aw": 0.0393, "wu": 0.8516, "wa": 0.0735, "wbk": 0.9298, "wtq": 0.9396, "wbd": 0.5874}

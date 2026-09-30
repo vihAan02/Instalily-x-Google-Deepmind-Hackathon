@@ -1,0 +1,5 @@
+  h200 001_probe.json: 0.730 [0.936 0.868 0.386]
+  h200 002_recovery_spacing.json: 0.717 [0.909 0.728 0.515]
+  h200 003_random800.json: 0.657 [0.591 0.776 0.603]
+  h200 004_sustain300.json: 0.451 [0.631 0.216 0.507]
+hospital_queue_core_v4_h HORIZON200 all 0.6480 per-obs [0.667 0.71  0.567] eval-like 0.751 (697s)

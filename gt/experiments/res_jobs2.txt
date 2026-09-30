@@ -1,0 +1,60 @@
+res_gru_f1_s5 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 5
+res_gru_f2_s5 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 5
+res_gru_f3_s5 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 5
+res_gru_f4_s5 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 5
+res_gru_f1_s6 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 6
+res_gru_f2_s6 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 6
+res_gru_f3_s6 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 6
+res_gru_f4_s6 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 6
+res_gru_f1_s7 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 7
+res_gru_f2_s7 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 7
+res_gru_f3_s7 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 7
+res_gru_f4_s7 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 7
+res_gru_f1_s8 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 8
+res_gru_f2_s8 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 8
+res_gru_f3_s8 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 8
+res_gru_f4_s8 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 8
+res_gru_f1_s9 | | .venv/bin/python experiments/res_gru_loro.py --fold 1 --seed 9
+res_gru_f2_s9 | | .venv/bin/python experiments/res_gru_loro.py --fold 2 --seed 9
+res_gru_f3_s9 | | .venv/bin/python experiments/res_gru_loro.py --fold 3 --seed 9
+res_gru_f4_s9 | | .venv/bin/python experiments/res_gru_loro.py --fold 4 --seed 9
+res_qphys_f1_s0 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 0 --tag q_phys --extra phys:capLiC
+res_qonly_f1_s0 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 0 --tag q_only --qonly
+res_qphys_f2_s0 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 0 --tag q_phys --extra phys:capLiC
+res_qonly_f2_s0 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 0 --tag q_only --qonly
+res_qphys_f3_s0 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 0 --tag q_phys --extra phys:capLiC
+res_qonly_f3_s0 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 0 --tag q_only --qonly
+res_qphys_f4_s0 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 0 --tag q_phys --extra phys:capLiC
+res_qonly_f4_s0 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 0 --tag q_only --qonly
+res_qphys_f1_s1 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 1 --tag q_phys --extra phys:capLiC
+res_qonly_f1_s1 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 1 --tag q_only --qonly
+res_qphys_f2_s1 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 1 --tag q_phys --extra phys:capLiC
+res_qonly_f2_s1 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 1 --tag q_only --qonly
+res_qphys_f3_s1 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 1 --tag q_phys --extra phys:capLiC
+res_qonly_f3_s1 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 1 --tag q_only --qonly
+res_qphys_f4_s1 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 1 --tag q_phys --extra phys:capLiC
+res_qonly_f4_s1 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 1 --tag q_only --qonly
+res_qphys_f1_s2 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 2 --tag q_phys --extra phys:capLiC
+res_qonly_f1_s2 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 2 --tag q_only --qonly
+res_qphys_f2_s2 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 2 --tag q_phys --extra phys:capLiC
+res_qonly_f2_s2 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 2 --tag q_only --qonly
+res_qphys_f3_s2 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 2 --tag q_phys --extra phys:capLiC
+res_qonly_f3_s2 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 2 --tag q_only --qonly
+res_qphys_f4_s2 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 2 --tag q_phys --extra phys:capLiC
+res_qonly_f4_s2 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 2 --tag q_only --qonly
+res_qphys_f1_s3 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 3 --tag q_phys --extra phys:capLiC
+res_qonly_f1_s3 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 3 --tag q_only --qonly
+res_qphys_f2_s3 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 3 --tag q_phys --extra phys:capLiC
+res_qonly_f2_s3 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 3 --tag q_only --qonly
+res_qphys_f3_s3 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 3 --tag q_phys --extra phys:capLiC
+res_qonly_f3_s3 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 3 --tag q_only --qonly
+res_qphys_f4_s3 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 3 --tag q_phys --extra phys:capLiC
+res_qonly_f4_s3 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 3 --tag q_only --qonly
+res_qphys_f1_s4 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 4 --tag q_phys --extra phys:capLiC
+res_qonly_f1_s4 | | .venv/bin/python experiments/res_gruq.py --fold 1 --seed 4 --tag q_only --qonly
+res_qphys_f2_s4 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 4 --tag q_phys --extra phys:capLiC
+res_qonly_f2_s4 | | .venv/bin/python experiments/res_gruq.py --fold 2 --seed 4 --tag q_only --qonly
+res_qphys_f3_s4 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 4 --tag q_phys --extra phys:capLiC
+res_qonly_f3_s4 | | .venv/bin/python experiments/res_gruq.py --fold 3 --seed 4 --tag q_only --qonly
+res_qphys_f4_s4 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 4 --tag q_phys --extra phys:capLiC
+res_qonly_f4_s4 | | .venv/bin/python experiments/res_gruq.py --fold 4 --seed 4 --tag q_only --qonly

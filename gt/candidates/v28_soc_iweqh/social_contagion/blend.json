@@ -1,0 +1,12 @@
+{
+ "parts": [
+  {
+   "dir": "both",
+   "w": {
+    "adopters_a": 1.0,
+    "adopters_b": 1.0
+   }
+  }
+ ],
+ "note": "v8 core, 4-fit ensemble, fitted with importance weighting to the scored episodes' regime mixture + hold-form steady-state anchors (eq weight 3). Fixed points: (0,0,0)->98.3/79.2 (truth 99.0/78.4), (9,2,0.3)->239.6/148.1 (truth 241.4/147.1); no drift to t=3000. LORO 0.632, IW-LORO, EQ 0.890, metric-aligned estimate 0.729 (live v19d 0.625 -> public 0.6383)."
+}

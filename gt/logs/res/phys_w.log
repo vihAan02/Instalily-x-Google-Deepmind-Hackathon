@@ -1,0 +1,12 @@
+capLiCR300_w fold 001: level 0.973 inflow 0.945 outflow 0.967  a=11.19 b=2.195 P=67.68 ph=-0.005523 l0=0.805 l1=0.0008413 g=0.08766 c0=4.831 c1=0.3747 kL=-0.02317 kr=0.5008 cap=941 itau=300
+capLiCR300_w fold 002: level 0.972 inflow 0.953 outflow 0.934  a=11.27 b=2.187 P=67.69 ph=0.005296 l0=0.6091 l1=0.001241 g=0.08648 c0=5.38 c1=0.3471 kL=-0.02919 kr=0.362 cap=941 itau=300
+capLiCR300_w fold 003: level 0.925 inflow 0.896 outflow 0.957  a=10.97 b=2.221 P=67.84 ph=0.0317 l0=1.28 l1=0.0003189 g=0.1439 c0=4.545 c1=0.3924 kL=-0.0191 kr=1.089 cap=941 itau=300
+capLiCR300_w fold 004: level 0.986 inflow 0.932 outflow 0.987  a=11.27 b=2.182 P=67.69 ph=0.004307 l0=0.9938 l1=0.0007108 g=0.106 c0=4.803 c1=0.3745 kL=-0.03122 kr=0.3762 cap=941 itau=300
+capLiCR300_w LORO fold-mean: level 0.9640 inflow 0.9315 outflow 0.9611
+capLiCR300_w all-run fit in-sample [0.97   0.9477 0.9685] a=11.2 b=2.194 P=67.69 ph=0.000556 l0=0.929 l1=0.0007434 g=0.1033 c0=4.839 c1=0.374 kL=-0.02304 kr=0.4924 cap=941 itau=300
+capLiCD_w fold 001: level 0.969 inflow 0.945 outflow 0.967  a=11.3 b=2.195 P=67.68 ph=-0.006715 l0=0.6228 l1=0.0009811 g=0.07086 c0=4.749 c1=0.3826 kL=-0.03348 kd=0.2821 cap=941
+capLiCD_w fold 002: level 0.970 inflow 0.953 outflow 0.940  a=11.32 b=2.187 P=67.7 ph=0.00539 l0=0.4638 l1=0.001281 g=0.06757 c0=5.403 c1=0.3487 kL=-0.03668 kd=0.24 cap=941
+capLiCD_w fold 003: level 0.926 inflow 0.927 outflow 0.960  a=11.28 b=2.219 P=67.8 ph=0.0211 l0=1.383 l1=0.0002541 g=0.1622 c0=4.615 c1=0.3928 kL=-0.017 kd=0.2851 cap=941
+capLiCD_w fold 004: level 0.919 inflow 0.948 outflow 0.972  a=11.22 b=2.183 P=67.7 ph=0.008204 l0=0.8666 l1=0.0007881 g=0.08261 c0=4.777 c1=0.3747 kL=-0.01958 kd=0.4448 cap=941
+capLiCD_w LORO fold-mean: level 0.9457 inflow 0.9431 outflow 0.9600
+capLiCD_w all-run fit in-sample [0.971  0.9515 0.9716] a=11.29 b=2.194 P=67.69 ph=-0.001276 l0=0.7752 l1=0.0008172 g=0.08786 c0=4.873 c1=0.3762 kL=-0.02922 kd=0.313 cap=941

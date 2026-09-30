@@ -1,0 +1,51 @@
+{
+ "system": "ad_auction",
+ "a": "submission/ad_auction",
+ "b": "candidates/v23a_ad_seg3/ad_auction",
+ "agreement": 0.7382789764777004,
+ "per_obs": [
+  0.6918773732858315,
+  0.881637529653632,
+  0.6413220264936377
+ ],
+ "segments": [
+  [
+   "recovery",
+   {},
+   8
+  ],
+  [
+   "bid",
+   {
+    "bid": 4.3188615029092485
+   },
+   60
+  ],
+  [
+   "recovery",
+   {},
+   18
+  ],
+  [
+   "pulse",
+   {
+    "bid": 4.3456801946660395,
+    "budget_cap": 76.94619424169807,
+    "targeting_breadth": 0.7220881332649094
+   },
+   23
+  ],
+  [
+   "recovery",
+   {},
+   34
+  ],
+  [
+   "bid",
+   {
+    "bid": 4.011150125526838
+   },
+   7
+  ]
+ ]
+}

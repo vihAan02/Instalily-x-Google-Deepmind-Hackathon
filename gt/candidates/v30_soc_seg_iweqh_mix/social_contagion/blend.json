@@ -1,0 +1,12 @@
+{
+ "parts": [
+  {
+   "dir": "both",
+   "w": {
+    "adopters_a": 1.0,
+    "adopters_b": 1.0
+   }
+  }
+ ],
+ "note": "v14 three-audience core, 14-fit ensemble = 6 fits at anchor weight 3 + 8 at weight 6 (averages over the anchor-weight choice). LORO 0.640, est 0.7535."
+}

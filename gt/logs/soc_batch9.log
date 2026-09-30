@@ -1,0 +1,21 @@
+== v14_iweqh1L
+  IN-SAMPLE mean 0.754 [001 0.750, 002 0.778, 003 0.689, 004 0.752, 005 0.750, 006 0.807]  starts obj [0.735 0.734 0.719 0.717 0.716 0.715 0.715 0.713 0.706 0.701 0.7   0.699
+  LORO mean 0.652 [001 0.715, 002 0.763, 003 0.528, 004 0.512, 005 0.668, 006 0.727]  per-obs [0.627 0.677]
+v14_iweqh1L top-2 start ensemble: LORO 0.644 [0.716 0.763 0.547 0.561 0.695 0.58 ]
+v14_iweqh1L top-3 start ensemble: LORO 0.637 [0.713 0.765 0.541 0.551 0.683 0.568]
+v14_iweqh1L top-4 start ensemble: LORO 0.637 [0.713 0.764 0.546 0.568 0.666 0.562]
+v14_iweqh1L top-5 start ensemble: LORO 0.634 [0.714 0.758 0.546 0.57  0.655 0.558]
+v14_iweqh1L top-6 start ensemble: LORO 0.626 [0.713 0.758 0.544 0.566 0.644 0.531]
+v14_iweqh1L top-8 start ensemble: LORO 0.625 [0.703 0.765 0.545 0.56  0.614 0.565]
+v14_iweqh1L top-10 start ensemble: LORO 0.629 [0.703 0.764 0.546 0.558 0.636 0.567]
+== v14_iweqh2L
+  IN-SAMPLE mean 0.749 [001 0.749, 002 0.780, 003 0.679, 004 0.731, 005 0.755, 006 0.797]  starts obj [0.728 0.727 0.726 0.724 0.721 0.719 0.715 0.713 0.712 0.71  0.709 0.702
+  LORO mean 0.645 [001 0.710, 002 0.758, 003 0.502, 004 0.502, 005 0.714, 006 0.682]  per-obs [0.608 0.681]
+v14_iweqh2L top-2 start ensemble: LORO 0.652 [0.711 0.758 0.521 0.553 0.701 0.67 ]
+v14_iweqh2L top-3 start ensemble: LORO 0.646 [0.714 0.759 0.521 0.571 0.718 0.592]
+v14_iweqh2L top-4 start ensemble: LORO 0.644 [0.712 0.747 0.522 0.571 0.732 0.582]
+v14_iweqh2L top-5 start ensemble: LORO 0.628 [0.694 0.746 0.528 0.566 0.672 0.56 ]
+v14_iweqh2L top-6 start ensemble: LORO 0.629 [0.697 0.755 0.529 0.571 0.645 0.574]
+v14_iweqh2L top-8 start ensemble: LORO 0.619 [0.683 0.754 0.532 0.566 0.638 0.541]
+v14_iweqh2L top-10 start ensemble: LORO 0.619 [0.685 0.757 0.534 0.55  0.67  0.518]
+BATCH9DONE

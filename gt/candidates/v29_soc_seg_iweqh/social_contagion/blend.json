@@ -1,0 +1,12 @@
+{
+ "parts": [
+  {
+   "dir": "both",
+   "w": {
+    "adopters_a": 1.0,
+    "adopters_b": 1.0
+   }
+  }
+ ],
+ "note": "v14 three-audience core (relationship-led / incentive-led / deliberative, pools fixed 350/270), 6-fit ensemble, fitted with importance weighting to the scored episodes' regime mixture + hold-form steady-state anchors (eq weight 3). LORO 0.644 (live v19d 0.629), EQ 0.933 (live 0.545), metric-aligned estimate 0.749 (live 0.625 -> public 0.6383)."
+}

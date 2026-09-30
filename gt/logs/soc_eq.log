@@ -1,0 +1,6 @@
+== v8_eq1
+  IN-SAMPLE mean 0.725 [001 0.728, 002 0.716, 003 0.706, 004 0.647, 005 0.771, 006 0.782]  starts obj [0.712 0.706 0.706 0.706 0.701 0.701]
+  LORO mean 0.590 [001 0.646, 002 0.681, 003 0.498, 004 0.536, 005 0.708, 006 0.470]  per-obs [0.584 0.596]
+v8_eq1 top-3 start ensemble: LORO 0.628 [0.658 0.699 0.52  0.649 0.75  0.493]
+v8_eq1 top-6 start ensemble: LORO 0.633 [0.649 0.702 0.544 0.661 0.741 0.502]
+EQDONE (v8_eq3 dropped: only 3 workers; eq-weight 3 is covered by batch5 at full parallelism)

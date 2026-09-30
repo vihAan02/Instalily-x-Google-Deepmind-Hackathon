@@ -1,0 +1,8 @@
+  seg3_cold loro 1 done 132s
+  seg3_cold loro 2 done 138s
+  seg3_cold h200 -1 done 68s
+  seg3_cold loro 0 done 201s
+  seg3_cold loro 3 done 221s
+  seg3_cold full -1 done 288s
+seg3_cold                    loro  all 0.8701 eval 0.8924 fold-mean 0.8942 obs [0.905 0.874 0.831] folds [0.903 0.899 0.813 0.962]
+seg3_cold                    h200  all 0.8699 eval 0.9055 fold-mean 0.8986 obs [0.898 0.894 0.818] folds [0.911 0.917 0.846 0.92 ]

@@ -1,0 +1,18 @@
+Calibration (public delta = beta x local delta):
+  oof        all  n= 9 beta=1.17 corr=+0.82 sign-agree=67% resid=0.042
+  oof        eval n= 9 beta=1.18 corr=-0.27 sign-agree=78% resid=0.076
+  horizon200 all  n=30 beta=0.71 corr=+0.54 sign-agree=57% resid=0.056
+  horizon200 eval n=30 beta=0.66 corr=+0.38 sign-agree=67% resid=0.060
+
+Predicted public scores (reference = best public so far):
+  social v2 core (3-fit ensemble)      ref 0.5541 | mean pred 0.5990 | hori/all: +0.046->0.5867  hori/eval: +0.087->0.6114
+  supply grey-box alone                ref 0.6972 | mean pred 0.7878 | oof/all: +0.138->0.8582  oof/eval: +0.050->0.7562  hori/all: +0.151->0.8050  hori/eval: +0.053->0.7318
+  market 0.75 gb + 0.25 v4-GRU         ref 0.6457 | mean pred 0.7182 | hori/all: +0.152->0.7541  hori/eval: +0.056->0.6823
+  epidemic v6 with late gb             ref 0.7438 | mean pred 0.7473 | hori/all: +0.005->0.7475  hori/eval: +0.005->0.7472
+  ad grey-box late100                  ref 0.8635 | mean pred 0.8709 | oof/all: +0.009->0.8739  oof/eval: +0.004->0.8683  hori/all: +0.010->0.8706  hori/eval: +0.011->0.8710
+  power splice (mix load+freq, GRU renewable) exact 0.7647
+  hospital restore v3                  exact 0.6879
+  traffic restore v7                   exact 0.7915
+  market restore v4                    exact 0.6457
+  social restore v4                    exact 0.5541
+  supply restore v1                    exact 0.6972

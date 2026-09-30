@@ -1,0 +1,8 @@
+  seg2_late100 loro 3 done 76s
+  seg2_late100 loro 2 done 80s
+  seg2_late100 loro 0 done 93s
+  seg2_late100 loro 1 done 129s
+  seg2_late100 full -1 done 134s
+  seg2_late100 h200 -1 done 70s
+seg2_late100                 loro  all 0.8337 eval 0.8412 fold-mean 0.8593 obs [0.89  0.807 0.803] folds [0.87  0.861 0.773 0.933]
+seg2_late100                 h200  all 0.8485 eval 0.8580 fold-mean 0.8893 obs [0.915 0.856 0.775] folds [0.951 0.937 0.817 0.852]

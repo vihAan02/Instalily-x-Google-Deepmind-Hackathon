@@ -1,0 +1,16 @@
+capLi_m  fold 001: level 0.950 inflow 0.947 outflow 0.959  a=11.42 b=2.178 P=67.7 ph=0.0002567 l0=0.0986 l1=0.001443 g=-0.004064 cap=950.1 c0=4.729 c1=0.3814 kL=-0.05774
+capLi_m  fold 002: level 0.938 inflow 0.946 outflow 0.934  a=11.44 b=2.172 P=67.71 ph=0.01347 l0=0.2014 l1=0.001444 g=0.01083 cap=953.5 c0=5.558 c1=0.3333 kL=-0.05719
+capLi_m  fold 003: level 0.917 inflow 0.868 outflow 0.940  a=11.3 b=2.237 P=67.75 ph=0.005921 l0=1.228 l1=0.0002275 g=0.1202 cap=940.7 c0=4.28 c1=0.4018 kL=-0.005276
+capLi_m  fold 004: level 0.934 inflow 0.908 outflow 0.970  a=11.44 b=2.176 P=67.7 ph=0.001089 l0=0.5202 l1=0.0008182 g=0.03856 cap=944.6 c0=4.815 c1=0.3793 kL=-0.05765
+capLi_m  LORO fold-mean: level 0.9347 inflow 0.9174 outflow 0.9507
+capLi_m  all-run fit in-sample [0.9643 0.9391 0.9676] a=11.43 b=2.181 P=67.7 ph=0.002681 l0=0.7362 l1=0.0008638 g=0.06484 cap=946.3 c0=4.605 c1=0.3856 kL=-0.05592
+Traceback (most recent call last):
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/experiments/res_phys.py", line 185, in <module>
+    loro(v)
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/experiments/res_phys.py", line 160, in loro
+    p = fit(variant, tr)
+        ^^^^^^^^^^^^^^^^
+  File "/Users/vihaank/Desktop/deepmind hackathon/gt/experiments/res_phys.py", line 115, in fit
+    names = NAMES[variant]
+            ~~~~~^^^^^^^^^
+KeyError: 'capLiR300'

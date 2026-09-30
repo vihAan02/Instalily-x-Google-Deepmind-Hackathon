@@ -1,0 +1,1754 @@
+{
+ "system": "market",
+ "name": "maxdis150",
+ "params": {
+  "design": {
+   "system": "market",
+   "a": "submission/market",
+   "b": "candidates/_parts/market_gb/market",
+   "agreement": 0.562288148578391,
+   "per_obs": [
+    0.20343181077166395,
+    0.8020917068356849,
+    0.6813409281278244
+   ],
+   "segments": [
+    [
+     "intere",
+     {
+      "interest_rate": 0.08369498881461847
+     },
+     58
+    ],
+    [
+     "recovery",
+     {},
+     40
+    ],
+    [
+     "intere",
+     {
+      "interest_rate": 0.07000665099130894
+     },
+     30
+    ],
+    [
+     "recovery",
+     {},
+     22
+    ]
+   ]
+  }
+ },
+ "notes": "max-disagreement design submission/market vs candidates/_parts/market_gb/market",
+ "created": "2026-09-27 21:08:38",
+ "run_id": "-kpNFZbLcQ43KINUqDSLxjLrCVHi9fHR",
+ "initial": {
+  "price": 104.03276378937757,
+  "volume": 99.56486935946661,
+  "depth": 107.95053245053028
+ },
+ "labels": [
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "intere",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery",
+  "recovery"
+ ],
+ "actions": [
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.08369498881461847,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.07000665099130894,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  },
+  {
+   "interest_rate": 0.0,
+   "transaction_tax": 0.0
+  }
+ ],
+ "observations": [
+  {
+   "price": 104.29319535377287,
+   "volume": 69.22711331601144,
+   "depth": 108.24078623856002
+  },
+  {
+   "price": 104.23521693014298,
+   "volume": 48.93102910052836,
+   "depth": 108.14464288647429
+  },
+  {
+   "price": 104.14711511271003,
+   "volume": 34.348768111936316,
+   "depth": 108.11589920661362
+  },
+  {
+   "price": 104.05406520897027,
+   "volume": 24.93165663722575,
+   "depth": 108.19800079458714
+  },
+  {
+   "price": 103.99175700213016,
+   "volume": 18.39798078182335,
+   "depth": 108.1487029878657
+  },
+  {
+   "price": 103.90065563721947,
+   "volume": 14.038165230683477,
+   "depth": 107.59596012001128
+  },
+  {
+   "price": 103.77768236038692,
+   "volume": 10.8736706497763,
+   "depth": 106.69855746317037
+  },
+  {
+   "price": 103.68173406969323,
+   "volume": 8.629115936430427,
+   "depth": 105.67958720890216
+  },
+  {
+   "price": 103.60064915969024,
+   "volume": 7.077946714707629,
+   "depth": 104.468020624679
+  },
+  {
+   "price": 103.46842915466422,
+   "volume": 6.031510344979942,
+   "depth": 103.14101158377922
+  },
+  {
+   "price": 103.17336462663357,
+   "volume": 5.270008410564755,
+   "depth": 101.78571428930111
+  },
+  {
+   "price": 102.83289989637841,
+   "volume": 4.730492088380738,
+   "depth": 100.36559503826489
+  },
+  {
+   "price": 102.49192104167263,
+   "volume": 4.371037274681186,
+   "depth": 98.89953329128505
+  },
+  {
+   "price": 102.21806103380258,
+   "volume": 4.100801269311937,
+   "depth": 97.35463365027587
+  },
+  {
+   "price": 101.92743480535714,
+   "volume": 3.9242199279460466,
+   "depth": 95.80114173523994
+  },
+  {
+   "price": 101.60795715903082,
+   "volume": 3.790869804884361,
+   "depth": 94.51377344955888
+  },
+  {
+   "price": 101.26366158589316,
+   "volume": 3.6851570262865563,
+   "depth": 93.53007023629303
+  },
+  {
+   "price": 100.88567346710916,
+   "volume": 3.607792442553655,
+   "depth": 92.62565651589239
+  },
+  {
+   "price": 100.4571733575212,
+   "volume": 3.5533610041035155,
+   "depth": 91.58145457369386
+  },
+  {
+   "price": 100.01298804489156,
+   "volume": 3.511873061927529,
+   "depth": 90.44912214008508
+  },
+  {
+   "price": 99.56844448569463,
+   "volume": 3.4370633791048717,
+   "depth": 89.34747583950283
+  },
+  {
+   "price": 99.02514620935607,
+   "volume": 3.424165283465218,
+   "depth": 88.37704916922269
+  },
+  {
+   "price": 98.4455976117727,
+   "volume": 3.3860738738196816,
+   "depth": 87.59939423379585
+  },
+  {
+   "price": 97.91056616942745,
+   "volume": 3.369666554635773,
+   "depth": 86.7431438842417
+  },
+  {
+   "price": 97.38640433678695,
+   "volume": 3.3278426339647815,
+   "depth": 85.83629206278867
+  },
+  {
+   "price": 96.8644156724982,
+   "volume": 3.3324601459792165,
+   "depth": 84.93285021955568
+  },
+  {
+   "price": 96.30429071985985,
+   "volume": 3.3086164818226265,
+   "depth": 84.18406190418226
+  },
+  {
+   "price": 95.74549069080993,
+   "volume": 3.293732130445944,
+   "depth": 83.57565159679827
+  },
+  {
+   "price": 95.16167271712722,
+   "volume": 3.263006631443842,
+   "depth": 82.93851898104941
+  },
+  {
+   "price": 94.57099102628918,
+   "volume": 3.236141672734038,
+   "depth": 82.3133759364965
+  },
+  {
+   "price": 93.90401410320274,
+   "volume": 3.2330146199880843,
+   "depth": 81.84585899054389
+  },
+  {
+   "price": 93.20910624818293,
+   "volume": 3.2195032941304547,
+   "depth": 81.4467354264984
+  },
+  {
+   "price": 92.53791775917522,
+   "volume": 3.2004102747093666,
+   "depth": 81.0223711511605
+  },
+  {
+   "price": 91.95082095595791,
+   "volume": 3.1551338527979538,
+   "depth": 80.61315610012876
+  },
+  {
+   "price": 91.39076214192058,
+   "volume": 3.157159048740271,
+   "depth": 80.12514112896864
+  },
+  {
+   "price": 90.82748650776627,
+   "volume": 3.129197491533273,
+   "depth": 79.59128532798212
+  },
+  {
+   "price": 90.252203817478,
+   "volume": 3.1410286720953176,
+   "depth": 79.07997820911086
+  },
+  {
+   "price": 89.67927609157016,
+   "volume": 3.111606639561237,
+   "depth": 78.69973407519726
+  },
+  {
+   "price": 89.12802311325521,
+   "volume": 3.0761177104545077,
+   "depth": 78.40669704939478
+  },
+  {
+   "price": 88.55805462145779,
+   "volume": 3.0743117592455795,
+   "depth": 78.19194000648767
+  },
+  {
+   "price": 87.98884182875751,
+   "volume": 3.063220517665348,
+   "depth": 77.9655228868028
+  },
+  {
+   "price": 87.41709992971265,
+   "volume": 3.046789802171602,
+   "depth": 77.70751446399062
+  },
+  {
+   "price": 86.81241695219947,
+   "volume": 3.012124920174906,
+   "depth": 77.45776479340317
+  },
+  {
+   "price": 86.12960552363995,
+   "volume": 3.0079900609380457,
+   "depth": 77.22000821888017
+  },
+  {
+   "price": 85.42287807924889,
+   "volume": 2.986813883645595,
+   "depth": 76.95132364027118
+  },
+  {
+   "price": 84.78472029695868,
+   "volume": 2.975599733573872,
+   "depth": 76.72504051696674
+  },
+  {
+   "price": 84.24062919997081,
+   "volume": 2.9505132411528074,
+   "depth": 76.55941668299057
+  },
+  {
+   "price": 83.75605083327345,
+   "volume": 2.9234762496211886,
+   "depth": 76.39159427124152
+  },
+  {
+   "price": 83.25345342932474,
+   "volume": 2.9383780725457367,
+   "depth": 76.24827309524447
+  },
+  {
+   "price": 82.75156324404291,
+   "volume": 2.898846334194715,
+   "depth": 76.09031979311959
+  },
+  {
+   "price": 82.23151615216433,
+   "volume": 2.883868192309519,
+   "depth": 75.88131810670805
+  },
+  {
+   "price": 81.71009118129223,
+   "volume": 2.841727165689858,
+   "depth": 75.74996776109083
+  },
+  {
+   "price": 81.18432917620473,
+   "volume": 2.811375518893115,
+   "depth": 75.56103267398342
+  },
+  {
+   "price": 80.69975697234135,
+   "volume": 2.7984743011299122,
+   "depth": 75.29567454867991
+  },
+  {
+   "price": 80.19468403358748,
+   "volume": 2.7723185312674,
+   "depth": 75.09565986950429
+  },
+  {
+   "price": 79.70590427386576,
+   "volume": 2.725379599313857,
+   "depth": 74.95574039458606
+  },
+  {
+   "price": 79.20101011695799,
+   "volume": 2.699977001555176,
+   "depth": 74.90072603443967
+  },
+  {
+   "price": 78.65240107859448,
+   "volume": 2.6619711874085272,
+   "depth": 75.11161128236024
+  },
+  {
+   "price": 78.15829532077333,
+   "volume": 2.6697477807322882,
+   "depth": 76.41939730313663
+  },
+  {
+   "price": 78.13654080312756,
+   "volume": 2.59236628991446,
+   "depth": 77.73582717823815
+  },
+  {
+   "price": 78.1154221411016,
+   "volume": 2.51122367022882,
+   "depth": 79.03126034977306
+  },
+  {
+   "price": 78.0958129750404,
+   "volume": 2.4230840121928816,
+   "depth": 80.07917304787642
+  },
+  {
+   "price": 78.0787234590014,
+   "volume": 2.3287437702065934,
+   "depth": 80.94620946068284
+  },
+  {
+   "price": 78.06520292669732,
+   "volume": 2.2329541685477334,
+   "depth": 81.96287484076062
+  },
+  {
+   "price": 78.05638456132424,
+   "volume": 2.142350300951451,
+   "depth": 82.8667873628282
+  },
+  {
+   "price": 78.05319040053212,
+   "volume": 2.0634432903585638,
+   "depth": 83.51867143948753
+  },
+  {
+   "price": 78.05647310853148,
+   "volume": 2.0016810050471254,
+   "depth": 84.00830143239128
+  },
+  {
+   "price": 78.06676547470252,
+   "volume": 1.960513276818085,
+   "depth": 84.53368679450506
+  },
+  {
+   "price": 78.08426588653607,
+   "volume": 1.9387356753324758,
+   "depth": 85.0696631298682
+  },
+  {
+   "price": 78.10899271000504,
+   "volume": 1.931675249640217,
+   "depth": 85.40178327300733
+  },
+  {
+   "price": 78.14087069960078,
+   "volume": 1.933424809257186,
+   "depth": 85.65494972408192
+  },
+  {
+   "price": 78.17984778524789,
+   "volume": 1.9389264634213257,
+   "depth": 85.8936041376597
+  },
+  {
+   "price": 78.22593984151189,
+   "volume": 1.9452771242265003,
+   "depth": 86.20602821844832
+  },
+  {
+   "price": 78.27897685276405,
+   "volume": 1.95098441492509,
+   "depth": 86.603357176753
+  },
+  {
+   "price": 78.3385743820132,
+   "volume": 1.9559155571501294,
+   "depth": 86.86863479705809
+  },
+  {
+   "price": 78.40407820303776,
+   "volume": 1.960195934676378,
+   "depth": 87.13137285464171
+  },
+  {
+   "price": 78.47503917749813,
+   "volume": 1.9642950669984942,
+   "depth": 87.51691850464154
+  },
+  {
+   "price": 78.55094866041921,
+   "volume": 1.9679747105231153,
+   "depth": 87.67917575178147
+  },
+  {
+   "price": 78.63121490627447,
+   "volume": 1.9715223815789633,
+   "depth": 87.73726994497153
+  },
+  {
+   "price": 78.71509615656882,
+   "volume": 1.9751088707165123,
+   "depth": 88.1094375751169
+  },
+  {
+   "price": 78.8018090279024,
+   "volume": 1.9784572986885265,
+   "depth": 88.51025714097597
+  },
+  {
+   "price": 78.89042998950904,
+   "volume": 1.981030317573596,
+   "depth": 88.64903397109644
+  },
+  {
+   "price": 78.98035542749362,
+   "volume": 1.9827024683148555,
+   "depth": 88.63195439678583
+  },
+  {
+   "price": 79.07126023459438,
+   "volume": 1.983763932755399,
+   "depth": 88.87910725560103
+  },
+  {
+   "price": 79.16289163517588,
+   "volume": 1.984656216688279,
+   "depth": 89.04262575305593
+  },
+  {
+   "price": 79.25494590905072,
+   "volume": 1.985060200710339,
+   "depth": 89.15257564185572
+  },
+  {
+   "price": 79.34717409593058,
+   "volume": 1.9853623374480611,
+   "depth": 89.36577361089255
+  },
+  {
+   "price": 79.43937473050724,
+   "volume": 1.9859293545396928,
+   "depth": 89.31681953474795
+  },
+  {
+   "price": 79.53142099635097,
+   "volume": 1.986468550783697,
+   "depth": 89.3825599519758
+  },
+  {
+   "price": 79.62340275305282,
+   "volume": 1.9864344845197024,
+   "depth": 89.70097041104894
+  },
+  {
+   "price": 79.71543296587168,
+   "volume": 1.9861849132117093,
+   "depth": 90.05018987409659
+  },
+  {
+   "price": 79.80771857638852,
+   "volume": 1.985458909298114,
+   "depth": 90.04827107044729
+  },
+  {
+   "price": 79.9004125262267,
+   "volume": 1.9846663094990296,
+   "depth": 89.85565389990695
+  },
+  {
+   "price": 79.99370250555684,
+   "volume": 1.9844162078138148,
+   "depth": 89.69133965327093
+  },
+  {
+   "price": 80.08767338052175,
+   "volume": 1.9832181247829828,
+   "depth": 89.69372057606648
+  },
+  {
+   "price": 80.1822364051816,
+   "volume": 1.9799914440237323,
+   "depth": 90.01060626508426
+  },
+  {
+   "price": 80.27711733549128,
+   "volume": 1.974982575350895,
+   "depth": 90.41885040634322
+  },
+  {
+   "price": 80.37217463138049,
+   "volume": 1.9693569890534146,
+   "depth": 90.56717831996001
+  },
+  {
+   "price": 80.57096680400501,
+   "volume": 1.9658355069099869,
+   "depth": 90.52846102903705
+  },
+  {
+   "price": 80.45884961756677,
+   "volume": 1.94924392831517,
+   "depth": 90.42136060964067
+  },
+  {
+   "price": 80.39138830490161,
+   "volume": 1.9331037373201039,
+   "depth": 89.95832493873695
+  },
+  {
+   "price": 80.37099071791057,
+   "volume": 1.9184067441024861,
+   "depth": 89.71749189727524
+  },
+  {
+   "price": 80.41464851082182,
+   "volume": 1.9067297037166244,
+   "depth": 90.11841663161907
+  },
+  {
+   "price": 80.45842623766642,
+   "volume": 1.9002070787061058,
+   "depth": 90.07371311777754
+  },
+  {
+   "price": 80.46185038955635,
+   "volume": 1.9006613235969358,
+   "depth": 90.0512522293734
+  },
+  {
+   "price": 80.42959926942702,
+   "volume": 1.908455702398248,
+   "depth": 90.11711147123933
+  },
+  {
+   "price": 80.33049350377334,
+   "volume": 1.923348044415932,
+   "depth": 90.02606782969761
+  },
+  {
+   "price": 80.19216275574325,
+   "volume": 1.944211711350438,
+   "depth": 89.91274387097141
+  },
+  {
+   "price": 80.03537566740576,
+   "volume": 1.9693640606658447,
+   "depth": 90.1609034151187
+  },
+  {
+   "price": 79.85220323398116,
+   "volume": 1.9969037225072084,
+   "depth": 90.30118240894285
+  },
+  {
+   "price": 79.65397068502514,
+   "volume": 2.0248340973576857,
+   "depth": 90.16969386215207
+  },
+  {
+   "price": 79.43069887957336,
+   "volume": 2.0513010953454014,
+   "depth": 90.14379618720366
+  },
+  {
+   "price": 79.16343957372658,
+   "volume": 2.075303249683328,
+   "depth": 90.17760852109373
+  },
+  {
+   "price": 78.86608995881467,
+   "volume": 2.096236692028409,
+   "depth": 90.1234222882192
+  },
+  {
+   "price": 78.60163140430173,
+   "volume": 2.114071876071951,
+   "depth": 90.05589130981924
+  },
+  {
+   "price": 78.35285564397242,
+   "volume": 2.12897595010833,
+   "depth": 90.09891653136856
+  },
+  {
+   "price": 78.10290116892912,
+   "volume": 2.140886480833688,
+   "depth": 90.20261907912263
+  },
+  {
+   "price": 77.83008421449641,
+   "volume": 2.1496666174852774,
+   "depth": 90.23868856455572
+  },
+  {
+   "price": 77.56112274543206,
+   "volume": 2.155356717131509,
+   "depth": 89.97372009063051
+  },
+  {
+   "price": 77.31125521228556,
+   "volume": 2.158212414626433,
+   "depth": 89.91431476555157
+  },
+  {
+   "price": 77.02818107595766,
+   "volume": 2.1586085638047736,
+   "depth": 89.87537517791861
+  },
+  {
+   "price": 76.71280756904719,
+   "volume": 2.1566651983824294,
+   "depth": 89.9379128053545
+  },
+  {
+   "price": 76.37981115400473,
+   "volume": 2.152555062130297,
+   "depth": 89.6468540141497
+  },
+  {
+   "price": 76.04954650660518,
+   "volume": 2.1468399757776067,
+   "depth": 89.50031339565484
+  },
+  {
+   "price": 75.70812748045674,
+   "volume": 2.140076998595561,
+   "depth": 89.55023102298178
+  },
+  {
+   "price": 75.37632761124999,
+   "volume": 2.132759214717808,
+   "depth": 89.34070568261671
+  },
+  {
+   "price": 75.06499715938206,
+   "volume": 2.1249649280643657,
+   "depth": 89.15030217856018
+  },
+  {
+   "price": 74.78072169910506,
+   "volume": 2.117096648641854,
+   "depth": 89.17889357994758
+  },
+  {
+   "price": 74.44524828200494,
+   "volume": 2.1174007258984933,
+   "depth": 88.92636797679756
+  },
+  {
+   "price": 74.28318004310508,
+   "volume": 2.1015664485855052,
+   "depth": 89.0703878376057
+  },
+  {
+   "price": 74.12200941419363,
+   "volume": 2.0857321688805674,
+   "depth": 89.23236977086692
+  },
+  {
+   "price": 73.96261990749537,
+   "volume": 2.0698978841595337,
+   "depth": 89.40179592665112
+  },
+  {
+   "price": 73.80686659390541,
+   "volume": 2.0540635924618216,
+   "depth": 89.60169980101853
+  },
+  {
+   "price": 73.65576607060699,
+   "volume": 2.038229292007568,
+   "depth": 89.76868616826094
+  },
+  {
+   "price": 73.51019059596442,
+   "volume": 2.022394980613557,
+   "depth": 89.90124237620951
+  },
+  {
+   "price": 73.37133735892617,
+   "volume": 2.0065606563363163,
+   "depth": 89.99143332614634
+  },
+  {
+   "price": 73.23997392892645,
+   "volume": 1.9907263181735058,
+   "depth": 90.03012690879423
+  },
+  {
+   "price": 73.11609475894855,
+   "volume": 1.9748919665952347,
+   "depth": 90.06411152025066
+  },
+  {
+   "price": 72.9988604657547,
+   "volume": 1.959057602176219,
+   "depth": 90.09272125455271
+  },
+  {
+   "price": 72.88772434472942,
+   "volume": 1.943223226987414,
+   "depth": 90.08479767283204
+  },
+  {
+   "price": 72.7824236155897,
+   "volume": 1.9273888440680218,
+   "depth": 90.07460605630189
+  },
+  {
+   "price": 72.68270897006548,
+   "volume": 1.911554456286326,
+   "depth": 90.03012098495023
+  },
+  {
+   "price": 72.58851719341115,
+   "volume": 1.8957200661017242,
+   "depth": 89.99886739433711
+  },
+  {
+   "price": 72.49930873015443,
+   "volume": 1.879885676441628,
+   "depth": 89.94961240430328
+  },
+  {
+   "price": 72.41418173292513,
+   "volume": 1.8640512903492654,
+   "depth": 89.9106314376178
+  },
+  {
+   "price": 72.33222860792935,
+   "volume": 1.8482169097840577,
+   "depth": 89.8994003627857
+  },
+  {
+   "price": 72.25289896913539,
+   "volume": 1.8323825355223766,
+   "depth": 89.93377788813778
+  },
+  {
+   "price": 72.17603248469594,
+   "volume": 1.816548167258527,
+   "depth": 89.94009588393084
+  },
+  {
+   "price": 72.10093653222938,
+   "volume": 1.8007138039026493,
+   "depth": 89.8696804813617
+  },
+  {
+   "price": 72.02668688039103,
+   "volume": 1.7848794430089159,
+   "depth": 89.77591886363837
+  }
+ ],
+ "extras": [
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ],
+ "segments": [
+  [
+   "intere",
+   {
+    "interest_rate": 0.08369498881461847,
+    "transaction_tax": 0.0
+   },
+   58
+  ],
+  [
+   "recovery",
+   {
+    "interest_rate": 0.0,
+    "transaction_tax": 0.0
+   },
+   40
+  ],
+  [
+   "intere",
+   {
+    "interest_rate": 0.07000665099130894,
+    "transaction_tax": 0.0
+   },
+   30
+  ],
+  [
+   "recovery",
+   {
+    "interest_rate": 0.0,
+    "transaction_tax": 0.0
+   },
+   22
+  ]
+ ],
+ "complete": true,
+ "budget_after": 0,
+ "file": "006_maxdis150.json",
+ "clean": {
+  "method": "whittaker-henderson per constant-control segment, discrepancy principle",
+  "noise_std": {
+   "price": 0.3229969051914938,
+   "volume": 0.013738411038405089,
+   "depth": 0.21446699725675086
+  }
+ }
+}

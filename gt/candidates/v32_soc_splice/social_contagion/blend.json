@@ -1,0 +1,26 @@
+{
+ "parts": [
+  {
+   "dir": "p_v14eq3",
+   "w": {
+    "adopters_a": 0.0,
+    "adopters_b": 1.0
+   }
+  },
+  {
+   "dir": "p_v8eq3",
+   "w": {
+    "adopters_a": 0.0,
+    "adopters_b": 2.0
+   }
+  },
+  {
+   "dir": "p_v14eq1",
+   "w": {
+    "adopters_a": 1.0,
+    "adopters_b": 1.0
+   }
+  }
+ ],
+ "note": "per-observable splice chosen by IW-LORO (the judge calibrated on v29/v30): adopters_a = v14 --iw --eq 1 --eq_hold 16-start top-4 (IWa 0.6500 vs v29 0.6426); adopters_b = 1x v14 eq3 ens6 + 2x v8 eq3 ens6 + 1x v14 eq1 ens4 (IWb 0.6920 vs v29 0.6857). IW-LORO 0.6710 vs v29 0.6641; all parts equilibrium-anchored."
+}

@@ -1,0 +1,8 @@
+  seg_eq loro 2 done 23s
+  seg_eq full -1 done 27s
+  seg_eq loro 3 done 28s
+  seg_eq loro 0 done 40s
+  seg_eq loro 1 done 45s
+  seg_eq h200 -1 done 25s
+seg_eq                       loro  all 0.8259 eval 0.8257 fold-mean 0.8507 obs [0.876 0.792 0.809] folds [0.852 0.837 0.768 0.945]
+seg_eq                       h200  all 0.8321 eval 0.8281 fold-mean 0.8467 obs [0.907 0.815 0.775] folds [0.849 0.847 0.821 0.87 ]
