@@ -173,3 +173,28 @@ and the rate-axis predicts -0.014; the latter comes from a controlled experiment
 rate-only dynamics transfer - the bet the board has refused twice. Also note t14b inherits the grey-box's weaker depth
 destruction (sustained-rate depth 97.5 vs v4's 86.5, sustained-pulse 25.3 vs 11.1) where run 004 (depth -> 10.9) says
 v4 is right; the price-only splice removes that, which is why any upload here should be a per-observable splice.
+
+## 8. What the 60 free resets settle (0 steps)
+
+`research/fetch_free.py market --resets 30` took the reset sample to 60 (budget re-confirmed: 0 steps).
+
+**The disclosed reset box is exactly independent uniform**, so mk_episodes' sampling is validated:
+
+| observable | min | max | mean | sd | uniform-box mean/sd | KS p | outside box |
+|---|---|---|---|---|---|---|---|
+| price | 90.37 | 109.65 | 100.17 | 5.68 | 100.0 / 5.77 | 0.873 | 0 |
+| volume | 81.12 | 118.84 | 100.65 | 11.36 | 100.0 / 11.55 | 0.587 | 0 |
+| depth | 81.66 | 119.98 | 97.79 | 10.62 | 100.0 / 11.55 | 0.050 | 0 |
+
+All pairwise correlations |r| < 0.04 (95% CI +-0.26 at n=60), and the price x depth terciles are flat. Depth's p=0.050
+is the weakest of three tests and not significant after correcting for that, so no reason to model a skew.
+
+**Initial-condition coverage is uneven but harmless.** Our six runs sit at box fractions price 0.27-0.96, volume
+0.18-0.59, depth 0.45-0.89 - nothing starts with high volume or low depth. But v4-vs-t14b divergence is flat in how far
+an episode starts from the nearest training initial (price gap 0.96 / 0.97 / 0.92 sigma for near / middle / far thirds,
+corr -0.04), and the depth gap is *smaller* at low initial depth (corr +0.325 the other way, 0.24 sigma vs 0.33).
+005/006 sit only 0.26 of the box from the nearest of runs 001-004.
+
+**So the reset box is not where market's uncertainty lives - the rate-only control regime is, and always was.** The free
+resets confirm the synthesised episode distribution is right, and rule out initial-condition extrapolation as the
+explanation for v4's 005/006 price failure. Nothing here changes the recommendation in section 7.
