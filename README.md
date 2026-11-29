@@ -1,140 +1,280 @@
-# Ground Truth: Instalily × Google DeepMind Toronto 26
+<div align="center">
 
-This is an individual research-and-forecasting hackathon, running **Sep 22–30, 2026** (America/Toronto).
+<img src="assets/hero.svg" width="100%" alt="Ground Truth banner: forecasting ten hidden simulators 4,000 steps ahead. Top 12, invited to present as a finalist. The mean public score rose from 0.597 to 0.767. Below, three of the ten systems (epidemic daily cases, wildlife prey, power-grid load): my final models' open-loop forecasts draw themselves under 800 steps of recorded readings." />
 
-This repo holds our research data, modeling code, submitted forecasters and the plan we are working to.
+<br />
 
-- `toronto26-participant-kit/`: the organizers' kit, unchanged: rules, briefs, FAQ, starter client and baseline.
-- `gt/`: our work: tools, experiment data, models, submissions and the upload ledger ([gt/LOG.md](gt/LOG.md)).
+**[The challenge](#the-challenge)** · **[How it works](#how-it-works)** · **[Results](#results)** · **[What I learned](#what-i-learned)** · **[Reproduce](#reproducing-the-results)** · **[Repo map](#repository-structure)**
 
----
+</div>
 
-## 1. The task
+<br />
 
-There are **ten black-box simulators**: epidemic, market, traffic, power_grid, supply_chain, wildlife, reservoir, ad_auction, social_contagion and hospital_queue. For each one we only see named controls and noisy observables. The equations and parameters are hidden. Each system also has **three candidate hidden mechanisms, and exactly two are switched on**.
+Ten black-box simulators, a hard budget of 2,000 paid steps each, and one job: write a forecaster that predicts every observable for **4,000 steps** from nothing but the starting values and the control schedule. No feedback, no peeking, no network.
+
+Three model families, chosen per system by what the public leaderboard confirmed, and one release loop:
+
+- **Fading-memory regression**: control histories at many time scales fed to tree and linear models. Fast, and it cannot diverge.
+- **Neural state models**: GRUs trained on whole runs from reset, exported to pure numpy, plus *teacher* GRUs pre-trained on long synthetic episodes from my physics models.
+- **Grey-box physics**: hand-written compartments, queues, water balances and audience funnels with fitted parameters. This is where the largest gains came from.
+- **A strict release loop**: every candidate validated on 40 × 4,000 steps locally, a prediction recorded *before* its score arrived, and nothing promoted to the final set until it had won publicly.
+
+The mean public score went from **0.597 to 0.767** (+0.170), **every one of the ten systems improved**, and I finished in the **Top 12**, invited to present as a finalist.
+
+## Key results
 
 | | |
 |---|---|
-| **Research budget** | 2,000 simulator steps per system for the whole week, with no refills. Reset, brief, documents and budget calls are free. |
-| **What we submit** | One `predict(initial, interventions, context)` per system, written in pure numpy/scipy/sklearn/joblib. |
-| **How it is scored** | 40 hidden episodes × **4,000 steps** per system. We get the noisy initial observation and the full control schedule, and nothing after that. |
-| **Metric** | Each observable at each tick scores `1 / (1 + abs(error) / σ)` against the **noiseless** truth. This is averaged over ticks, observables and episodes. |
-| **Episode types** | Sustained operation, action order, recovery history and composition, weighted 25% each. |
-| **Overall score** | The mean over all 10 systems. A missing or crashed system counts as 0. |
-| **Runtime limits** | Python 3.12, 2 CPUs, 3 GiB RAM, **1,200 s for all 40 × 4,000 steps**, no network. |
+| **Systems** | 10 simulated domains, 2 to 4 observables each |
+| **Research budget** | 2,000 simulator steps per system; **18,200 of 20,000** spent |
+| **Forecast task** | 40 hidden episodes × 4,000 steps per system, open-loop |
+| **Mean public score** | **0.597 → 0.767** |
+| **Absolute improvement** | **+0.170** |
+| **Relative improvement** | **+28.5%** |
+| **Best system** | Ad auction, **0.894** (from 0.578) |
+| **Largest gain** | Ad auction **+0.316**, epidemic **+0.276**, reservoir **+0.224** |
+| **Placement** | **Top 12**, invited to present as a finalist |
+| **Releases** | 31 model versions, 56 packaged uploads, all logged in [`gt/LOG.md`](gt/LOG.md) |
 
-### Facts that shape our strategy
-- **The simulators are deterministic.** Only the measurements are noisy, and scoring compares against the noise-free values.
-- **Every episode starts from the same hidden reset state.** Only the observable starting values vary, so the startup behavior is learnable.
-- **The physics is identical everywhere.** Development, public and final scoring all use the same system, so a public score is a real validation signal that costs zero simulator steps.
-- **Scored runs (4,000 steps) are longer than our whole budget (2,000).** We can never watch late-time behavior directly. We need models whose *structure* extrapolates, not curve fits.
-- **The metric is bounded and error-tolerant**, a bit like mean absolute error with a cap. Getting the settled level for each control setting and the main time constants right earns most of the points.
+Every score here is a public-leaderboard number copied from [`gt/LOG.md`](gt/LOG.md). The models are deterministic, so a re-upload of an identical file reproduces its score to four decimals, which I used repeatedly as a check.
 
----
+## The challenge
 
-## 2. Deadlines and upload rules
+Each simulator is a hidden dynamical system. I see named controls $u_t$ and noisy observables $y_t$; the equations, parameters and internal state $x_t$ are not given:
 
-| When (Toronto) | What |
-|---|---|
-| Tue Sep 22 | Development opened |
-| Wed Sep 23, 09:00 | Public leaderboard opened |
-| **Daily 23:30** | Public standings sweep (the latest accepted public upload that day counts) |
-| **Daily 00:00** | Upload slots reset: **3 accepted uploads per system per day, shared between Public and Final** |
-| **Mon Sep 28, 12:00** | **Final uploads open.** Public models do *not* carry over; they must be re-uploaded in the Final tab |
-| **Wed Sep 30, 12:00** | **All uploads close.** Final scores stay hidden until then |
+```math
+x_{t+1} = f(x_t, u_t), \qquad y_t = g(x_t) + \varepsilon_t
+```
 
-Upload rules:
-- **The latest upload counts, not the best.** If a new model scores worse, we re-upload the previous one.
-- **A crash still uses its slot.** Every model goes through `gt/tools/validate.py` before upload.
-- **An upload is all-or-nothing.** If any included system has no slots left, nothing is accepted.
-- **Nothing goes into the Final tab until the same model has scored well in Public.** Final scores stay hidden until close.
+Each system also has three candidate hidden mechanisms (fatigue, memory, spillback and so on), and exactly two of them are switched on.
 
----
+<details>
+<summary><b>The ten systems: controls and observables</b></summary>
 
-## 3. Weekly plan
+<br />
 
-| Day | Focus | Status |
+| System | Controls (inputs) | Observables (outputs) |
 |---|---|---|
-| **Wed Sep 23** | Setup: Python 3.12 environment pinned to the scoring versions, validator, packager, ledger. Free data for all 10 systems. First round of experiments (probe, pulse-and-rest, 800-step random run; 1,400 steps each). **v1** generic model uploaded for all 10 → **0.597**. **v1.1** reservoir physical model → reservoir 0.618 → **0.791**. | ✅ done |
-| **Thu Sep 24** | Stateful models. **v2**: physical epidemic model, physical social_contagion model, and v1 averaged with the new neural model for 7 systems → mean **0.666**. v2.1: supply_chain reverted to v1 (0.697), social refit (0.501, worse). Next: long steady-setting runs on the remaining systems, physical models for hospital_queue and wildlife, and reverting social to v2. | 🔄 in progress |
-| **Fri Sep 25** | Triage by public-score headroom. Identify which 2 of the 3 hidden mechanisms each system uses, with targeted experiments (Gemma helps design them). Physical models for market, ad_auction, supply_chain and power_grid. | planned |
-| **Sat Sep 26** | Specialize: finish physical models for every system below the median, combine physical models with the neural model where both are good, and roll back anything that scores worse. | planned |
-| **Sun Sep 27** | Spend the 300-step reserves on failure-mode and validation runs, then do the last refits. Robustness checks: timing, non-numeric values, edge schedules. **Freeze one final candidate per system**, tagged in git. | planned |
-| **Mon Sep 28** | Morning: last public improvements. **From 12:00, upload the best publicly-validated model for all 10 systems to Final** as a safety net. | planned |
-| **Tue Sep 29** | Last improvement cycle: public upload → wait for the score → only if better, upload the same model to Final. Code freeze in the evening. | planned |
-| **Wed Sep 30** | By ~10:00, re-upload to Final only what Tuesday's public scores confirmed. Check that all 10 final receipts say "accepted". **No changes after 11:00.** | planned |
+| Epidemic | school closure, mask mandate, vaccination rate | daily cases, hospital load |
+| Market | interest rate, transaction tax | price, volume, depth |
+| Traffic | signal timing, lane closure, toll, ramp metering, freight priority, clearance effort | flow A, flow B, speed A, speed B |
+| Power grid | price signal, reserve dispatch, charging allowance, interconnector | load, frequency, renewable share |
+| Supply chain | order quantity, lead-time buy, product mix, production effort, receiving effort, maintenance | shipments, supplier inventory, retail inventory |
+| Wildlife | hunting quota, habitat protection, corridor access | prey and predators, north and south |
+| Reservoir | release rate, irrigation allocation, withdrawal depth, aeration | level, inflow, outflow, quality |
+| Ad auction | bid, budget cap, targeting breadth | win rate, spend, conversions |
+| Social contagion | seeding, incentive, bridge outreach | adopters A, adopters B |
+| Hospital queue | staffing, elective scheduling, diagnostic allocation, urgent priority, overtime, follow-up capacity | wait time, queue, discharges |
 
----
+</details>
 
-## 4. How we model
+**What makes it hard**
 
-We use three model families. For each system we pick whichever one, or combination, scores best **on the public leaderboard**.
+- **The horizon is longer than the budget.** Scored episodes run 4,000 steps; my whole budget per system was 2,000. Late-time behavior can never be watched directly, so a model's *structure* has to extrapolate.
+- **Open-loop.** The forecaster gets the noisy first observation and the full schedule, then nothing. Errors compound.
+- **Hidden memory.** Fatigue, waning immunity, relationship memory and queue backlogs make the response depend on the whole control history.
+- **Strict runtime.** Pure numpy/scipy/sklearn/joblib, Python 3.12, 2 CPUs, 3 GiB, and **1,200 s for all 40 × 4,000 steps**.
+
+**Scoring.** Each observable at each tick scores against the *noiseless* truth, then everything is averaged over ticks, observables, episodes and finally the ten systems:
+
+```math
+s = \frac{1}{1 + |\hat{y} - y| / \sigma}
+```
+
+Episodes are split evenly between sustained operation, action order, recovery history and composition.
+
+## How it works
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#000000", "primaryColor": "#0d1117", "primaryTextColor": "#f2f5f8", "primaryBorderColor": "#7cc4ff", "lineColor": "#7cc4ff", "clusterBkg": "#000000", "clusterBorder": "#2d333b", "titleColor": "#a3adb8", "edgeLabelBackground": "#000000"}}}%%
+flowchart LR
+  subgraph W[" "]
+  direction LR
+  subgraph E["1 · Experiments"]
+    direction TB
+    A["Free resets, briefs<br/>and scoring context"] --> B["Designed runs<br/>probe · pulse-rest<br/>random holds · sustained"]
+    B --> C["Max-disagreement runs<br/>where models disagree"]
+  end
+  subgraph M["2 · Model ladder"]
+    direction TB
+    D["M1 fading-memory<br/>trees + ridge"] --> F["M2 GRU<br/>+ teacher GRUs"]
+    F --> G["M3 grey-box physics<br/>whole-trajectory fits"]
+    G --> H["Splices, mixes,<br/>ensembles"]
+  end
+  subgraph R["3 · Release loop"]
+    direction TB
+    I["Local judges<br/>LORO · IW-LORO · EQ"] --> J["validate.py<br/>40 × 4,000 · timing"]
+    J --> K["Prediction<br/>on record"]
+    K --> L["Public upload<br/>won → peak set<br/>lost → restore"]
+  end
+  E --> M --> R --> P(["Final tab"])
+  end
+  style W fill:#000000,stroke:#000000
+  classDef final fill:#7cc4ff,stroke:#7cc4ff,color:#000000,font-weight:600
+  class P final
+```
+
+1. **Spend steps like they are scarce.** Every run starts from reset (all scored episodes share one hidden reset state, so each run also teaches the startup). Designs mirror the scored episode types: probe, recovery spacing, random multi-level holds and long sustained holds. Later runs were placed where my model families disagreed most ([`gt/tools/design_search.py`](gt/tools/design_search.py)).
+2. **Fit whole trajectories, never one-step predictions.** Measurements are noisy and the score uses the noise-free truth, so fitting simulated runs end to end is robust to the noise and matches how the forecaster is used.
+3. **Climb the model ladder per system.** Start with the model that cannot diverge, add memory with a GRU, then replace it with physics wherever the brief and the data pin down a mechanism.
+4. **Combine exactly.** The score is a plain mean over observables, so a per-observable *splice* (one model for `load`, another for `renewable_share`) has a predictable effect. This held to four decimals on power grid.
+5. **Treat the public board as the test set.** One change per system per upload, a prediction written down first, and an immediate restore if the score dropped (the latest upload counts, not the best).
+
+### Three model families
 
 | Model | Idea | Strength | Weakness |
 |---|---|---|---|
-| **M1: fading-memory regression** (`gt/modeling/fm.py`) | Features are exponential averages of each control over many time scales (2–400 steps), plus time-since-reset decays and the initial observation. Tree and linear models map those features to observables. Predictions are never fed back in. | Cannot diverge over 4,000 steps, and very fast. | Cannot integrate stocks (levels, inventories, queues) or produce oscillations. |
-| **M2: neural state model** (`gt/modeling/gru.py`) | A GRU trained on whole runs from reset, with a loss matched to the metric. Its weights are exported to numpy for submission. | Keeps an internal state, so it captures memory and saturation. | Only 3–4 training runs per system, so it can overfit or extrapolate poorly (it made supply_chain worse). |
-| **M3: physical ("grey-box") models** (`gt/modeling/greybox/`) | We write each system's physics from the brief (compartments, queues, water balances, caps, delays). Parameters are fitted by vectorized least squares on whole-run simulations. | Extrapolates correctly to 4,000 steps. This produced our biggest gains: reservoir +0.17, epidemic +0.22. | Takes time to build per system, and a wrong structure fails badly (the first wildlife attempt). |
+| **M1: fading-memory regression** ([`fm.py`](gt/modeling/fm.py)) | Exponential averages of every control over 2 to 400 steps, time-since-reset decays and the first observation, mapped to observables by ridge, HGB and extra-trees | Cannot diverge over 4,000 steps; very fast | Cannot integrate stocks or produce oscillations |
+| **M2: neural state model** ([`gru.py`](gt/modeling/gru.py), [`gru_teach.py`](gt/modeling/gru_teach.py)) | GRU trained on whole runs from reset with a metric-matched loss, weights exported to numpy; teacher variants pre-train on synthetic 2,000-step episodes from the grey-box | Keeps internal state, so it captures memory and saturation | Only 4 to 6 training runs per system; seed variance of about 0.03 publicly |
+| **M3: grey-box physics** ([`greybox/`](gt/modeling/greybox)) | Each system's physics written from the brief and the data, parameters fitted by vectorized least squares on whole-run simulations | Extrapolates correctly to 4,000 steps | Slow to build, and a wrong structure fails badly |
 
-### Public scores and next steps per system
+### What each final forecaster is made of
 
-| System | Live model | Public | What we plan to do next to improve it |
-|---|---|---|---|
-| **reservoir** | Physical: exact seasonal inflow (sine wave, period 67.7 steps) + learned screen-fouling efficiency + water balance with evaporation and a spill cap at ~947 | **0.791** | Add a low-level operating limit (we've never seen the level below 256). Model quality with depth layers (withdrawal depth, aeration mixing). Add delayed return flow from irrigated land. |
-| **traffic** | v1 + neural | 0.712 | Flows are spiky, so predict a smoothed mean. Build a physical model: ramp metering admits demand (zero flow at the recovery action), toll shifts the vehicle mix, buffers with spillback, speeds from congestion. Test which 2 of 3 mechanisms apply (route learning, crew fatigue, spillback fronts). |
-| **supply_chain** | v1 | 0.697 | The neural model hurt here, so go physical instead: supplier stock capped at ~363, about 3 steps of transport delay, retail drawdown of ~17–28 per step, orders limited to available stock. Test the 2-of-3 mechanisms (congestion/rework, heat/wear, adaptive commitments). |
-| **epidemic** | Physical: infection spread with waning immunity + referral delay + waiting list + bed cap at ~155 | 0.696 | Add the 3 age groups (school closure changes child contacts). Test the history mechanisms (behavior, developing immunity, postponed gatherings). Try averaging with the neural model. |
-| **wildlife** | v1 + neural | 0.695 | New physical model: predators decay to a self-limited floor of ~2 regardless of prey, and prey overshoot and settle because of food limits. Include harvest split between regions and corridor migration with travel time. |
-| **power_grid** | v1 + neural | 0.685 | Load and frequency oscillate with a ~55-step period (thermostat loads cycling), and renewable share jumps instantly with the interconnector setting. Add oscillating modes, or a physical thermostat-population plus governor model. |
-| **ad_auction** | v1 + neural | 0.659 | Physical funnel: audience pools → exposure fatigue → purchases in progress competing for limited fulfillment → customers returning to the pool after conversion; win rate as a function of bid and breadth. |
-| **hospital_queue** | v1 + neural | 0.649 | Physical queue model: queue capped at ~330, wait time with long memory, discharges limited by staff work. Test the 2-of-3 mechanisms (fatigue, handover, returning case mix). |
-| **market** | v1 + neural | 0.614 | Volume collapses immediately under the recovery action; depth responds within ~15 steps; price drifts slowly. Needs long steady-setting data plus a dealer-inventory and settlement physical model. |
-| **social_contagion** | Physical, refit on 4 runs (v2.1) | 0.501 (v2: 0.522) | **The local fit doesn't predict the public score here**, so something structural is missing. Revert to v2. Investigate the long-run memories (credibility, incentive expectations, cross-community ties). Try averaging with the neural model. |
-| **Overall mean** | | **≈0.664** | |
-
----
-
-## 5. How we collect and update data (and why)
-
-Every simulator step is scarce: 2,000 per system, while each scored episode is 4,000 steps long. So each experiment has to earn its cost.
-
-1. **Always run from a reset.** Scored episodes all start from the same hidden reset state, so every run we buy also teaches the startup behavior. The observable starting values are random, and ~30 free resets per system show us their spread.
-2. **Mirror the scored episode types.**
-   - **Probe:** hold the recovery action, apply a pulse, then recover. This shows startup drift, response size and time constants.
-   - **Recovery spacing:** repeated pulses at 70–100% of the pulse action (as the rules specify), with rests of 15, 60 and 150 steps. This covers the "recovery history" episodes.
-   - **Random multi-level holds:** hold lengths from 5 to 300 steps (on a log scale), mixing single-control and all-control changes. This covers the "order" and "composition" episodes.
-   - **Sustained holds:** long steady settings (added after the social_contagion lesson, below). This covers the "sustained operation" episodes.
-3. **Fit whole trajectories, not one-step predictions.** Measurements are noisy, and scoring uses the noise-free values. Fitting whole simulated runs is robust to that noise, and it is exactly how the forecaster is used.
-4. **Use the public leaderboard as the real test set.** Local cross-validation (train on some runs, test on a held-out run) uses our own guess for σ, so it's only good for comparing models. The public score is what decides. Each upload changes one model per system, so the effect is easy to attribute. If a score drops, we revert, because the latest upload counts.
-5. **Let the models point to the next experiment.** Where v1, the neural model and the physical model disagree most is where the next steps are most informative.
-6. **Keep a reserve.** 300 steps per system are held back until Sunday for fixing failures and final validation.
-
-### Lessons so far
-- Integrating structure (water balance, compartments) closed the local-vs-public gap. Reservoir scored 0.82 locally vs 0.79 publicly once modeled physically.
-- **Our runs had no long steady settings.** A 300-step sustained social_contagion run showed adoption leveling off near **240**, while every model predicted ~195. Long steady holds are now part of the design for every system.
-- Local cross-validation can mislead. Refitting social with the sustained run improved every local number but lowered the public score, so every change gets confirmed publicly.
-
-### Budget status
-
-| System | Spent | Left (incl. 300 reserve) |
+| System | Public score | Final model |
 |---|---|---|
-| social_contagion | 1,700 | 300 |
-| all other 9 | 1,400 | 600 |
+| Ad auction | **0.8939** | 0.75 × grey-box with nested audience segments, per-segment fatigue, priming and a rival bidder + 0.25 × late-weighted grey-box |
+| Reservoir | **0.8423** | Mass balance with seasonal inflow, spill cap and a level-dependent release cap; GRU for water quality |
+| Traffic | **0.7915** | GRU, 5 seeds |
+| Wildlife | **0.7819** | GRU, 5 seeds, trained on runs 1 to 3 |
+| Supply chain | **0.7814** | Grey-box stock-and-flow core: capped supplier stock, transport delay, order limits |
+| Power grid | **0.7647** | Per-observable splice: trees + GRU mix on load and frequency, GRU on renewable share |
+| Hospital queue | **0.7486** | 0.75 × grey-box queue with a handover mechanism + 0.25 × trees/GRU mix |
+| Epidemic | **0.7485** | 0.25 × SEIRS grey-box with referral delay and bed cap + 0.25 × GRU + 0.5 × teacher GRU |
+| Social contagion | **0.6715** | Three-audience grey-box fitted with regime importance weights and steady-state anchors, 6-fit ensemble |
+| Market | **0.6457** | GRU, 5 seeds |
 
----
+## Results
 
-## 6. Repo map
+<img src="assets/score_by_system.svg" width="100%" alt="Dumbbell chart of public score per system from the first upload to the final model. Ad auction 0.578 to 0.894, reservoir 0.618 to 0.842, traffic 0.676 to 0.792, wildlife 0.613 to 0.782, supply chain 0.697 to 0.781, power grid 0.648 to 0.765, hospital queue 0.614 to 0.749, epidemic 0.472 to 0.749, social contagion 0.491 to 0.672, market 0.564 to 0.646." />
+
+All ten systems moved up. The three biggest gains were all physics: the ad-auction funnel (**+0.316**), the epidemic compartment model (**+0.276**) and the reservoir mass balance (**+0.224**). The two weakest systems, social contagion and market, are also the two where I learned the most about *why* a local score can lie (see [What I learned](#what-i-learned)).
+
+<img src="assets/score_progression.svg" width="100%" alt="Line chart of the mean public score after each new peak: v1 0.597, v1.1 0.614, v2 0.666, v3 0.703, v4 0.720, v14 0.743, v15 0.749, v18c 0.756, v23 0.762, v19d 0.764, v31 0.767." />
+
+The first two days delivered most of the gain (0.597 → 0.720) by moving systems onto the right model family. The second half of the week was slower, targeted work: one mechanism at a time, each predicted before it was uploaded.
+
+<details>
+<summary><b>Every peak, upload by upload</b></summary>
+
+<br />
+
+| Version | Day | System(s) | Before → after | Change |
+|---|---|---|---|---|
+| v1 | Wed | all 10 | → 0.597 mean | Fading-memory regression everywhere |
+| v1.1 | Wed | Reservoir | 0.618 → **0.791** | Hybrid mass balance |
+| v2 | Thu | Epidemic | 0.472 → **0.696** | SEIRS grey-box with waning immunity, referral delay, bed cap |
+| v3 | Thu | Ad auction | 0.659 → **0.847** | Audience-funnel grey-box |
+| v3 | Thu | Power grid | 0.685 → **0.752** | Trees + GRU mix, calibrated selection |
+| v4 | Fri | Epidemic | 0.696 → **0.738** | 0.5 grey-box + 0.5 GRU |
+| v4 | Fri | Market | 0.610 → **0.646** | GRU, 5 seeds (never beaten afterwards) |
+| v6 | Fri | Ad auction | 0.847 → **0.864** | Refit with the startup down-weighted |
+| v6 | Fri | Epidemic | 0.738 → **0.744** | Adds a teacher GRU pre-trained on grey-box episodes |
+| v7 | Fri | Traffic | 0.759 → **0.792** | GRU only; trees were hurting |
+| v7 | Fri | Wildlife | 0.731 → **0.759** | GRU only; trees were hurting |
+| v9 | Sat | Wildlife | 0.759 → **0.782** | GRU trained without the max-disagreement run |
+| v12 | Sat | Supply chain | 0.697 → **0.781** | New grey-box core (+0.084) |
+| v12 | Sat | Power grid | 0.753 → **0.765** | Exact per-observable splice, predicted to four decimals |
+| v12 | Sat | Ad auction | 0.864 → **0.868** | Late-weighted fit (first 100 steps × 0.1) |
+| v12–v13b | Sat | Reservoir | 0.791 → **0.809** | GRU for water quality |
+| v13b | Sat | Epidemic | 0.744 → **0.746** | Teacher GRU on synthetic 2,000-step episodes |
+| v15 | Sun | Hospital queue | 0.688 → **0.749** | Grey-box with handover mechanism (+0.061) |
+| v15c | Sun | Social contagion | 0.554 → **0.598** | Grey-box refit including a fresh max-disagreement run |
+| v18c | Mon | Social contagion | 0.598 → **0.619** | Fixed audience pools, 6-fit ensemble |
+| v23 | Mon | Ad auction | 0.868 → **0.894** | Nested segments, priming, rival bidder |
+| v23 | Mon | Reservoir | 0.809 → **0.842** | Level-dependent release cap |
+| v19d | Mon | Social contagion | 0.619 → **0.638** | Per-observable splice of two ensembles |
+| v29 | Tue | Social contagion | 0.638 → **0.672** | Importance-weighted fit + steady-state anchors (+0.033) |
+| v31 | Wed | all 10 | → **0.767** mean | Final package, every score exactly as predicted |
+
+</details>
+
+### Simulator budget
+
+| System | Steps spent | Left at close |
+|---|---|---|
+| Market, social contagion, hospital queue | 2,000 each | 0 |
+| Epidemic, wildlife | 1,850 each | 150 |
+| Traffic, power grid, supply chain, reservoir, ad auction | 1,700 each | 300 |
+| **Total** | **18,200 of 20,000** | |
+
+## What I learned
+
+> **The local judge matters as much as the model.** Most of the week's lost uploads came from trusting a local number that did not track the board. The wins came from finding the judge that did.
+
+**Physics that is visible in the data transfers; physics that is guessed does not.** The reservoir release cap and the ad-auction segments were both read straight off the runs, and both kept **60 to 70% of their local gain** publicly (+0.034 and +0.026). A grey-box predator model for wildlife looked +0.03 to +0.06 better locally and lost **0.052** publicly. A market grey-box gained +0.03 to +0.13 locally and lost 0.02 to 0.05 publicly.
+
+**Match the objective to the scored mixture.** For social contagion I measured 40 × 4,000 scored-like schedules: **49%** of scored steps sit at the all-zero recovery action and **56%** are 50 or more steps after the last control change, while my research runs were mostly transients. The live model was off by up to 15 adopters at the two directly measured fixed points. Re-weighting the fit to the scored regime mix and anchoring it to those fixed points gave the largest single social gain of the event (**+0.033**).
+
+**Calibrate the judge before optimizing it.** Measured on the same upload:
+
+| Local judge | Local Δ | Public Δ | Transfer ratio |
+|---|---|---|---|
+| **IW-LORO** (importance-weighted leave-one-run-out) | +0.028 | +0.033 | **1.18** |
+| LORO | +0.015 | +0.033 | 2.29 |
+| Metric-aligned estimate | +0.124 | +0.033 | 0.27 |
+| Equilibrium score | +0.388 | +0.033 | 0.09 |
+
+Two later social candidates with identical IW-LORO scored within 0.002 of each other, which confirmed it.
+
+**Know when a system is capped.** Market's missing score is almost all price. Back-testing every local judge against the 11 scored market uploads, the best one correlates +0.59 with the board and its calibration `public = 0.303 × local + 0.348` says a *locally perfect* model would score about **0.65**. Market uploads that moved away from the 5-seed GRU lost **12 times out of 12**, including a model that beat it on every local axis. I stopped spending slots there.
+
+**Seeds are a real effect.** Retraining the same GRU recipe with different seeds moved the market score by about 0.03, so any retrain confounds the change being tested. I isolated changes with exact splices, anchored fine-tunes and restores instead.
+
+<details>
+<summary><b>Built or explored, but not shipped</b></summary>
+
+<br />
+
+- Market: grey-box cores with dealer inventory and settlement, a gated fine-tune, a 42-seed GRU pool, denoised targets and a teacher GRU trained on the disclosed episode distribution. All lost or were predicted to lose.
+- Social contagion: 17 grey-box cores (pipelines, shared workforce, bridge introductions, credibility, saturating outreach), CMA-ES fitting and an exhaustive per-observable splice search.
+- Hospital queue: a mechanism round with more than 40 core variants (fatigue, handover, returning case mix).
+- A public-score predictor built from calibrated local judges ([`gt/tools/predict_public.py`](gt/tools/predict_public.py)), with every prediction recorded before the score arrived.
+
+</details>
+
+## Reproducing the results
+
+```bash
+git clone https://github.com/vihAan02/Instalily-x-Google-Deepmind-Hackathon.git
+cd Instalily-x-Google-Deepmind-Hackathon/gt
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install numpy scipy scikit-learn joblib torch
+```
+
+| What | Command | Needs |
+|---|---|---|
+| Validate all 10 final forecasters (40 × 4,000 steps, timing, determinism) | `python tools/validate.py -n 40 -t 4000` | numpy, scipy, sklearn, joblib |
+| Validate one system | `python tools/validate.py reservoir -n 40 -t 4000` | same |
+| Score a forecaster on my recorded runs | `python tools/eval_sub.py reservoir` | same |
+| Build an upload ZIP | `python tools/package.py -o uploads/my.zip` | same |
+| Cross-validate a GRU | `python modeling/gru.py cv traffic` | torch |
+
+**What cannot be reproduced from this repository:** public-leaderboard scores (the hidden episodes stay with the organizers) and new simulator runs (they need gateway credentials, which are never stored here).
+
+## Repository structure
 
 ```
-gt/
-  LOG.md                   upload ledger, public scores per version, steps spent per system
-  research/                runner.py (budget-guarded, logs every step), designs.py, fetch_free.py, client.py
-  data/<system>/           runs/*.json (every purchased step), resets.json, plots/
-  docs/<system>/           brief, documents, scoring context (all fetched for free)
-  modeling/                fm.py/fmcore.py (M1), gru.py/grucore.py (M2), greybox/ (M3 cores + fitter), templates/
-  tools/                   validate.py, package.py, score.py, plot_runs.py, plot_cv.py, long_plot.py, specs.py
-  submission/<system>/     the current forecaster folder for each system
-  uploads/                 every ZIP we uploaded (tags v0, v1, v1.1, v2, v2.1 in git)
+.
+├── README.md
+├── assets/                    README figures (make_figures.py)
+├── toronto26-participant-kit/ organizers' kit, unchanged
+└── gt/
+    ├── LOG.md                 every upload, prediction and score
+    ├── submission/<system>/   final forecaster per system
+    ├── candidates/<version>/  experiments, promoted only on a win
+    ├── uploads/               every ZIP uploaded, v0 to v31
+    ├── modeling/              M1, M2 (GRU), M3 (greybox/), mixes
+    ├── experiments/           per-system research rounds
+    ├── research/              budget-guarded runner, run designs
+    ├── tools/                 validate, package, score, predict
+    ├── data/<system>/         every purchased step, resets, plots
+    └── docs/<system>/         briefs, scoring context, write-ups
 ```
 
-Credentials are never stored in this repo. They live in `~/.config/groundtruth/env` and are loaded at runtime.
+## Hackathon
+
+Ground Truth ran from September 22 to 30, 2026 in Toronto, hosted by Instalily with Google DeepMind. I finished in the **Top 12** of the final leaderboard and was invited to present my approach as a finalist.
+
+<br />
+
+<sub>Built for the Instalily × Google DeepMind "Ground Truth" hackathon, Toronto, September 22 to 30, 2026. Not affiliated with or endorsed by Instalily or Google DeepMind.</sub>

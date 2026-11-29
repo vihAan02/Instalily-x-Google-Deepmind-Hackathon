@@ -1051,3 +1051,26 @@ disclosed episode distribution.
   grey-box's weak depth destruction (sustained-rate depth 97.5 vs v4 86.5) where run 004 says v4 is right.
 - submission/market stays v4. The only market change still worth a slot is uploads/v21b_market-gru42.zip (seed-variance
   reduction, dominates v4 on every axis without touching the rate-only axis).
+
+### v31 uploaded (Wed ~09:50) — all 10 systems, every score as predicted
+`uploads/v31_FINAL_all10_social-v29.zip` = submission/ (9 systems) + social v29. Verified byte-identical before
+upload (sha256 per file): ad = v23a zip, reservoir = v23r zip, market = v20 restore zip, social = v29 zip, and the
+other six = the v25 peak-set package. Result on the board, exactly the predicted values:
+
+| System | before v31 | after v31 | delta |
+|---|---|---|---|
+| ad_auction | 0.8939 | 0.8939 | - |
+| epidemic | 0.7485 | 0.7485 | - |
+| hospital_queue | 0.7486 | 0.7486 | - |
+| market | 0.6426 (v21b GRU42) | **0.6457** (v4 restored) | **+0.0031** |
+| power_grid | 0.7647 | 0.7647 | - |
+| reservoir | 0.8423 | 0.8423 | - |
+| social_contagion | 0.6694 (v30) | **0.6715** (v29) | **+0.0021** |
+| supply_chain | 0.7814 | 0.7814 | - |
+| traffic | 0.7915 | 0.7915 | - |
+| wildlife | 0.7819 | 0.7819 | - |
+| **mean** | 0.7618 | **0.7670** | **+0.0052** |
+
+**v21b (42 v4-recipe seeds) LOST: 0.6426 vs v4's 0.6457.** That is market upload 12 of 12 that moved away from v4
+and lost - the seed-pool average is not better than v4's own five seeds. Market is settled: v4, nothing else.
+Slots left after v31: 2/3 on nine systems, 1/3 on market.
