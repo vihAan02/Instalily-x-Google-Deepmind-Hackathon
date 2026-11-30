@@ -257,7 +257,6 @@ pip install numpy scipy scikit-learn joblib torch
 .
 ├── README.md
 ├── assets/                    README figures (make_figures.py)
-├── toronto26-participant-kit/ organizers' kit, unchanged
 └── gt/
     ├── LOG.md                 every upload, prediction and score
     ├── submission/<system>/   final forecaster per system
